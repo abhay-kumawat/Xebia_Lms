@@ -472,7 +472,8 @@ export default function StudentDashboardPage() {
           </div>
         </motion.div>
 
-        {/* ── Tabs Navisticky top-6 z-40 flex flex-wrap gap-1 bg-white/90 border border-slate-200/80 rounded-2xl p-1.5 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.3)] backdrop-blur-xl select-none">
+        {/* ── Tabs Navigation ── */}
+        <div className="sticky top-6 z-40 flex flex-wrap gap-1 bg-white/90 border border-slate-200/80 rounded-2xl p-1.5 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.3)] backdrop-blur-xl select-none">
           {tabs.map((tab, idx) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -491,8 +492,7 @@ export default function StudentDashboardPage() {
               >
                 <Icon className="h-3.5 w-3.5" />
                 {tab.label}
-              </motion.{tab.label}
-              </button>
+              </motion.button>
             );
           })}
         </div>

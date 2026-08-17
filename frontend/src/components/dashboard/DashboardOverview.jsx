@@ -23,7 +23,7 @@ export default function DashboardOverview({ stats = [] }) {
           title={stat.title}
           value={stat.value}
           trend={stat.trend}
-          iconName={stat.icon}
+          iconName={stat.iconName || stat.icon}
           color={stat.color}
           index={idx}
         />
