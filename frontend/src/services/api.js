@@ -15,11 +15,39 @@ export function resolveApiBaseUrl() {
 
 const api = axios.create({
   baseURL: resolveApiBaseUrl(),
+  timeout: 65000,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
 });
+
+export function extractApiErrorMessage(err, fallback = 'Something went wrong. Please try again.') {
+  if (err?.response?.data?.message) {
+    return err.response.data.message;
+  }
+  if (err?.response?.status) {
+    return `Server error (${err.response.status}). Please try again.`;
+  }
+  if (err?.code === 'ERR_NETWORK' || (!err?.response && err?.request)) {
+    return `Cannot reach the LMS server at ${api.defaults.baseURL}. If the backend is waking up from sleep, please wait 30 seconds and try again.`;
+  }
+  return err?.message || fallback;
+}
+
+function isColdStartRetryable(config, error) {
+  if (!config) return false;
+  const method = (config.method || 'get').toLowerCase();
+  const url = config.url || '';
+  const safeAuthPost =
+    method === 'post' &&
+    (url.includes('/auth/login') || url.includes('/auth/google') || url.includes('/auth/portal-check'));
+  if (method !== 'get' && !safeAuthPost) {
+    return false;
+  }
+  const status = error?.response?.status;
+  return error?.code === 'ERR_NETWORK' || !error?.response || status === 502 || status === 503 || status === 504;
+}
 
 function isPublicRoute(pathname = window.location.pathname) {
   if (pathname.startsWith('/verify-certificate')) return true;
@@ -66,6 +94,16 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
     const portalKey = resolvePortalContextKey();
+
+    if (
+      originalRequest &&
+      !originalRequest._coldStartRetry &&
+      isColdStartRetryable(originalRequest, error)
+    ) {
+      originalRequest._coldStartRetry = true;
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+      return api(originalRequest);
+    }
 
     if (
       error.response?.status === 401 &&

@@ -5,6 +5,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Lock, ShieldAlert, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { extractApiErrorMessage } from '@/services/api';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Logo from '@/components/ui/Logo';
@@ -56,15 +57,10 @@ export default function LoginPage() {
       navigate(from, { replace: true });
     } catch (err) {
       let errorMsg;
-      if (err.response) {
-        errorMsg = err.response.data?.message
-          || (err.response.status === 401 || err.response.status === 403
-            ? 'Invalid email or password. Please try again.'
-            : `Server error (${err.response.status}). Please try again.`);
-      } else if (err.request) {
-        errorMsg = `Can't reach the server at ${import.meta.env.VITE_API_URL || '/api'}. Make sure the backend is running and allows requests from this origin (CORS).`;
+      if (err.response?.status === 401 || err.response?.status === 403) {
+        errorMsg = err.response.data?.message || 'Invalid email or password. Please try again.';
       } else {
-        errorMsg = err.message || 'Something went wrong. Please try again.';
+        errorMsg = extractApiErrorMessage(err, 'Something went wrong. Please try again.');
       }
       setServerError(errorMsg);
     } finally {

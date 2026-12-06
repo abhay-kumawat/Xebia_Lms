@@ -1,7 +1,7 @@
-import api from '@/services/api';
+import api, { extractApiErrorMessage } from '@/services/api';
 
 function extractErrorMessage(err, fallback) {
-  return err?.response?.data?.message || err?.message || fallback;
+  return extractApiErrorMessage(err, fallback);
 }
 
 export const teacherAuthService = {

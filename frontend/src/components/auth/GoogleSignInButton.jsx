@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 import { AlertCircle, Loader2 } from 'lucide-react';
 import { useAuthConfig } from '@/providers';
+import { extractApiErrorMessage } from '@/services/api';
 
 function GoogleGlyph() {
   return (
@@ -52,10 +53,10 @@ export default function GoogleSignInButton({
     try {
       await onCredential(idToken);
     } catch (err) {
-      const msg =
-        err?.response?.data?.message ||
-        err?.message ||
-        'Google authentication failed. Please check your account permissions.';
+      const msg = extractApiErrorMessage(
+        err,
+        'Google authentication failed. Please check your account permissions.'
+      );
       setErrorMessage(msg);
     } finally {
       setSubmitting(false);
