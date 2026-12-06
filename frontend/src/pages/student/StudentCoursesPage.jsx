@@ -28,24 +28,24 @@ export default function StudentCoursesPage() {
   }, [publishedCourses, search, selectedCategory]);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] p-6 lg:p-8 text-slate-800 dark:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F8F9FC] dark:bg-slate-950 p-6 lg:p-8 text-[#171717] dark:text-slate-100">
 
       {/* Filter and View Control Bar */}
-      <div className="mt-6 flex flex-col gap-4 rounded-3xl border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+      <div className="mt-2 flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-card lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:w-80">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#555555]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search live courses or topics..."
-            className="w-full rounded-full border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#111827] px-4 py-2 pl-10 text-xs font-bold text-slate-800 dark:text-[#F8FAFC] outline-none focus:border-[#7C3AED]"
+            className="w-full rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#F8F9FC] dark:bg-slate-800 px-4 py-2.5 pl-10 text-xs font-semibold text-[#171717] dark:text-slate-100 outline-none focus:border-[#86198F] focus:bg-white focus:ring-2 focus:ring-[#86198F]/15"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 rounded-full border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#111827] px-3.5 py-1.5 text-xs font-bold text-slate-700 dark:text-[#CBD5E1]">
-            <Filter className="h-3.5 w-3.5 text-purple-600" />
+          <label className="flex items-center gap-2 rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#F8F9FC] dark:bg-slate-800 px-3.5 py-2 text-xs font-bold text-[#171717] dark:text-slate-200">
+            <Filter className="h-3.5 w-3.5 text-[#86198F]" />
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
@@ -58,18 +58,18 @@ export default function StudentCoursesPage() {
             </select>
           </label>
 
-          <div className="flex rounded-full border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#111827] p-1">
+          <div className="flex rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#F8F9FC] dark:bg-slate-800 p-1">
             <button
               type="button"
               onClick={() => setView('grid')}
-              className={`rounded-full p-2 cursor-pointer transition-colors ${view === 'grid' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-slate-400'}`}
+              className={`rounded-lg p-2 cursor-pointer transition-colors ${view === 'grid' ? 'bg-[#86198F] text-white shadow-sm' : 'text-[#555555]'}`}
             >
               <LayoutGrid className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => setView('list')}
-              className={`rounded-full p-2 cursor-pointer transition-colors ${view === 'list' ? 'bg-[#7C3AED] text-white shadow-sm' : 'text-slate-400'}`}
+              className={`rounded-lg p-2 cursor-pointer transition-colors ${view === 'list' ? 'bg-[#86198F] text-white shadow-sm' : 'text-[#555555]'}`}
             >
               <List className="h-4 w-4" />
             </button>
@@ -96,7 +96,7 @@ export default function StudentCoursesPage() {
                 key={course.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="overflow-hidden rounded-[24px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] shadow-sm hover:shadow-xl hover:border-purple-300 transition-all flex flex-col justify-between group"
+                className="overflow-hidden rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card hover:shadow-card-hover hover:border-[#86198F]/35 transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="relative h-44 w-full bg-slate-900 overflow-hidden">
@@ -111,10 +111,10 @@ export default function StudentCoursesPage() {
                   </div>
 
                   <div className="p-6 space-y-3">
-                    <h3 className="text-base font-black text-slate-900 dark:text-[#F8FAFC] group-hover:text-purple-600 transition-colors line-clamp-1">
+                    <h3 className="font-display text-base font-extrabold text-[#171717] dark:text-slate-100 group-hover:text-[#86198F] transition-colors line-clamp-1">
                       {course.title}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-[#CBD5E1] line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-[#555555] dark:text-slate-400 line-clamp-2 leading-relaxed">
                       {course.description || 'No course overview provided yet.'}
                     </p>
 

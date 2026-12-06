@@ -1,126 +1,32 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
-  BookOpen, LayoutDashboard, Users, ClipboardList, LogOut, Sun, Moon, BarChart2
+  BookOpen, LayoutDashboard, Users, ClipboardList, BarChart2, FileCheck2
 } from 'lucide-react';
-import StudentLogo from '@/components/ui/StudentLogo';
-import { cn } from '@/utils';
+import PortalSidebar from './PortalSidebar';
 import { useTeacherAuth } from '@/hooks/useTeacherAuth';
-import { useTheme } from '@/context/ThemeContext';
 
 const TEACHER_NAV_ITEMS = [
   { href: '/teacher/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/teacher/students', label: 'Student Tracker', icon: Users },
-  { href: '/teacher/assessments', label: 'Assessments', icon: ClipboardList },
+  { href: '/teacher/assessments', label: 'Quizzes & Assign', icon: ClipboardList },
+  { href: '/teacher/evaluations', label: 'Evaluation Center', icon: FileCheck2 },
   { href: '/teacher/analytics', label: 'Analytics', icon: BarChart2 },
   { href: '/teacher/courses', label: 'Courses', icon: BookOpen },
 ];
 
-export default function TeacherSidebar() {
-  const { pathname } = useLocation();
+export default function TeacherSidebar({ mobileOpen = false, onClose }) {
   const { user, logout } = useTeacherAuth();
-  const { theme, toggleTheme } = useTheme();
 
   return (
-    <aside
-      className="fixed left-0 top-0 z-40 flex h-screen flex-col bg-gradient-to-b from-[#150027] via-[#0C0017] to-[#05000A] border-r border-white/[0.04] text-slate-300 transition-all duration-300"
-      style={{ width: 240 }}
-    >
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-6 border-b border-white/[0.04]">
-        <StudentLogo size="lg" />
-      </div>
-
-      {/* Nav label */}
-      <p className="px-6 pt-6 pb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF6200]/70">
-        Teacher Menu
-      </p>
-
-      {/* Navigation */}
-      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 pb-4 scrollbar-thin">
-        {TEACHER_NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`);
-          return (
-            <Link
-              key={href}
-              to={href}
-              className={cn(
-                'relative flex items-center gap-3.5 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 cursor-pointer overflow-hidden group',
-                active ? 'text-white font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/[0.02]'
-              )}
-            >
-              {/* Active Indicator Background */}
-              {active && (
-                <motion.div
-                  layoutId="activeNavBackgroundTeacher"
-                  className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#831B84]/15 to-[#FF6200]/5 border-l-2 border-[#831B84]"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              )}
-              
-              <Icon 
-                className={cn(
-                  'relative z-10 h-[18px] w-[18px] shrink-0 transition-all duration-300 group-hover:scale-110',
-                  active ? 'text-[#FF6200] drop-shadow-[0_0_8px_rgba(255,98,0,0.5)]' : 'text-slate-400 group-hover:text-white'
-                )}
-                strokeWidth={active ? 2.5 : 2} 
-              />
-              <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5">
-                {label}
-              </span>
-            </Link>
-          );
-        })}
-      </nav>
-
-      {/* User footer */}
-      {user && (
-        <div className="mt-auto p-4 border-t border-white/[0.04] bg-white/[0.01]">
-          <div className="flex flex-col gap-3 p-3 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.04] hover:border-white/[0.08] transition-all duration-300 shadow-md">
-            <div className="flex items-center gap-3">
-              <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black text-white bg-gradient-to-tr from-[#831B84] to-[#FF6200] shadow-inner ring-2 ring-white/10">
-                {(user.fullName || 'T')[0].toUpperCase()}
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[#FF6200] ring-2 ring-[#0F101A]" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-bold text-white leading-tight">
-                  {user.fullName || 'Teacher User'}
-                </p>
-                <p className="truncate text-[10px] text-slate-500 mt-0.5 font-medium leading-none">
-                  {user.email || 'teacher@xebia.com'}
-                </p>
-              </div>
-            </div>
-            
-            <div className="flex items-center justify-between border-t border-white/[0.04] pt-2.5 mt-1">
-              {/* Theme Toggle */}
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="flex items-center justify-center rounded-xl p-2 transition-all text-slate-400 hover:bg-white/[0.06] hover:text-amber-400 cursor-pointer border-0 bg-transparent"
-                title="Toggle theme"
-              >
-                {theme === 'dark' ? (
-                  <Sun className="h-4.5 w-4.5 text-amber-400" />
-                ) : (
-                  <Moon className="h-4.5 w-4.5" />
-                )}
-              </button>
-
-              {/* Logout Button */}
-              <button
-                type="button"
-                onClick={logout}
-                className="flex items-center justify-center rounded-xl p-2 transition-all text-slate-400 hover:bg-red-500/10 hover:text-red-400 cursor-pointer border-0 bg-transparent"
-                title="Log out"
-              >
-                <LogOut className="h-4.5 w-4.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </aside>
+    <PortalSidebar
+      portalLabel="Teacher Portal"
+      menuLabel="Instructor Menu"
+      navItems={TEACHER_NAV_ITEMS}
+      user={user}
+      onLogout={logout}
+      layoutId="activeNavBackgroundTeacher"
+      mobileOpen={mobileOpen}
+      onClose={onClose}
+    />
   );
 }

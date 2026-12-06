@@ -30,14 +30,14 @@ export default function Architecture() {
   ];
 
   return (
-    <section style={{ padding: '40px 20px', display: 'flex', flexDirection: 'column', gap: '30px' }}>
+    <section id="architecture" style={{ padding: '56px 0 16px 0', display: 'flex', flexDirection: 'column', gap: '30px', borderTop: '1px solid #E2E5F0' }}>
       
       {/* Section Header */}
       <div>
-        <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#000000', marginBottom: '12px', letterSpacing: '-0.02em' }}>
+        <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '36px', fontWeight: '800', color: '#171717', marginBottom: '12px', letterSpacing: '-0.02em', lineHeight: '1.2' }}>
           Insights & Resources.
         </h2>
-        <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '640px', lineHeight: '1.6' }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: '#555555', maxWidth: '640px', lineHeight: '1.65', margin: 0 }}>
           Stay ahead with latest architectures, case studies, and engineering guidelines developed by our global consultants.
         </p>
       </div>
@@ -52,24 +52,24 @@ export default function Architecture() {
           <div
             key={item.title}
             style={{
-              background: '#ffffff',
-              border: '1px solid #E6E6E6',
+              background: '#FFFFFF',
+              border: '1px solid #E2E5F0',
               borderRadius: '16px',
               overflow: 'hidden',
               display: 'flex',
               flexDirection: 'column',
-              boxShadow: '0 4px 20px rgba(0,0,0,0.01)',
+              boxShadow: '0 4px 20px rgba(23, 23, 23, 0.03)',
               transition: 'transform 0.2s, border-color 0.2s, box-shadow 0.2s'
             }}
             onMouseOver={(e) => {
               e.currentTarget.style.transform = 'translateY(-4px)';
-              e.currentTarget.style.borderColor = '#FF6200';
-              e.currentTarget.style.boxShadow = '0 10px 25px rgba(108, 29, 95, 0.05)';
+              e.currentTarget.style.borderColor = '#FF6B00';
+              e.currentTarget.style.boxShadow = '0 12px 28px rgba(134, 25, 143, 0.08)';
             }}
             onMouseOut={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.borderColor = '#E6E6E6';
-              e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.01)';
+              e.currentTarget.style.borderColor = '#E2E5F0';
+              e.currentTarget.style.boxShadow = '0 4px 20px rgba(23, 23, 23, 0.03)';
             }}
           >
             {/* Header Image */}
@@ -89,10 +89,10 @@ export default function Architecture() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: 'rgba(108, 29, 95, 0.06)',
-                color: '#831B84',
+                background: 'rgba(134, 25, 143, 0.08)',
+                color: '#86198F',
                 padding: '4px 10px',
-                borderRadius: '4px',
+                borderRadius: '6px',
                 fontSize: '11px',
                 fontWeight: '700',
                 width: 'fit-content'
@@ -101,11 +101,11 @@ export default function Architecture() {
                 <span>{item.type.toUpperCase()}</span>
               </div>
 
-              <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#000000', margin: '4px 0 0 0', lineHeight: '1.3' }}>
+              <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: '800', color: '#171717', margin: '4px 0 0 0', lineHeight: '1.3' }}>
                 {item.title}
               </h3>
               
-              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', margin: 0 }}>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#555555', lineHeight: '1.65', margin: 0 }}>
                 {item.desc}
               </p>
 
@@ -120,7 +120,7 @@ export default function Architecture() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
-                  color: '#FF6200',
+                  color: '#FF6B00',
                   textDecoration: 'none',
                   fontWeight: '700',
                   fontSize: '14px'

@@ -5,6 +5,7 @@ import com.abhay.lms.entity.learning.QuizQuestionEntity;
 import com.abhay.lms.repository.QuizRepository;
 import com.abhay.lms.repository.QuizQuestionRepository;
 import com.abhay.lms.response.ApiResponse;
+import com.abhay.lms.security.AuthenticatedUserPrincipal;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 import org.apache.poi.ss.usermodel.*;
@@ -14,6 +15,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -105,7 +107,7 @@ public class QuizController {
 
     /** POST /api/quizzes - Create quiz from JSON payload (sent by ImportQuizFromExcel frontend) */
     @PostMapping
-    public ResponseEntity<ApiResponse> createQuiz(@RequestBody QuizCreateRequest request) {
+    public ResponseEntity<ApiResponse> createQuiz(@RequestBody QuizCreateRequest request, Authentication authentication) {
         try {
             // Validate
             if (request.getTitle() == null || request.getTitle().isBlank()) {
@@ -119,10 +121,19 @@ public class QuizController {
                     .mapToInt(q -> q.getMarks() != null ? q.getMarks() : 1)
                     .sum();
 
+            Long teacherId = null;
+            String teacherName = null;
+            if (authentication != null && authentication.getPrincipal() instanceof AuthenticatedUserPrincipal p) {
+                teacherId = p.id();
+                teacherName = p.fullName() != null ? p.fullName() : p.email();
+            }
+
             // Save quiz
             QuizEntity quiz = QuizEntity.builder()
                     .title(request.getTitle().trim())
                     .course(request.getCourse())
+                    .teacherId(teacherId)
+                    .teacherName(teacherName)
                     .durationMinutes(request.getDurationMinutes() != null ? request.getDurationMinutes() : 30)
                     .passingPercent(request.getPassingPercent() != null ? request.getPassingPercent() : 60)
                     .totalMarks(totalMarks)
@@ -167,7 +178,8 @@ public class QuizController {
             @RequestParam(value = "course", required = false) String course,
             @RequestParam(value = "durationMinutes", defaultValue = "30") Integer durationMinutes,
             @RequestParam(value = "passingPercent", defaultValue = "60") Integer passingPercent,
-            @RequestParam(value = "dueDate", required = false) String dueDate
+            @RequestParam(value = "dueDate", required = false) String dueDate,
+            Authentication authentication
     ) {
         if (file.isEmpty()) {
             return new ResponseEntity<>(new ApiResponse("File is empty", null), HttpStatus.BAD_REQUEST);
@@ -256,7 +268,7 @@ public class QuizController {
             req.setDueDate(dueDate);
             req.setQuestions(questions);
 
-            return createQuiz(req);
+            return createQuiz(req, authentication);
 
         } catch (Exception e) {
             return new ResponseEntity<>(new ApiResponse("Failed to parse Excel: " + e.getMessage(), null), HttpStatus.INTERNAL_SERVER_ERROR);

@@ -67,7 +67,7 @@ function QuestionEditor({ q, idx, onUpdate, onDelete, onMoveUp, onMoveDown, isFi
       <div className="flex items-center gap-3 px-5 py-3 bg-slate-50/50 dark:bg-[#1E293B]/30 border-b border-slate-100 dark:border-[#334155]/50">
         <Grip className="h-4 w-4 text-slate-300 cursor-grab shrink-0" />
         <div className="flex-1 flex items-center gap-2 flex-wrap">
-          <span className="h-6 w-6 rounded-full bg-[#831B84]/10 text-[#831B84] text-[10px] font-black flex items-center justify-center shrink-0">
+          <span className="h-6 w-6 rounded-full bg-[#86198F]/10 text-[#86198F] text-[10px] font-black flex items-center justify-center shrink-0">
             {idx + 1}
           </span>
           <span className="text-xs font-bold text-slate-500 dark:text-slate-400 truncate flex-1 max-w-xs">
@@ -76,7 +76,7 @@ function QuestionEditor({ q, idx, onUpdate, onDelete, onMoveUp, onMoveDown, isFi
           <span className="text-[9px] font-black uppercase tracking-wider bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">
             {q.type}
           </span>
-          <span className="text-[9px] font-black text-[#FF6200]">{q.marks}m</span>
+          <span className="text-[9px] font-black text-[#FF6B00]">{q.marks}m</span>
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <button type="button" onClick={() => !isFirst && onMoveUp(q.id)} disabled={isFirst}
@@ -109,19 +109,19 @@ function QuestionEditor({ q, idx, onUpdate, onDelete, onMoveUp, onMoveDown, isFi
                 update('options', ensureOptions(e.target.value));
                 update('correct', 0);
               }}
-                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-[#831B84] dark:text-slate-200">
+                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-[#86198F] dark:text-slate-200">
                 {Q_TYPES.map(t => <option key={t}>{t}</option>)}
               </select>
             </div>
             <div>
               <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Marks</label>
               <input type="number" min="1" max="10" value={q.marks} onChange={e => update('marks', parseInt(e.target.value) || 1)}
-                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-[#831B84] dark:text-slate-200" />
+                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-[#86198F] dark:text-slate-200" />
             </div>
             <div>
               <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Bloom's Level</label>
               <select value={q.bloom} onChange={e => update('bloom', e.target.value)}
-                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-[#831B84] dark:text-slate-200">
+                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-[#86198F] dark:text-slate-200">
                 {BLOOM_LEVELS.map(b => <option key={b}>{b}</option>)}
               </select>
             </div>
@@ -135,7 +135,7 @@ function QuestionEditor({ q, idx, onUpdate, onDelete, onMoveUp, onMoveDown, isFi
               value={q.text}
               onChange={e => update('text', e.target.value)}
               placeholder="Enter the question statement..."
-              className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-xs outline-none focus:border-[#831B84] dark:text-slate-200 resize-none placeholder:text-slate-400"
+              className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-xs outline-none focus:border-[#86198F] dark:text-slate-200 resize-none placeholder:text-slate-400"
             />
           </div>
 
@@ -162,7 +162,7 @@ function QuestionEditor({ q, idx, onUpdate, onDelete, onMoveUp, onMoveDown, isFi
                         update('correct', i);
                       }
                     }}
-                    className="accent-[#831B84] h-4 w-4 shrink-0 cursor-pointer"
+                    className="accent-[#86198F] h-4 w-4 shrink-0 cursor-pointer"
                   />
                   <span className="text-[10px] font-black text-slate-400 w-4 shrink-0">{String.fromCharCode(65 + i)}</span>
                   <input
@@ -170,7 +170,7 @@ function QuestionEditor({ q, idx, onUpdate, onDelete, onMoveUp, onMoveDown, isFi
                     value={opt}
                     onChange={e => updateOption(i, e.target.value)}
                     placeholder={`Option ${String.fromCharCode(65 + i)}`}
-                    className="flex-1 rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-[#831B84] dark:text-slate-200 placeholder:text-slate-400"
+                    className="flex-1 rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-3 py-2 text-xs outline-none focus:border-[#86198F] dark:text-slate-200 placeholder:text-slate-400"
                   />
                 </div>
               ))}
@@ -184,7 +184,7 @@ function QuestionEditor({ q, idx, onUpdate, onDelete, onMoveUp, onMoveDown, isFi
                 {['True', 'False'].map((opt, i) => (
                   <label key={opt} className="flex items-center gap-2 cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-300">
                     <input type="radio" name={`correct-${q.id}`} checked={q.correct === i} onChange={() => update('correct', i)}
-                      className="accent-[#831B84] h-4 w-4 cursor-pointer" />
+                      className="accent-[#86198F] h-4 w-4 cursor-pointer" />
                     {i === 0 ? '✓' : '✗'} {opt}
                   </label>
                 ))}
@@ -205,7 +205,7 @@ function QuestionEditor({ q, idx, onUpdate, onDelete, onMoveUp, onMoveDown, isFi
                 value={q.explanation}
                 onChange={e => update('explanation', e.target.value)}
                 placeholder="Explain why the correct answer is correct..."
-                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-2.5 text-xs outline-none focus:border-[#831B84] dark:text-slate-200 resize-none placeholder:text-slate-400"
+                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-2.5 text-xs outline-none focus:border-[#86198F] dark:text-slate-200 resize-none placeholder:text-slate-400"
               />
             )}
           </div>
@@ -385,7 +385,7 @@ export default function CreateQuiz() {
             <Save className="h-3.5 w-3.5 mr-1" /> Draft
           </Button>
           <Button onClick={() => handleSave('Published')} disabled={saving} variant="primary"
-            className="rounded-xl bg-gradient-to-r from-[#831B84] to-[#FF6200] text-white font-bold border-0 cursor-pointer text-xs shadow-md">
+            className="rounded-xl bg-gradient-to-r from-[#86198F] to-[#FF6B00] text-white font-bold border-0 cursor-pointer text-xs shadow-md">
             {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : <Send className="h-3.5 w-3.5 mr-1" />}
             Publish
           </Button>
@@ -398,7 +398,7 @@ export default function CreateQuiz() {
           {[{ i: 1, label: 'Quiz Settings', icon: Settings }, { i: 2, label: `Questions (${questions.length})`, icon: BookOpen }].map(({ i, label, icon: Icon }) => (
             <button key={i} type="button" onClick={() => setStep(i)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer transition-all border-0 ${
-                step === i ? 'bg-[#831B84]/10 text-[#831B84] dark:text-[#FF6200]' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 bg-transparent'
+                step === i ? 'bg-[#86198F]/10 text-[#86198F] dark:text-[#FF6B00]' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 bg-transparent'
               }`}>
               <Icon className="h-3.5 w-3.5" /> {label}
             </button>
@@ -430,28 +430,28 @@ export default function CreateQuiz() {
 
             <div className="rounded-[20px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] p-6 shadow-sm space-y-5">
               <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <Settings className="h-4 w-4 text-[#831B84]" /> Basic Settings
+                <Settings className="h-4 w-4 text-[#86198F]" /> Basic Settings
               </h3>
 
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Quiz Title *</label>
                 <input type="text" value={title} onChange={e => setTitle(e.target.value)}
                   placeholder="e.g. Spring Boot Security & JWT Quiz"
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#831B84] dark:text-white placeholder:text-slate-400" />
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#86198F] dark:text-white placeholder:text-slate-400" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Course</label>
                   <select value={course} onChange={e => setCourse(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#831B84] dark:text-white">
+                    className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#86198F] dark:text-white">
                     {COURSES.map(c => <option key={c}>{c}</option>)}
                   </select>
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Subject</label>
                   <select value={subject} onChange={e => setSubject(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#831B84] dark:text-white">
+                    className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#86198F] dark:text-white">
                     {SUBJECTS.map(s => <option key={s}>{s}</option>)}
                   </select>
                 </div>
@@ -463,14 +463,14 @@ export default function CreateQuiz() {
                 </label>
                 <input type="text" value={topic} onChange={e => setTopic(e.target.value)}
                   placeholder="e.g. JWT Authentication, Docker Networking, Transformers..."
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#831B84] dark:text-white placeholder:text-slate-400" />
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#86198F] dark:text-white placeholder:text-slate-400" />
               </div>
 
               <div className="space-y-1.5">
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Description</label>
                 <textarea rows={2} value={description} onChange={e => setDescription(e.target.value)}
                   placeholder="Brief description of the quiz..."
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#831B84] dark:text-white resize-none placeholder:text-slate-400" />
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#86198F] dark:text-white resize-none placeholder:text-slate-400" />
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -483,7 +483,7 @@ export default function CreateQuiz() {
                   <div key={label} className="space-y-1.5">
                     <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{label}</label>
                     <input type={type} min={min} max={max} value={value} onChange={e => onChange(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#831B84] dark:text-white" />
+                      className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#86198F] dark:text-white" />
                   </div>
                 ))}
               </div>
@@ -492,14 +492,14 @@ export default function CreateQuiz() {
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Difficulty</label>
                   <select value={difficulty} onChange={e => setDifficulty(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#831B84] dark:text-white">
+                    className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#86198F] dark:text-white">
                     <option>Easy</option><option>Medium</option><option>Hard</option>
                   </select>
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Due Date</label>
                   <input type="date" value={dueDate} onChange={e => setDueDate(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#831B84] dark:text-white" />
+                    className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-slate-900 px-4 py-3 text-sm outline-none focus:border-[#86198F] dark:text-white" />
                 </div>
               </div>
 
@@ -512,7 +512,7 @@ export default function CreateQuiz() {
                 ].map(({ label, val, set }) => (
                   <label key={label} className="flex items-center gap-2 cursor-pointer">
                     <div onClick={() => set(v => !v)}
-                      className={`h-5 w-9 rounded-full transition-all cursor-pointer ${val ? 'bg-[#831B84]' : 'bg-slate-300 dark:bg-slate-700'} relative`}>
+                      className={`h-5 w-9 rounded-full transition-all cursor-pointer ${val ? 'bg-[#86198F]' : 'bg-slate-300 dark:bg-slate-700'} relative`}>
                       <div className={`h-4 w-4 rounded-full bg-white shadow absolute top-0.5 transition-all ${val ? 'left-4' : 'left-0.5'}`} />
                     </div>
                     <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">{label}</span>
@@ -523,7 +523,7 @@ export default function CreateQuiz() {
 
             <div className="flex justify-end">
               <Button onClick={() => setStep(2)} variant="primary"
-                className="rounded-xl bg-gradient-to-r from-[#831B84] to-[#FF6200] text-white font-bold border-0 cursor-pointer px-6 py-3">
+                className="rounded-xl bg-gradient-to-r from-[#86198F] to-[#FF6B00] text-white font-bold border-0 cursor-pointer px-6 py-3">
                 Next: Add Questions →
               </Button>
             </div>
@@ -547,7 +547,7 @@ export default function CreateQuiz() {
                   Regenerate
                 </button>
                 <button type="button" onClick={addQuestion}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#831B84]/30 bg-[#831B84]/5 text-[#831B84] font-bold text-xs cursor-pointer hover:bg-[#831B84]/10">
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#86198F]/30 bg-[#86198F]/5 text-[#86198F] font-bold text-xs cursor-pointer hover:bg-[#86198F]/10">
                   <Plus className="h-3.5 w-3.5" /> Add Question
                 </button>
               </div>
@@ -586,7 +586,7 @@ export default function CreateQuiz() {
                   />
                 ))}
                 <button type="button" onClick={addQuestion}
-                  className="w-full py-4 rounded-[20px] border-2 border-dashed border-slate-200 dark:border-[#334155] text-slate-400 hover:text-[#831B84] hover:border-[#831B84]/30 font-bold text-xs cursor-pointer transition-all flex items-center justify-center gap-2 bg-transparent">
+                  className="w-full py-4 rounded-[20px] border-2 border-dashed border-slate-200 dark:border-[#334155] text-slate-400 hover:text-[#86198F] hover:border-[#86198F]/30 font-bold text-xs cursor-pointer transition-all flex items-center justify-center gap-2 bg-transparent">
                   <Plus className="h-4 w-4" /> Add Another Question
                 </button>
               </div>
@@ -603,7 +603,7 @@ export default function CreateQuiz() {
                   <Save className="h-3.5 w-3.5 mr-1" /> Save Draft
                 </Button>
                 <Button onClick={() => handleSave('Published')} disabled={saving} variant="primary"
-                  className="rounded-xl bg-gradient-to-r from-[#831B84] to-[#FF6200] text-white font-bold border-0 cursor-pointer shadow-md">
+                  className="rounded-xl bg-gradient-to-r from-[#86198F] to-[#FF6B00] text-white font-bold border-0 cursor-pointer shadow-md">
                   {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : <Send className="h-3.5 w-3.5 mr-1" />}
                   Publish Quiz
                 </Button>

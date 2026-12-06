@@ -257,7 +257,7 @@ export default function CreateAssignment() {
           <Button 
             onClick={() => handleSave('Published')}
             variant="primary" 
-            className="rounded-xl bg-gradient-to-r from-[#831B84] to-[#FF6200] hover:opacity-90 text-white font-bold px-6 py-2.5 shadow-md cursor-pointer border-0"
+            className="rounded-xl bg-gradient-to-r from-[#86198F] to-[#FF6B00] hover:opacity-90 text-white font-bold px-6 py-2.5 shadow-md cursor-pointer border-0"
           >
             Publish
           </Button>
@@ -273,7 +273,7 @@ export default function CreateAssignment() {
           {/* Basic Information Card */}
           <div className="rounded-[24px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] p-7 shadow-sm space-y-6">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-[#334155]/60 pb-3">
-              <FileText className="h-5 w-5 text-[#831B84]" />
+              <FileText className="h-5 w-5 text-[#86198F]" />
               <span>Basic Information</span>
             </h3>
 
@@ -287,7 +287,7 @@ export default function CreateAssignment() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Spring Boot REST Endpoints Lab"
-                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#831B84] focus:bg-white dark:focus:bg-[#1E293B]"
+                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#86198F] focus:bg-white dark:focus:bg-[#1E293B]"
               />
             </div>
 
@@ -300,7 +300,7 @@ export default function CreateAssignment() {
                 <select
                   value={course}
                   onChange={(e) => setCourse(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#831B84] focus:bg-white dark:focus:bg-[#1E293B]"
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#86198F] focus:bg-white dark:focus:bg-[#1E293B]"
                 >
                   <option>Generative AI Foundations</option>
                   <option>Spring Boot Enterprise APIs</option>
@@ -318,7 +318,7 @@ export default function CreateAssignment() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="e.g. REST API, Docker Networking"
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#831B84] focus:bg-white"
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#86198F] focus:bg-white"
                 />
               </div>
             </div>
@@ -332,7 +332,7 @@ export default function CreateAssignment() {
                 <select
                   value={difficulty}
                   onChange={(e) => setDifficulty(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3.5 py-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#831B84] focus:bg-white"
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3.5 py-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#86198F] focus:bg-white"
                 >
                   <option>Easy</option>
                   <option>Medium</option>
@@ -347,7 +347,7 @@ export default function CreateAssignment() {
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3.5 py-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#831B84] focus:bg-white"
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3.5 py-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#86198F] focus:bg-white"
                 >
                   <option value="Assignment">Assignment</option>
                   <option value="Quiz">Quiz</option>
@@ -363,7 +363,7 @@ export default function CreateAssignment() {
                   value={maxMarks}
                   onChange={(e) => setMaxMarks(e.target.value)}
                   placeholder="e.g. 100"
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3.5 py-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#831B84] focus:bg-white"
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3.5 py-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#86198F] focus:bg-white"
                 />
               </div>
 
@@ -376,7 +376,7 @@ export default function CreateAssignment() {
                   value={passingMarks}
                   onChange={(e) => setPassingMarks(e.target.value)}
                   placeholder="e.g. 50"
-                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3.5 py-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#831B84] focus:bg-white"
+                  className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3.5 py-3 text-xs text-slate-900 dark:text-white outline-none focus:border-[#86198F] focus:bg-white"
                 />
               </div>
             </div>
@@ -391,7 +391,7 @@ export default function CreateAssignment() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Overview of the assignment task..."
-                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#831B84] focus:bg-white resize-none"
+                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#86198F] focus:bg-white resize-none"
               />
             </div>
 
@@ -404,7 +404,7 @@ export default function CreateAssignment() {
                 value={referenceLinks}
                 onChange={(e) => setReferenceLinks(e.target.value)}
                 placeholder="Insert documentation URLs (one per line)..."
-                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#831B84] focus:bg-white resize-none"
+                className="w-full rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-4.5 py-3.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-[#86198F] focus:bg-white resize-none"
               />
             </div>
           </div>
@@ -412,7 +412,7 @@ export default function CreateAssignment() {
           {/* Dynamic Rubric Builder */}
           <div className="rounded-[24px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] p-7 shadow-sm space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-[#334155]/60 pb-3">
-              <Settings2 className="h-5 w-5 text-[#831B84]" />
+              <Settings2 className="h-5 w-5 text-[#86198F]" />
               <span>Marking Rubrics builder</span>
             </h3>
 
@@ -422,7 +422,7 @@ export default function CreateAssignment() {
                 <div key={idx} className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-[#1E293B]/40 border border-slate-100 dark:border-white/[0.03] px-4 py-2.5">
                   <span className="text-xs font-bold text-slate-700 dark:text-slate-350">{rub.name}</span>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-black text-[#831B84] bg-[#831B84]/5 px-2.5 py-1 rounded-lg">{rub.points} pts</span>
+                    <span className="text-xs font-black text-[#86198F] bg-[#86198F]/5 px-2.5 py-1 rounded-lg">{rub.points} pts</span>
                     <button type="button" onClick={() => removeRubric(idx)} className="text-rose-500 hover:text-rose-600 border-0 bg-transparent cursor-pointer">
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -447,7 +447,7 @@ export default function CreateAssignment() {
                 placeholder="Points"
                 className="w-full sm:w-24 rounded-xl border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] px-3 py-2 text-xs text-slate-900 dark:text-white outline-none"
               />
-              <Button onClick={addRubric} variant="outline" className="rounded-xl border-[#831B84]/20 text-[#831B84] font-bold py-2 cursor-pointer whitespace-nowrap">
+              <Button onClick={addRubric} variant="outline" className="rounded-xl border-[#86198F]/20 text-[#86198F] font-bold py-2 cursor-pointer whitespace-nowrap">
                 Add Rubric
               </Button>
             </div>
@@ -456,7 +456,7 @@ export default function CreateAssignment() {
           {/* Dynamic Question Builder */}
           <div className="rounded-[24px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] p-7 shadow-sm space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-[#334155]/60 pb-3">
-              <Sparkles className="h-5 w-5 text-[#831B84]" />
+              <Sparkles className="h-5 w-5 text-[#86198F]" />
               <span>Questions Manager</span>
             </h3>
 
@@ -544,7 +544,7 @@ export default function CreateAssignment() {
           {/* Scheduling Card */}
           <div className="rounded-[24px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] p-6 shadow-sm space-y-5">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-[#334155]/60 pb-3">
-              <Calendar className="h-5 w-5 text-[#831B84]" />
+              <Calendar className="h-5 w-5 text-[#86198F]" />
               <span>Scheduling</span>
             </h3>
 
@@ -598,7 +598,7 @@ export default function CreateAssignment() {
           {/* Config Card */}
           <div className="rounded-[24px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] p-6 shadow-sm space-y-5">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-[#334155]/60 pb-3">
-              <Settings2 className="h-5 w-5 text-[#831B84]" />
+              <Settings2 className="h-5 w-5 text-[#86198F]" />
               <span>Config Details</span>
             </h3>
 

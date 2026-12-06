@@ -587,7 +587,7 @@ export default function StudentTracker() {
                           className="flex items-center justify-between rounded-xl border border-slate-100 p-3.5 dark:border-white/[0.03]"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#831B84]/10 text-[#831B84]">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#86198F]/10 text-[#86198F]">
                               <Award className="h-5 w-5" />
                             </div>
                             <div>

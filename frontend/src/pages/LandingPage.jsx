@@ -15,10 +15,21 @@ export default function LandingPage() {
   const navigate = useNavigate();
 
   return (
-    <div style={{ minHeight: '100vh', background: 'radial-gradient(circle at 50% 0%, var(--xebia-grey-light) 0%, var(--xebia-black) 100%)', display: 'flex', flexDirection: 'column' }}>
+    <div
+      className="flex min-h-screen flex-col"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 45% at 50% 0%, rgba(134, 25, 143, 0.05) 0%, #F8F9FC 65%)',
+        backgroundColor: '#F8F9FC',
+        color: '#171717',
+      }}
+    >
       <Navbar onSignInClick={() => navigate('/portal-selector')} />
 
-      <main id="overview" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '80px 20px', gap: '80px', maxWidth: '1200px', margin: '0 auto' }}>
+      <main
+        id="overview"
+        className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-12 px-5 pt-8 pb-16 sm:px-8 sm:pt-10 lg:gap-14"
+      >
         <Hero onSignInClick={() => navigate('/portal-selector')} />
         <Problem />
         <Features />

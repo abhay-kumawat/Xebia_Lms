@@ -5,45 +5,45 @@ export default function Features() {
   const capabilities = [
     {
       title: 'Cloud',
-      icon: <Cloud size={24} color="#FF6200" />,
+      icon: <Cloud size={24} color="#FF6B00" />,
       desc: 'Strategy, architecture migration, and cloud-native software engineering. Certified training across AWS, Microsoft Azure, and Google Cloud.'
     },
     {
       title: 'Data & AI',
-      icon: <Database size={24} color="#FF6200" />,
+      icon: <Database size={24} color="#FF6B00" />,
       desc: 'Build scalable data pipelines, design advanced machine learning models, and implement production-ready Generative AI solutions safely.'
     },
     {
       title: 'DevOps',
-      icon: <GitBranch size={24} color="#FF6200" />,
+      icon: <GitBranch size={24} color="#FF6B00" />,
       desc: 'Establish high-performance developer platforms. Standardize continuous delivery pipelines, Kubernetes scaling, and SRE operations.'
     },
     {
       title: 'Intelligent Automation',
-      icon: <Cpu size={24} color="#FF6200" />,
+      icon: <Cpu size={24} color="#FF6B00" />,
       desc: 'Deploy low-code solutions like Appian and Mendix to automate mission-critical banking operations, customer portals, and workflows.'
     },
     {
       title: 'Agile & Leadership',
-      icon: <Layers size={24} color="#FF6200" />,
+      icon: <Layers size={24} color="#FF6B00" />,
       desc: 'Transform product management, train Scrum Masters, Agile coaches, and align business strategy with technical delivery.'
     },
     {
       title: 'Software Development',
-      icon: <Terminal size={24} color="#FF6200" />,
+      icon: <Terminal size={24} color="#FF6B00" />,
       desc: 'Develop secure, microservices-based backend architectures, cloud-ready applications, and modern frontend user experiences.'
     }
   ];
 
   return (
-    <section id="features" style={{ padding: '40px 20px', display: 'flex', flexDirection: 'column', gap: '30px' }}>
+    <section id="features" style={{ padding: '48px 0 16px 0', display: 'flex', flexDirection: 'column', gap: '30px', borderTop: '1px solid #E2E5F0' }}>
       
       {/* Section Header */}
       <div>
-        <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#000000', marginBottom: '12px', letterSpacing: '-0.02em' }}>
+        <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '36px', fontWeight: '800', color: '#171717', marginBottom: '12px', letterSpacing: '-0.02em', lineHeight: '1.2' }}>
           Our fields of expertise.
         </h2>
-        <p style={{ fontSize: '16px', color: 'var(--text-secondary)', maxWidth: '640px', lineHeight: '1.6' }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: '#555555', maxWidth: '640px', lineHeight: '1.65', margin: 0 }}>
           Explore our primary disciplines. We train teams and individuals across the entire digital technology spectrum.
         </p>
       </div>
@@ -59,26 +59,26 @@ export default function Features() {
             key={cap.title}
             className="feature-card"
             style={{
-              background: '#ffffff',
-              border: '1px solid #E6E6E6',
-              borderRadius: '12px',
+              background: '#FFFFFF',
+              border: '1px solid #E2E5F0',
+              borderRadius: '14px',
               padding: '30px',
               display: 'flex',
               flexDirection: 'column',
               gap: '16px',
-              boxShadow: '0 4px 20px rgba(0,0,0,0.01)',
+              boxShadow: '0 4px 20px rgba(23, 23, 23, 0.03)',
               transition: 'transform 0.2s, border-color 0.2s, box-shadow 0.2s',
               cursor: 'pointer'
             }}
             onMouseOver={(e) => {
               e.currentTarget.style.transform = 'translateY(-4px)';
-              e.currentTarget.style.borderColor = '#FF6200';
-              e.currentTarget.style.boxShadow = '0 10px 25px rgba(108, 29, 95, 0.05)';
+              e.currentTarget.style.borderColor = '#FF6B00';
+              e.currentTarget.style.boxShadow = '0 12px 28px rgba(134, 25, 143, 0.08)';
             }}
             onMouseOut={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.borderColor = '#E6E6E6';
-              e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.01)';
+              e.currentTarget.style.borderColor = '#E2E5F0';
+              e.currentTarget.style.boxShadow = '0 4px 20px rgba(23, 23, 23, 0.03)';
             }}
           >
             {/* Slide-up Hover Overlay */}
@@ -90,7 +90,7 @@ export default function Features() {
                 left: 0,
                 width: '100%',
                 height: '100%',
-                background: '#831B84',
+                background: '#86198F',
                 padding: '30px',
                 boxSizing: 'border-box',
                 display: 'flex',
@@ -119,7 +119,7 @@ export default function Features() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   background: '#ffffff',
-                  color: '#831B84',
+                  color: '#86198F',
                   padding: '10px 20px',
                   borderRadius: '24px',
                   fontSize: '13px',
@@ -139,10 +139,10 @@ export default function Features() {
 
             {/* Normal State Card Content */}
             <div style={{
-              background: 'rgba(108, 29, 95, 0.06)',
+              background: 'rgba(134, 25, 143, 0.07)',
               width: '48px',
               height: '48px',
-              borderRadius: '8px',
+              borderRadius: '10px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -150,11 +150,11 @@ export default function Features() {
               {cap.icon}
             </div>
             
-            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#000000', margin: 0 }}>
+            <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: '800', color: '#171717', margin: 0 }}>
               {cap.title}
             </h3>
             
-            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#555555', lineHeight: '1.65', margin: 0 }}>
               {cap.desc}
             </p>
           </div>

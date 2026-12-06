@@ -42,7 +42,7 @@ export default function CertificateViewer() {
     return (
       <div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-[#0B1120]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#831B84] border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#86198F] border-t-transparent" />
           <p className="text-sm font-bold text-slate-400">Loading certificate...</p>
         </div>
       </div>
@@ -76,7 +76,7 @@ export default function CertificateViewer() {
           <Button
             onClick={() => navigate(`/verify-certificate?id=${cert.certificateId}`)}
             variant="outline"
-            className="rounded-xl border-slate-200 dark:border-[#334155] text-slate-600 dark:text-slate-350 font-bold px-4 py-2 cursor-pointer flex items-center gap-1.5 text-xs"
+            className="rounded-xl border-slate-200 dark:border-[#334155] text-slate-600 dark:text-slate-300 font-bold px-4 py-2 cursor-pointer flex items-center gap-1.5 text-xs"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Verify Online</span>
@@ -84,7 +84,7 @@ export default function CertificateViewer() {
           <Button
             onClick={() => window.print()}
             variant="primary"
-            className="rounded-xl bg-gradient-to-r from-[#831B84] to-[#FF6200] hover:opacity-90 text-white font-bold px-5 py-2 shadow-md cursor-pointer border-0 flex items-center gap-1.5 text-xs"
+            className="rounded-xl bg-gradient-to-r from-[#86198F] to-[#FF6B00] hover:opacity-90 text-white font-bold px-5 py-2 shadow-md cursor-pointer border-0 flex items-center gap-1.5 text-xs"
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Download / Print PDF</span>
@@ -104,7 +104,7 @@ export default function CertificateViewer() {
           </div>
 
           {/* Decorative top gradient bar */}
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#831B84] via-amber-500 to-[#FF6200]" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#86198F] via-amber-500 to-[#FF6B00]" />
 
           {/* Inner border */}
           <div className="border-[2px] border-double border-amber-400/40 dark:border-amber-600/30 p-8 rounded-2xl min-h-[520px] flex flex-col">
@@ -112,7 +112,7 @@ export default function CertificateViewer() {
             {/* Header */}
             <div className="flex justify-between items-start mb-8">
               <div className="flex items-center gap-2.5">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#831B84] to-[#FF6200] flex items-center justify-center font-black text-white text-sm shadow-md">
+                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#86198F] to-[#FF6B00] flex items-center justify-center font-black text-white text-sm shadow-md">
                   X
                 </div>
                 <div>
@@ -142,7 +142,7 @@ export default function CertificateViewer() {
                 </h2>
               </div>
 
-              <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#831B84] dark:text-[#FF6200] border-b-2 border-amber-400/30 pb-3 px-8">
+              <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#86198F] dark:text-[#FF6B00] border-b-2 border-amber-400/30 pb-3 px-8">
                 {cert.studentName}
               </h1>
 
@@ -200,7 +200,7 @@ export default function CertificateViewer() {
                     <span className="text-[10px] font-black text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
                       Score: {cert.marksObtained}%
                     </span>
-                    <span className="text-[10px] font-black text-[#831B84] dark:text-[#FF6200] bg-[#831B84]/10 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-black text-[#86198F] dark:text-[#FF6B00] bg-[#86198F]/10 px-2 py-0.5 rounded-full">
                       Grade: {cert.grade}
                     </span>
                   </div>
@@ -237,7 +237,7 @@ export default function CertificateViewer() {
             <Button
               onClick={() => window.print()}
               variant="primary"
-              className="rounded-xl bg-gradient-to-r from-[#831B84] to-[#FF6200] text-white font-bold px-4 py-2 border-0 cursor-pointer flex items-center gap-1.5 text-xs"
+              className="rounded-xl bg-gradient-to-r from-[#86198F] to-[#FF6B00] text-white font-bold px-4 py-2 border-0 cursor-pointer flex items-center gap-1.5 text-xs"
             >
               <Download className="h-3.5 w-3.5" /> Download PDF
             </Button>

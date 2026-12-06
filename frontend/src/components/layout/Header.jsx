@@ -1,13 +1,13 @@
 'use client';
 
-import { Bell, Search, User, Sun, Moon, SlidersHorizontal, Check, X, BookOpen, Users, FolderTree, FileText, Landmark } from 'lucide-react';
+import { Bell, Search, Sun, Moon, SlidersHorizontal, X, BookOpen, Users, FolderTree, FileText, Landmark, Menu, LogOut, ArrowLeftRight } from 'lucide-react';
 import { useCatalog } from '@/hooks/useCatalog';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { cn, formatDateTime } from '@/utils';
-import Button from '@/components/ui/Button';
 import { useAuth } from '@/hooks/useAuth';
+import { useTheme } from '@/context/ThemeContext';
 
 // Highlight helper
 function highlightText(text, query) {
@@ -29,15 +29,16 @@ function highlightText(text, query) {
   );
 }
 
-export default function Header({ title, subtitle }) {
+export default function Header({ title, subtitle, onMenuClick }) {
   const {
     courses, categories, students, mediaLibrary, instructors,
-    notifications, markAllNotificationsAsRead, clearNotifications, branding
+    notifications, markAllNotificationsAsRead, clearNotifications
   } = useCatalog();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   
   const navigate = useNavigate();
-  const [theme, setTheme] = useState('light');
+  const [profileOpen, setProfileOpen] = useState(false);
   
   // Search & Filter state
   const [searchQuery, setSearchQuery] = useState('');
@@ -54,40 +55,18 @@ export default function Header({ title, subtitle }) {
   const searchRef = useRef(null);
   const filterRef = useRef(null);
   const notifRef = useRef(null);
-
-  useEffect(() => {
-    // Theme sync
-    const savedTheme = localStorage.getItem('theme');
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const activeTheme = savedTheme || systemTheme;
-    setTheme(activeTheme);
-    if (activeTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, []);
+  const profileRef = useRef(null);
 
   useEffect(() => {
     const clickHandler = (e) => {
       if (searchRef.current && !searchRef.current.contains(e.target)) setSearchOpen(false);
       if (filterRef.current && !filterRef.current.contains(e.target)) setFilterOpen(false);
       if (notifRef.current && !notifRef.current.contains(e.target)) setNotifOpen(false);
+      if (profileRef.current && !profileRef.current.contains(e.target)) setProfileOpen(false);
     };
     document.addEventListener('mousedown', clickHandler);
     return () => document.removeEventListener('mousedown', clickHandler);
   }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    localStorage.setItem('theme', nextTheme);
-    if (nextTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  };
 
   // Filter Checkbox Toggles
   const handleFilterToggle = (val) => {
@@ -231,36 +210,52 @@ export default function Header({ title, subtitle }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 dark:border-white/[0.05] bg-white/90 dark:bg-[#0C0D12]/90 backdrop-blur-xl px-6 transition-all duration-300 shadow-sm dark:shadow-md dark:shadow-black/20">
-      <div>
-        {title && (
-          <h1 className="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
-            {title}
-          </h1>
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E5E7EB] bg-white/95 px-4 backdrop-blur-md transition-colors duration-200 sm:px-6 dark:border-slate-800 dark:bg-slate-900/95">
+      <div className="flex min-w-0 items-center gap-3">
+        {onMenuClick && (
+          <button
+            type="button"
+            onClick={onMenuClick}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#252525] hover:border-[#86198F]/40 hover:text-[#86198F] lg:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+            aria-label="Open navigation menu"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
         )}
-        {subtitle && <p className="text-[11px] text-slate-500 dark:text-slate-500 mt-0.5 leading-none">{subtitle}</p>}
+        <div className="min-w-0">
+          {title && (
+            <h1 className="truncate font-display text-base font-bold text-[#171717] sm:text-lg dark:text-white">
+              {title}
+            </h1>
+          )}
+          {subtitle && (
+            <p className="hidden truncate text-xs text-[#555555] sm:block dark:text-slate-400">
+              {subtitle}
+            </p>
+          )}
+        </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5 sm:gap-3">
         
         {/* Global Search Bar */}
-        <div className="relative" ref={searchRef}>
+        <div className="relative hidden md:block" ref={searchRef}>
           <div className="relative flex items-center gap-2">
-            <div className="relative w-64 md:w-80">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-450 dark:text-slate-500" />
+            <div className="relative w-56 lg:w-72">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#555555] dark:text-slate-400" />
               <input
                 type="search"
                 value={searchQuery}
                 onFocus={() => setSearchOpen(true)}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search catalog..."
-                className="w-full rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] py-2 pl-10 pr-4 text-sm text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-650 hover:border-slate-350 dark:hover:border-white/[0.14] focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/20 outline-none transition-all"
+                className="w-full rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] py-2 pl-9 pr-4 text-sm text-[#171717] placeholder:text-[#555555]/60 hover:border-[#86198F]/40 focus:border-[#86198F] focus:bg-white focus:ring-2 focus:ring-[#86198F]/15 outline-none transition-all dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-450 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 bg-transparent border-0 cursor-pointer p-0"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#555555] hover:text-[#171717] dark:text-slate-400 dark:hover:text-white bg-transparent border-0 cursor-pointer p-0"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -282,7 +277,7 @@ export default function Header({ title, subtitle }) {
               >
                 <SlidersHorizontal className="h-4 w-4" />
                 {selectedFilters.length < 12 && (
-                  <span className="ml-1 text-[10px] font-bold bg-purple-650 text-white rounded-full h-4 w-4 flex items-center justify-center">
+                  <span className="ml-1 text-[10px] font-bold bg-purple-600 text-white rounded-full h-4 w-4 flex items-center justify-center">
                     {selectedFilters.length}
                   </span>
                 )}
@@ -382,7 +377,7 @@ export default function Header({ title, subtitle }) {
                 exit={{ opacity: 0, y: 8 }}
                 className="absolute left-0 mt-2 z-40 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1017] p-2 shadow-2xl shadow-slate-100 dark:shadow-black/40 overflow-hidden"
               >
-                <div className="px-3 py-1.5 border-b border-slate-100 dark:border-white/[0.06] text-[10px] uppercase font-bold tracking-wider text-slate-450 dark:text-slate-500">
+                <div className="px-3 py-1.5 border-b border-slate-100 dark:border-white/[0.06] text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">
                   Live Search Results ({searchResults.length})
                 </div>
                 {searchResults.length === 0 ? (
@@ -460,7 +455,7 @@ export default function Header({ title, subtitle }) {
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] px-3 py-2">
                   <span className="text-xs font-bold text-slate-800 dark:text-white">System Notifications</span>
                   <div className="flex gap-2">
-                    <button type="button" onClick={markAllNotificationsAsRead} className="text-[10px] font-semibold text-purple-650 dark:text-purple-400 hover:opacity-85 bg-transparent border-0 cursor-pointer">Mark all read</button>
+                    <button type="button" onClick={markAllNotificationsAsRead} className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 hover:opacity-85 bg-transparent border-0 cursor-pointer">Mark all read</button>
                     <span className="text-slate-200 dark:text-white/10">|</span>
                     <button type="button" onClick={clearNotifications} className="text-[10px] font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 bg-transparent border-0 cursor-pointer">Clear</button>
                   </div>
@@ -486,7 +481,7 @@ export default function Header({ title, subtitle }) {
                         <div className="pl-3">
                           <h4 className="font-semibold text-xs text-slate-800 dark:text-white">{notif.title}</h4>
                           <p className="text-[10px] text-slate-500 mt-0.5">{notif.message}</p>
-                          <p className="text-[9px] text-slate-400 dark:text-slate-650 mt-1 font-medium">{formatDateTime(notif.createdAt)}</p>
+                          <p className="text-[9px] text-slate-400 dark:text-slate-600 mt-1 font-medium">{formatDateTime(notif.createdAt)}</p>
                         </div>
                       </div>
                     ))}
@@ -497,12 +492,66 @@ export default function Header({ title, subtitle }) {
           </AnimatePresence>
         </div>
 
-        {/* User profile dropdown indicator */}
-        <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 dark:border-white/[0.08] px-3 py-1.5 bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-105 dark:hover:bg-white/[0.07] transition-all cursor-default">
-          <div className="h-7 w-7 rounded-lg bg-gradient-to-tr from-[#831B84] to-[#FF6200] flex items-center justify-center text-xs font-black text-white shrink-0">
-            {(user?.fullName || 'A')[0].toUpperCase()}
-          </div>
-          <span className="hidden sm:inline text-sm font-semibold text-slate-700 dark:text-slate-200">{user?.fullName || 'Admin'}</span>
+        {/* User profile dropdown */}
+        <div className="relative" ref={profileRef}>
+          <button
+            type="button"
+            onClick={() => setProfileOpen(!profileOpen)}
+            className="flex items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-white px-3 py-1.5 shadow-sm transition-all hover:border-[#86198F]/35 hover:bg-[#F8F9FC] dark:border-slate-700 dark:bg-slate-800 cursor-pointer"
+          >
+            <div
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold text-white"
+              style={{ background: 'linear-gradient(135deg, #86198F 0%, #FF6B00 100%)' }}
+            >
+              {(user?.fullName || 'A')[0].toUpperCase()}
+            </div>
+            <span className="hidden sm:inline text-xs font-bold text-[#171717] dark:text-slate-200">{user?.fullName || 'Admin'}</span>
+          </button>
+
+          <AnimatePresence>
+            {profileOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                transition={{ duration: 0.18 }}
+                className="absolute right-0 top-full mt-2 z-50 w-56 rounded-2xl border border-[#E5E7EB] bg-white p-2.5 shadow-modal space-y-1 dark:border-slate-700 dark:bg-slate-900"
+              >
+                <div className="mb-1.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-3 py-2.5 dark:border-slate-800 dark:bg-slate-800">
+                  <h4 className="truncate text-xs font-extrabold text-[#171717] dark:text-white">
+                    {user?.fullName || 'Admin User'}
+                  </h4>
+                  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#86198F] dark:text-purple-400">
+                    Administrator
+                  </p>
+                </div>
+
+                <Link
+                  to="/portal-selector"
+                  onClick={() => setProfileOpen(false)}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[#252525] transition-colors hover:bg-[#F8F9FC] hover:text-[#86198F] dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  <ArrowLeftRight className="h-4 w-4 text-[#86198F]" />
+                  <span>Switch Portal</span>
+                </Link>
+
+                <div className="my-1 border-t border-[#E5E7EB] dark:border-slate-800" />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProfileOpen(false);
+                    logout();
+                    navigate('/');
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-bold text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40 cursor-pointer"
+                >
+                  <LogOut className="h-4 w-4" />
+                  <span>Sign Out</span>
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </header>

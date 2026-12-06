@@ -786,7 +786,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
             {/* Scrollable Modules List */}
             <div className="flex-1 overflow-y-auto scrollbar-thin divide-y divide-brand-border dark:divide-slate-800 bg-white dark:bg-slate-900">
               {course.modules?.length === 0 ? (
-                <div className="p-8 text-center text-brand-text-secondary dark:text-slate-450">
+                <div className="p-8 text-center text-brand-text-secondary dark:text-slate-400">
                   No modules created yet. Click "Add Module" to start.
                 </div>
               ) : (
@@ -1004,11 +1004,11 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
             {/* Scrollable Submodules list */}
             <div className="flex-1 overflow-y-auto scrollbar-thin px-5 py-4 space-y-3">
               {!activeModule ? (
-                <div className="text-center py-12 text-brand-text-secondary dark:text-slate-450 bg-white dark:bg-slate-900 border border-brand-border dark:border-slate-800 rounded-xl">
+                <div className="text-center py-12 text-brand-text-secondary dark:text-slate-400 bg-white dark:bg-slate-900 border border-brand-border dark:border-slate-800 rounded-xl">
                   Select a Module in the left panel to manage its submodules.
                 </div>
               ) : activeModule.submodules?.length === 0 ? (
-                <div className="text-center py-12 text-brand-text-secondary dark:text-slate-450 bg-white dark:bg-slate-900 border border-brand-border dark:border-slate-800 rounded-xl">
+                <div className="text-center py-12 text-brand-text-secondary dark:text-slate-400 bg-white dark:bg-slate-900 border border-brand-border dark:border-slate-800 rounded-xl">
                   No submodules inside this module yet. Click "Add Submodule" to start.
                 </div>
               ) : (
@@ -1029,7 +1029,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                         <button onClick={() => handleMoveSubmodule(sub, 'down')} className="hover:text-brand-primary"><ChevronDown className="h-3 w-3" /></button>
                       </div>
                       <div 
-                        className="w-7 h-7 rounded-md flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border border-brand-border dark:border-slate-700 bg-brand-surface dark:bg-slate-850 text-brand-text-secondary"
+                        className="w-7 h-7 rounded-md flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border border-brand-border dark:border-slate-700 bg-brand-surface dark:bg-slate-800 text-brand-text-secondary"
                       >
                         {String(idx + 1).padStart(2, '0')}
                       </div>
@@ -1039,7 +1039,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                             <div className="text-sm font-bold text-brand-text-primary dark:text-slate-100 leading-snug truncate">
                               {sub.title}
                             </div>
-                            <div className="text-xs font-mono text-brand-text-secondary dark:text-slate-450 mt-0.5 truncate">
+                            <div className="text-xs font-mono text-brand-text-secondary dark:text-slate-400 mt-0.5 truncate">
                               /{sub.slug}
                             </div>
                             <div className="text-xs text-brand-text-secondary dark:text-slate-400 mt-1 truncate">
@@ -1209,7 +1209,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                     <div className="rounded-lg border border-brand-border dark:border-slate-800 overflow-hidden bg-brand-surface dark:bg-slate-800/40">
                       <div 
                         onClick={() => setSeoExpanded(!seoExpanded)}
-                        className="flex items-center justify-between px-4 py-3 bg-brand-surface dark:bg-slate-800 border-b border-brand-border dark:border-slate-850 cursor-pointer"
+                        className="flex items-center justify-between px-4 py-3 bg-brand-surface dark:bg-slate-800 border-b border-brand-border dark:border-slate-800 cursor-pointer"
                       >
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-bold text-brand-text-primary dark:text-slate-100">SEO &amp; Metadata</span>
@@ -1229,7 +1229,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                                 placeholder="Meta title..."
                                 className="w-full border border-brand-border dark:border-slate-750 bg-brand-surface dark:bg-slate-800 text-xs px-3 py-2 text-brand-text-primary dark:text-slate-100 rounded-md focus:outline-none"
                               />
-                              <span className="absolute right-2 bottom-2 text-[9px] text-brand-text-secondary dark:text-slate-450">{submoduleForm.metaTitle.length}/70</span>
+                              <span className="absolute right-2 bottom-2 text-[9px] text-brand-text-secondary dark:text-slate-400">{submoduleForm.metaTitle.length}/70</span>
                             </div>
                           </div>
                           <div>
@@ -1251,7 +1251,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                                 placeholder="Meta description..."
                                 className="w-full border border-brand-border dark:border-slate-750 bg-brand-surface dark:bg-slate-800 text-xs px-3 py-2 text-brand-text-primary dark:text-slate-100 rounded-md min-h-[48px] focus:outline-none"
                               />
-                              <span className="absolute right-2 bottom-2 text-[9px] text-brand-text-secondary dark:text-slate-450">{submoduleForm.metaDescription.length}/320</span>
+                              <span className="absolute right-2 bottom-2 text-[9px] text-brand-text-secondary dark:text-slate-400">{submoduleForm.metaDescription.length}/320</span>
                             </div>
                           </div>
                           <div>
@@ -1311,7 +1311,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                     </h1>
                   </div>
                 </div>
-                <div className="flex items-center gap-4 ml-12 text-xs text-brand-text-secondary dark:text-slate-450">
+                <div className="flex items-center gap-4 ml-12 text-xs text-brand-text-secondary dark:text-slate-400">
                   <span className="flex items-center gap-1.5 font-mono">
                     <span className="font-semibold text-brand-text-secondary dark:text-slate-400">slug:</span>
                     /{activeSubmodule?.slug}
@@ -1357,7 +1357,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                 <div className="text-center py-12 bg-white dark:bg-slate-900 border border-brand-border dark:border-slate-800 rounded-xl p-8">
                   <UploadCloud className="h-8 w-8 text-brand-text-secondary mx-auto mb-2 opacity-50" />
                   <p className="text-sm font-bold text-brand-text-primary dark:text-slate-200">No content blocks yet</p>
-                  <p className="text-xs text-brand-text-secondary dark:text-slate-450 mt-1 max-w-sm mx-auto">
+                  <p className="text-xs text-brand-text-secondary dark:text-slate-400 mt-1 max-w-sm mx-auto">
                     Create headings, code snippets, videos, tables or callouts below.
                   </p>
                 </div>
@@ -1454,7 +1454,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                 style={{ borderTop: `3px solid ${currentTypeColor}` }}
               >
                 {/* Header */}
-                <div className="flex items-center justify-between px-6 py-4 border-b border-brand-border dark:border-slate-850">
+                <div className="flex items-center justify-between px-6 py-4 border-b border-brand-border dark:border-slate-800">
                   <div className="flex items-center gap-2.5">
                     <span
                       className="text-xs font-bold px-2.5 py-1 rounded-full text-white capitalize"
@@ -1475,7 +1475,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                 </div>
 
                 {/* Block type pill list selector */}
-                <div className="px-6 pt-5 pb-4 border-b border-brand-border dark:border-slate-850">
+                <div className="px-6 pt-5 pb-4 border-b border-brand-border dark:border-slate-800">
                   <div className="text-xs font-semibold text-brand-text-secondary dark:text-slate-400 mb-3 uppercase tracking-wider">
                     Block Type
                   </div>
@@ -1739,7 +1739,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                           </div>
                           {/* File upload drag & drop inside image form */}
                           <div
-                            className="border border-dashed border-brand-border dark:border-slate-700 rounded-lg p-4 text-center bg-brand-surface dark:bg-slate-850 cursor-pointer"
+                            className="border border-dashed border-brand-border dark:border-slate-700 rounded-lg p-4 text-center bg-brand-surface dark:bg-slate-800 cursor-pointer"
                             onClick={() => {
                               const input = document.createElement('input');
                               input.type = 'file';
@@ -1867,11 +1867,11 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                             borderLeftColor: currentTypeColor
                           }}
                         />
-                        <p className="text-[11px] text-brand-text-secondary dark:text-slate-450 mt-1.5 flex items-center gap-1">
+                        <p className="text-[11px] text-brand-text-secondary dark:text-slate-400 mt-1.5 flex items-center gap-1">
                           <span>ℹ️</span>
                           <span>Enter as JSON array or Markdown table</span>
                         </p>
-                        <div className="mt-2 rounded-lg border border-brand-border dark:border-slate-800 px-4 py-3 bg-brand-surface dark:bg-slate-850 text-xs font-mono text-brand-text-secondary leading-relaxed">
+                        <div className="mt-2 rounded-lg border border-brand-border dark:border-slate-800 px-4 py-3 bg-brand-surface dark:bg-slate-800 text-xs font-mono text-brand-text-secondary leading-relaxed">
                           {"// JSON example: [[\"Op\",\"Time\"],[\"Access\",\"O(1)\"],[\"Search\",\"O(n)\"]]"}
                         </div>
                       </div>
@@ -1937,7 +1937,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                           
                           {/* File upload drag & drop inside PDF/PPT form */}
                           <div
-                            className="border border-dashed border-brand-border dark:border-slate-700 rounded-lg p-4 text-center bg-brand-surface dark:bg-slate-850 cursor-pointer"
+                            className="border border-dashed border-brand-border dark:border-slate-700 rounded-lg p-4 text-center bg-brand-surface dark:bg-slate-800 cursor-pointer"
                             onClick={() => {
                               const input = document.createElement('input');
                               input.type = 'file';
@@ -2073,7 +2073,7 @@ function CourseBuilderWorkspaceContent({ course, catalog, showToast, urlPrefix }
                   </div>
 
                   {/* Actions Footer */}
-                  <div className="flex items-center justify-between pt-3 border-t border-brand-border dark:border-slate-850">
+                  <div className="flex items-center justify-between pt-3 border-t border-brand-border dark:border-slate-800">
                     <span className="text-xs text-brand-text-secondary flex items-center gap-1.5">
                       <span>ℹ️</span>
                       <span>Block will be added at position {contentForm.contentOrder}</span>

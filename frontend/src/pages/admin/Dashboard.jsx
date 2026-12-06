@@ -18,7 +18,7 @@ import Badge from '@/components/ui/Badge';
 
 export default function Dashboard() {
   const { showToast } = useToast();
-  const panelClass = 'rounded-[28px] border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.03] p-6 shadow-sm dark:shadow-xl ring-1 ring-slate-100/50 dark:ring-white/[0.04] backdrop-blur-xl transition-all duration-300 text-slate-850 dark:text-slate-100';
+  const panelClass = 'rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 text-[#171717] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100';
   
   // Tab states
   const [activeTab, setActiveTab] = useState('summary');
@@ -35,18 +35,18 @@ export default function Dashboard() {
   const [syncing, setSyncing] = useState(false);
 
   const adminCards = [
-    { title: 'Course Registry', sub: 'Manage learning syllabus catalogs', icon: BookOpen, to: '/admin/courses', color: 'from-[#831B84] to-[#4A1E47]' },
-    { title: 'Category Manager', sub: 'Group curriculum topics', icon: FolderPlus, to: '/admin/categories', color: 'from-[#FF6200] to-[#5B1E53]' },
-    { title: 'User Directory', sub: 'Nominated employee directory', icon: Users, to: '/admin/dashboard', color: 'from-[#4A1E47] to-[#331431]' },
-    { title: 'Media Library', sub: 'Manage global resource files', icon: HardDrive, to: '/admin/media', color: 'from-[#01AC9F] to-[#018d82]' },
-    { title: 'Upload Center', sub: 'Upload study files and notes', icon: Plus, to: '/admin/upload-content', color: 'from-[#5C4F61] to-[#3D3441]' },
-    { title: 'System Branding', sub: 'Dynamic primary & secondary colors', icon: Sparkles, action: () => setShowBranding(true), color: 'from-[#793B74] to-[#51234E]' },
-    { title: 'Global Analytics', sub: 'Platform learning coverage rates', icon: BarChart2, action: () => setActiveTab('coverage'), color: 'from-[#01AC9F] to-[#0b7f76]' },
-    { title: 'AI Syllabus Builder', sub: 'Draft modules from prompt outline', icon: Brain, action: () => setShowAIBuilder(true), color: 'from-[#5B1E53] to-[#3f1239]' },
-    { title: 'Zoho Sync Pipeline', sub: 'Zoho integration synchronization', icon: Zap, action: () => setShowZohoSync(true), color: 'from-[#FF6200] to-[#cc4e00]' },
-    { title: 'Audit Event Logs', sub: 'Administrator action trail', icon: ClipboardList, action: () => setShowLogs(true), color: 'from-[#855889] to-[#5C395F]' },
-    { title: 'Academic Settings', sub: 'Configure session structures', icon: CheckSquare, action: () => setShowSettings(true), color: 'from-[#91759E] to-[#674F73]' },
-    { title: 'Academy Impact', sub: 'Enterprise learning certifications', icon: Award, action: () => setShowImpact(true), color: 'from-[#831B84] to-[#FF6200]' }
+    { title: 'Course Registry', sub: 'Manage learning syllabus catalogs', icon: BookOpen, to: '/admin/courses', accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+    { title: 'Category Manager', sub: 'Group curriculum topics', icon: FolderPlus, to: '/admin/categories', accent: '#FF6B00', bg: 'rgba(255, 107, 0, 0.10)' },
+    { title: 'User Management', sub: 'Google accounts, roles & invites', icon: Users, to: '/admin/users', accent: '#01AC9F', bg: 'rgba(1, 172, 159, 0.10)' },
+    { title: 'Media Library', sub: 'Manage global resource files', icon: HardDrive, to: '/admin/media', accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+    { title: 'Upload Center', sub: 'Upload study files and notes', icon: Plus, to: '/admin/upload-content', accent: '#FF6B00', bg: 'rgba(255, 107, 0, 0.10)' },
+    { title: 'System Branding', sub: 'Dynamic primary & secondary colors', icon: Sparkles, action: () => setShowBranding(true), accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+    { title: 'Global Analytics', sub: 'Platform learning coverage rates', icon: BarChart2, action: () => setActiveTab('coverage'), accent: '#01AC9F', bg: 'rgba(1, 172, 159, 0.10)' },
+    { title: 'AI Syllabus Builder', sub: 'Draft modules from prompt outline', icon: Brain, action: () => setShowAIBuilder(true), accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+    { title: 'Zoho Sync Pipeline', sub: 'Zoho integration synchronization', icon: Zap, action: () => setShowZohoSync(true), accent: '#FF6B00', bg: 'rgba(255, 107, 0, 0.10)' },
+    { title: 'Audit Event Logs', sub: 'Administrator action trail', icon: ClipboardList, action: () => setShowLogs(true), accent: '#555555', bg: 'rgba(85, 85, 85, 0.10)' },
+    { title: 'Academic Settings', sub: 'Configure session structures', icon: CheckSquare, action: () => setShowSettings(true), accent: '#01AC9F', bg: 'rgba(1, 172, 159, 0.10)' },
+    { title: 'Academy Impact', sub: 'Enterprise learning certifications', icon: Award, action: () => setShowImpact(true), accent: '#FF6B00', bg: 'rgba(255, 107, 0, 0.10)' }
   ];
 
   const handleGenerateSyllabus = () => {
@@ -466,30 +466,33 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-surface dark:bg-[#09090E] text-slate-800 dark:text-slate-100 px-8 pb-8 pt-6 transition-colors duration-300">
+    <div className="min-h-screen bg-[#F8F9FC] text-[#171717] px-5 pb-10 pt-6 sm:px-8 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
       
       {/* ── Premium Hero Header ── */}
       <div
-        style={{ background: 'linear-gradient(135deg, #2E1065 0%, #4C1D95 35%, #5B21B6 70%, #6D28D9 100%)' }}
-        className="mb-8 rounded-[24px] text-white p-9 sm:p-11 lg:p-12 shadow-2xl shadow-purple-950/60 ring-1 ring-white/20 relative overflow-hidden min-h-[320px] lg:min-h-[360px] flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12 select-none"
+        style={{ background: 'linear-gradient(135deg, #86198F 0%, #5B1063 58%, #3B0942 100%)' }}
+        className="mb-8 rounded-3xl text-white p-7 sm:p-10 shadow-xl ring-1 ring-white/15 relative overflow-hidden flex flex-col lg:flex-row lg:items-center justify-between gap-8 select-none"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.18),transparent_60%)]" />
-        <div className="absolute right-[-10%] top-[-20%] h-80 w-80 rounded-full bg-purple-400/15 blur-3xl pointer-events-none" />
-        <div className="absolute left-[-5%] bottom-[-20%] h-64 w-64 rounded-full bg-purple-500/20 blur-2xl pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(255,255,255,0.16),transparent_60%)] pointer-events-none" />
+        <div className="absolute right-[-8%] top-[-20%] h-72 w-72 rounded-full bg-[#FF6B00]/20 blur-3xl pointer-events-none" />
 
-        {/* Left Section (60% width) */}
-              <div className="relative z-10 space-y-6 w-full lg:w-[58%]">
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight text-white leading-tight">
+        {/* Left Section */}
+        <div className="relative z-10 space-y-4 w-full lg:w-[56%]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+            <Sparkles className="h-3.5 w-3.5 text-[#FF6B00]" />
+            Xebia Academy Command Center
+          </span>
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight text-white leading-tight">
             Learning Management Dashboard
           </h2>
-          <p className="text-sm sm:text-base text-purple-100/95 leading-relaxed font-medium max-w-2xl">
+          <p className="text-sm sm:text-base text-white/85 leading-relaxed font-normal max-w-2xl">
             Manage courses, categories, learning programs, and training content from a centralized admin workspace. Track platform performance, monitor learner engagement, and streamline your organization's learning experience.
           </p>
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap gap-2.5 pt-1">
             {heroHighlights.map((badge, idx) => (
               <span
                 key={idx}
-                className="text-xs font-bold px-4 py-1.5 rounded-full border border-white/25 bg-white/15 text-white backdrop-blur-md shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
+                className="text-xs font-semibold px-3.5 py-1.5 rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-sm"
               >
                 {badge}
               </span>
@@ -497,30 +500,27 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Right Section (40% width - Symmetrical 2x2 Stats Cards Grid) */}
-        <div className="relative z-10 grid grid-cols-2 gap-5 lg:gap-6 w-full lg:w-[40%] shrink-0 min-w-[300px] lg:min-w-[460px]">
+        {/* Right Section (2x2 Stats Cards Grid) */}
+        <div className="relative z-10 grid grid-cols-2 gap-4 w-full lg:w-[42%] shrink-0">
           {[
-            { label: 'Total Learners', val: data?.executiveSummary?.employeesTrained || 120, icon: Users, iconBg: 'bg-blue-400/25 text-blue-200' },
-            { label: 'Completion Rate', val: `${data?.executiveSummary?.learningCoveragePct || 88}%`, icon: Percent, iconBg: 'bg-purple-400/25 text-purple-200' },
-            { label: 'Training Hours', val: `${data?.executiveSummary?.totalLearningHours || 2656} hrs`, icon: Clock, iconBg: 'bg-amber-400/25 text-amber-200' },
-            { label: 'AI Certified', val: data?.executiveSummary?.employeesTrainedInAI || 59, icon: Brain, iconBg: 'bg-emerald-400/25 text-emerald-200' }
+            { label: 'Total Learners', val: data?.executiveSummary?.employeesTrained || 120, icon: Users },
+            { label: 'Completion Rate', val: `${data?.executiveSummary?.learningCoveragePct || 88}%`, icon: Percent },
+            { label: 'Training Hours', val: `${data?.executiveSummary?.totalLearningHours || 2656} hrs`, icon: Clock },
+            { label: 'AI Certified', val: data?.executiveSummary?.employeesTrainedInAI || 59, icon: Brain }
           ].map((stat, idx) => {
             const Icon = stat.icon;
             return (
-                <motion.div
+              <motion.div
                 key={idx}
-                whileHover={{ y: -5, scale: 1.02 }}
-                  className="group bg-white/12 border border-white/20 backdrop-blur-md rounded-[24px] p-6 lg:p-7 shadow-xl hover:shadow-2xl hover:bg-white/18 transition-all duration-300 flex flex-col justify-between min-h-[135px] lg:min-h-[150px] w-full overflow-hidden relative"
+                whileHover={{ y: -3 }}
+                className="group rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md shadow-lg transition-all duration-200 hover:bg-white/15 flex flex-col justify-between min-h-[120px]"
               >
-                  <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.14),transparent_42%,rgba(255,255,255,0.04))] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="flex items-center justify-between">
-                  <div className={`h-11 w-11 rounded-2xl flex items-center justify-center ${stat.iconBg} backdrop-blur-md shadow-inner`}>
-                    <Icon className="h-6 w-6 lg:h-7 lg:w-7" />
-                  </div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white">
+                  <Icon className="h-5 w-5" />
                 </div>
-                <div>
-                  <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-purple-100/90 block">{stat.label}</span>
-                  <span className="text-2xl sm:text-3xl font-black text-white block mt-1 tracking-tight">{stat.val}</span>
+                <div className="mt-3">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-white/80 block">{stat.label}</span>
+                  <span className="font-display text-2xl font-extrabold text-white block mt-0.5 tracking-tight">{stat.val}</span>
                 </div>
               </motion.div>
             );
@@ -529,33 +529,33 @@ export default function Dashboard() {
       </div>
 
       {/* ── Dynamic Filters Toolbar ── */}
-      <div className={`${panelClass} mb-8 text-slate-100`}>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5 border-b border-white/[0.06] pb-3 select-none">
+      <div className={`${panelClass} mb-7`}>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5 border-b border-[#E5E7EB] pb-4 dark:border-slate-800 select-none">
           <div className="flex items-center gap-2">
-            <Filter className="h-4 w-4 text-[#8B5CF6]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-[#F8FAFC]">Organizational Filters</span>
+            <Filter className="h-4 w-4 text-[#86198F]" />
+            <span className="text-xs font-bold uppercase tracking-wider text-[#171717] dark:text-slate-100">Organizational Filters</span>
           </div>
           
           {/* Action buttons inside filter card header */}
-          <div className="flex gap-2.5 shrink-0">
+          <div className="flex flex-wrap gap-2.5 shrink-0">
             <button
               onClick={handleExportCSV}
-              className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-white/[0.08] hover:text-white transition-all cursor-pointer bg-transparent"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-[#252525] hover:border-[#86198F]/40 hover:text-[#86198F] transition-all cursor-pointer dark:border-slate-700 dark:bg-slate-800 dark:text-[#171717] dark:text-slate-200"
             >
-              <Download className="h-4 w-4 mr-1.5" /> Export Report
+              <Download className="h-4 w-4" /> Export Report
             </button>
             <Link to="/admin/courses/new">
-              <motion.button
-                whileHover={{ y: -2, scale: 1.02 }}
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] px-4 py-2.5 text-xs font-bold text-white shadow-md hover:shadow-purple-500/25 transition-all cursor-pointer border-0"
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B00] px-4 py-2 text-xs font-bold text-[#171717] dark:text-white shadow-sm shadow-[#FF6B00]/25 hover:bg-[#E65D00] transition-all cursor-pointer border-0"
               >
                 <Plus className="h-4 w-4" /> Add Course
-              </motion.button>
+              </button>
             </Link>
           </div>
         </div>
         
-        <div className="grid gap-4 grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
+        <div className="grid gap-3.5 grid-cols-2 md:grid-cols-4 lg:grid-cols-7">
           {[
             { label: 'Year', val: filters.year, opts: yearOptions, key: 'year' },
             { label: 'Quarter', val: filters.quarter, opts: quarterOptions, key: 'quarter', isObj: true },
@@ -566,14 +566,14 @@ export default function Dashboard() {
             { label: 'Grade', val: filters.employeeGrade, opts: gradeOptions, key: 'employeeGrade' }
           ].map((f, i) => (
             <div key={i} className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold text-slate-400 dark:text-[#CBD5E1] uppercase tracking-wider">{f.label}</label>
+              <label className="text-[11px] font-bold text-[#555555] uppercase tracking-wider dark:text-slate-400">{f.label}</label>
               <select
                 value={f.val}
                 onChange={e => handleFilterChange(f.key, e.target.value)}
-                className="w-full h-[52px] rounded-2xl border border-white/[0.08] bg-white/[0.04] px-3.5 text-xs text-white outline-none transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-500/40 focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/20"
+                className="w-full h-11 rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-3 text-xs font-medium text-[#171717] outline-none transition-all hover:border-[#86198F]/40 focus:border-[#86198F] focus:bg-white focus:ring-2 focus:ring-[#86198F]/15 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               >
                 {f.opts.map(o => (
-                  <option key={f.isObj ? o.value : o} value={f.isObj ? o.value : o} className="bg-[#0F1017] text-white">
+                  <option key={f.isObj ? o.value : o} value={f.isObj ? o.value : o} className="bg-white text-[#171717] dark:bg-slate-900 dark:text-white">
                     {f.isObj ? o.label : (o === 'all' ? `All ${f.label}s` : o)}
                   </option>
                 ))}
@@ -583,8 +583,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* ── Premium Navigation Tabs ── */}
-      <div className="mb-8 flex flex-wrap gap-5 lg:gap-6 border-b border-white/[0.06] pb-3 select-none">
+      {/* ── Navigation Tabs ── */}
+      <div className="mb-7 flex flex-wrap gap-2 border-b border-[#E5E7EB] pb-3 dark:border-slate-800 select-none">
         {[
           { id: 'summary', label: 'Executive Summary', icon: BarChart2 },
           { id: 'coverage', label: 'Learning Coverage', icon: Users },
@@ -606,20 +606,14 @@ export default function Dashboard() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-full transition-all cursor-pointer relative bg-transparent border-0 ${
+              className={`relative flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer border ${
                 active
-                  ? 'bg-purple-500/15 text-purple-400'
-                  : 'text-slate-500 hover:bg-white/[0.05] hover:text-slate-300'
+                  ? 'border-[#86198F]/20 bg-[#86198F]/10 text-[#86198F] dark:text-purple-300'
+                  : 'border-transparent text-[#555555] hover:bg-white hover:text-[#171717] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-3.5 w-3.5" />
               {tab.label}
-              {active && (
-                <motion.div
-                  layoutId="activeTabUnderline"
-                  className="absolute bottom-[-13px] left-0 right-0 h-[3px] bg-gradient-to-r from-[#7C3AED] to-[#9333EA] rounded-full"
-                />
-              )}
             </button>
           );
         })}
@@ -628,52 +622,50 @@ export default function Dashboard() {
       {/* ── Content View ── */}
       {loading ? (
         <div className="flex py-20 justify-center items-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#6D28D9] border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-3 border-[#86198F] border-t-transparent" />
         </div>
       ) : (
         <div className="space-y-8 animate-fade-in">
           {/* TAB 1: EXECUTIVE SUMMARY */}
           {activeTab === 'summary' && (
-            <div className="space-y-8 animate-fade-in text-slate-805 dark:text-slate-100 select-none">
+            <div className="space-y-8 animate-fade-in text-[#171717] dark:text-slate-100 select-none">
               
               <div className="flex items-center justify-between gap-4 flex-wrap">
                 <div>
-                  <h3 className="text-sm font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">Executive Summary</h3>
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Live KPIs with animated cards, cleaner hierarchy, and better scanability.</p>
+                  <h3 className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#86198F]">Executive Summary</h3>
+                  <p className="mt-1 text-sm text-[#555555] dark:text-slate-400">Live KPIs, workspace shortcuts, and platform telemetry.</p>
                 </div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-                  <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" /> Real-time pulse
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717] shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-[#252525] dark:text-slate-300">
+                  <Sparkles className="h-3.5 w-3.5 text-[#FF6B00]" /> Real-time pulse
                 </div>
               </div>
 
-              {/* Shoolini-style Visual LMS Admin Grid */}
-              <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 select-none">
+              {/* Clean Enterprise Action Grid */}
+              <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 select-none">
                 {adminCards.map((card, idx) => {
                   const Icon = card.icon;
                   const content = (
                     <motion.div
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.03, duration: 0.4 }}
-                      whileHover={{ y: -6, scale: 1.02, boxShadow: '0 20px 30px rgba(108,29,95,0.12)' }}
-                      className={`group relative overflow-hidden rounded-[28px] p-6 text-white shadow-md cursor-pointer h-44 bg-gradient-to-br ${card.color} flex flex-col justify-between`}
+                      transition={{ delay: idx * 0.025, duration: 0.3 }}
+                      whileHover={{ y: -3 }}
+                      className="group flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-card transition-all duration-200 hover:border-[#86198F]/35 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900"
                     >
-                      <div className="absolute right-[-10px] bottom-[-10px] opacity-10 group-hover:opacity-25 group-hover:scale-110 transition-all duration-300 pointer-events-none">
-                        <Icon size={100} strokeWidth={1} />
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-white/70 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-sm">
-                          Admin Portal
-                        </span>
-                        <div className="h-9 w-9 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm shadow-sm group-hover:rotate-6 transition-transform">
-                          <Icon size={18} className="text-white" />
+                      <div className="flex items-start justify-between gap-3">
+                        <div
+                          className="flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105"
+                          style={{ backgroundColor: card.bg, color: card.accent }}
+                        >
+                          <Icon size={20} strokeWidth={2.2} />
                         </div>
+                        <ArrowUpRight className="h-4 w-4 text-[#555555]/50 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#86198F]" />
                       </div>
-                      <div>
-                        <h3 className="text-base font-black tracking-tight leading-tight text-white mb-1 group-hover:translate-x-1 transition-transform">
+                      <div className="mt-4">
+                        <h3 className="font-display text-sm font-bold text-[#171717] group-hover:text-[#86198F] transition-colors dark:text-white">
                           {card.title}
                         </h3>
-                        <p className="text-[11px] text-white/75 leading-tight font-medium">
+                        <p className="mt-1 text-xs text-[#555555] leading-relaxed dark:text-slate-400">
                           {card.sub}
                         </p>
                       </div>
@@ -681,9 +673,9 @@ export default function Dashboard() {
                   );
 
                   return card.to ? (
-                    <Link key={card.title} to={card.to}>{content}</Link>
+                    <Link key={card.title} to={card.to} className="block h-full">{content}</Link>
                   ) : (
-                    <div key={card.title} onClick={card.action}>{content}</div>
+                    <div key={card.title} onClick={card.action} className="h-full">{content}</div>
                   );
                 })}
               </div>
@@ -697,9 +689,9 @@ export default function Dashboard() {
                   {/* Visual Charts section */}
                   <div className="grid gap-6 md:grid-cols-2">
                     {/* Monthly Enrollments */}
-                    <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300">
+                    <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
                       <div className="flex justify-between items-center mb-4">
-                        <h4 className="text-sm font-bold text-white">Monthly Enrollments</h4>
+                        <h4 className="text-sm font-bold text-[#171717] dark:text-white">Monthly Enrollments</h4>
                         <span className="text-[10px] bg-purple-500/10 text-purple-400 font-bold px-2 py-0.5 rounded-full">+24% YoY</span>
                       </div>
                       {/* CSS SVG Bar Chart */}
@@ -714,7 +706,7 @@ export default function Dashboard() {
                         ].map((bar, i) => (
                           <div key={i} className="flex flex-col items-center flex-1 gap-2">
                             <div className="w-8 rounded-t bg-gradient-to-t from-purple-600 to-indigo-500 hover:opacity-85 transition-all relative group" style={{ height: `${(bar.val / 120) * 110}px` }}>
-                              <span className="absolute top-[-26px] left-1/2 -translate-x-1/2 bg-[#0F1017] text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-md border border-white/[0.06]">{bar.val}</span>
+                              <span className="absolute top-[-26px] left-1/2 -translate-x-1/2 bg-[#0F1017] text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 shadow-md border border-[#E5E7EB] dark:border-white/[0.06]">{bar.val}</span>
                             </div>
                             <span className="text-[10px] font-bold text-slate-500">{bar.m}</span>
                           </div>
@@ -723,9 +715,9 @@ export default function Dashboard() {
                     </div>
 
                     {/* User Growth */}
-                    <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300">
+                    <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
                       <div className="flex justify-between items-center mb-4">
-                        <h4 className="text-sm font-bold text-white">User Growth Trend</h4>
+                        <h4 className="text-sm font-bold text-[#171717] dark:text-white">User Growth Trend</h4>
                         <span className="text-[10px] bg-emerald-500/10 text-emerald-400 font-bold px-2 py-0.5 rounded-full">MoM Growth</span>
                       </div>
                       {/* SVG Line Graph */}
@@ -751,27 +743,27 @@ export default function Dashboard() {
                   </div>
 
                   {/* AI Learning Analytics */}
-                  <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300">
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
                     <div className="flex items-center gap-2 mb-4">
                       <Brain className="h-5 w-5 text-purple-400" />
-                      <h4 className="text-sm font-bold text-white">AI Learning Analytics & Index</h4>
+                      <h4 className="text-sm font-bold text-[#171717] dark:text-white">AI Learning Analytics & Index</h4>
                     </div>
                     <div className="grid gap-6 md:grid-cols-3 text-xs">
-                      <div className="bg-white/[0.02] p-4 rounded-2xl border border-white/[0.05]">
+                      <div className="bg-[#F8F9FC] p-4 rounded-xl border border-[#E5E7EB] dark:bg-slate-800/60 dark:border-slate-700">
                         <p className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">AI Readiness Index</p>
                         <p className="text-2xl font-black text-purple-400 mt-1">{data?.executiveSummary?.learningCoveragePct || 88}%</p>
-                        <div className="w-full bg-white/[0.06] h-1.5 rounded-full mt-2 overflow-hidden">
+                        <div className="w-full bg-[#E5E7EB] dark:bg-white/[0.06] h-1.5 rounded-full mt-2 overflow-hidden">
                           <div className="bg-purple-500 h-full" style={{ width: `${data?.executiveSummary?.learningCoveragePct || 88}%` }} />
                         </div>
                       </div>
-                      <div className="bg-white/[0.02] p-4 rounded-2xl border border-white/[0.05]">
+                      <div className="bg-[#F8F9FC] p-4 rounded-xl border border-[#E5E7EB] dark:bg-slate-800/60 dark:border-slate-700">
                         <p className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">AI Certifications</p>
                         <p className="text-2xl font-black text-emerald-400 mt-1">{data?.executiveSummary?.employeesTrainedInAI || 59} Certs</p>
                         <p className="text-[10px] text-slate-500 mt-2 font-medium">92% Completion success rate</p>
                       </div>
-                      <div className="bg-white/[0.02] p-4 rounded-2xl border border-white/[0.05]">
+                      <div className="bg-[#F8F9FC] p-4 rounded-xl border border-[#E5E7EB] dark:bg-slate-800/60 dark:border-slate-700">
                         <p className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">GenAI Copilot Activity</p>
-                        <p className="text-2xl font-black text-blue-450 mt-1">94.8% Active</p>
+                        <p className="text-2xl font-black text-[#86198F] dark:text-blue-400 mt-1">94.8% Active</p>
                         <p className="text-[10px] text-slate-500 mt-2 font-medium">Active coding companion sessions</p>
                       </div>
                     </div>
@@ -782,11 +774,11 @@ export default function Dashboard() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.4 }}
-                    className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-7 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300"
+                    className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900"
                   >
                     <div className="flex items-center gap-2 mb-4">
                       <Activity className="h-5 w-5 text-indigo-400" />
-                      <h4 className="text-sm font-bold text-white">Recent Activities Feed</h4>
+                      <h4 className="text-sm font-bold text-[#171717] dark:text-white">Recent Activities Feed</h4>
                     </div>
                     <div className="space-y-3">
                       {[
@@ -800,11 +792,11 @@ export default function Dashboard() {
                           initial={{ opacity: 0, x: -8 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.25 + idx * 0.08, duration: 0.3 }}
-                          className="flex justify-between items-start gap-4 text-xs p-3 rounded-2xl bg-white/[0.02] border border-white/[0.04] hover:bg-white/[0.05] transition-all"
+                          className="flex justify-between items-start gap-4 text-xs p-3 rounded-2xl bg-[#F8F9FC] dark:bg-white/[0.02] border border-[#E5E7EB] dark:border-white/[0.04] hover:bg-white/[0.05] transition-all"
                         >
                           <div className="flex gap-2.5 items-start flex-1 min-w-0">
                             <span className="h-2 w-2 rounded-full shrink-0 mt-1.5 bg-purple-500" />
-                            <p className="font-semibold text-slate-200 leading-tight">{act.text}</p>
+                            <p className="font-semibold text-[#171717] dark:text-slate-200 leading-tight">{act.text}</p>
                           </div>
                           <div className="text-right shrink-0">
                             <span className="text-[10px] font-bold text-slate-500 block whitespace-nowrap">{act.time}</span>
@@ -822,9 +814,9 @@ export default function Dashboard() {
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.15, duration: 0.4 }}
-                      className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-7 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900"
                     >
-                      <h4 className="text-sm font-bold text-white mb-4">Top Performing Courses</h4>
+                      <h4 className="text-sm font-bold text-[#171717] dark:text-white mb-4">Top Performing Courses</h4>
                       <div className="space-y-3">
                         {[
                           { title: 'Docker & Kubernetes Basics', coverage: 95 },
@@ -836,13 +828,13 @@ export default function Dashboard() {
                             initial={{ opacity: 0, x: -6 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.2 + i * 0.06, duration: 0.3 }}
-                            className="text-xs space-y-1.5 p-2.5 rounded-xl bg-white/[0.02] hover:bg-emerald-500/10 transition-all border border-white/[0.04]"
+                            className="text-xs space-y-1.5 p-2.5 rounded-xl bg-[#F8F9FC] dark:bg-white/[0.02] hover:bg-emerald-500/10 transition-all border border-[#E5E7EB] dark:border-white/[0.04]"
                           >
                             <div className="flex justify-between font-semibold">
-                              <span className="truncate pr-4 text-slate-200">{c.title}</span>
+                              <span className="truncate pr-4 text-[#171717] dark:text-slate-200">{c.title}</span>
                               <span className="text-emerald-400 font-bold shrink-0">{c.coverage}%</span>
                             </div>
-                            <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+                            <div className="w-full h-1.5 bg-[#E5E7EB] dark:bg-white/[0.06] rounded-full overflow-hidden">
                               <div className="bg-emerald-500 h-full" style={{ width: `${c.coverage}%` }} />
                             </div>
                           </motion.div>
@@ -855,9 +847,9 @@ export default function Dashboard() {
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2, duration: 0.4 }}
-                      className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-7 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900"
                     >
-                      <h4 className="text-sm font-bold text-white mb-4">Top Instructors</h4>
+                      <h4 className="text-sm font-bold text-[#171717] dark:text-white mb-4">Top Instructors</h4>
                       <div className="space-y-3.5">
                         {[
                           { name: 'Dr. Sarah Chen', dept: 'Cloud & DevOps', score: '4.9' },
@@ -869,10 +861,10 @@ export default function Dashboard() {
                             initial={{ opacity: 0, x: 6 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.2 + i * 0.06, duration: 0.3 }}
-                            className="flex justify-between items-center text-xs p-2.5 rounded-xl bg-white/[0.02] hover:bg-purple-500/10 transition-all border border-white/[0.04]"
+                            className="flex justify-between items-center text-xs p-2.5 rounded-xl bg-[#F8F9FC] dark:bg-white/[0.02] hover:bg-purple-500/10 transition-all border border-[#E5E7EB] dark:border-white/[0.04]"
                           >
                             <div>
-                              <p className="font-bold text-slate-200">{t.name}</p>
+                              <p className="font-bold text-[#171717] dark:text-slate-200">{t.name}</p>
                               <p className="text-[10px] text-slate-500 font-semibold">{t.dept}</p>
                             </div>
                             <span className="font-black text-xs text-purple-400 bg-purple-500/10 border border-purple-500/10 px-2.5 py-1 rounded-full">⭐ {t.score}</span>
@@ -888,8 +880,8 @@ export default function Dashboard() {
                 <div className="lg:col-span-4 space-y-8">
                   
                   {/* Quick Actions Panel */}
-                  <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300">
-                    <h4 className="text-sm font-bold text-white mb-4">Quick Actions Panel</h4>
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
+                    <h4 className="text-sm font-bold text-[#171717] dark:text-white mb-4">Quick Actions Panel</h4>
                     <div className="flex flex-col gap-2.5">
                       <Link to="/admin/courses/new" className="w-full">
                         <Button className="w-full justify-start text-left text-xs py-3 rounded-xl cursor-pointer">
@@ -898,25 +890,25 @@ export default function Dashboard() {
                       </Link>
                       <button
                         onClick={() => showToast('Add User opened', 'info')}
-                        className="w-full flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer text-left bg-transparent"
+                        className="w-full flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] dark:border-white/[0.08] dark:bg-white/[0.04] px-4 py-3 text-xs font-bold text-[#171717] dark:text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer text-left bg-transparent"
                       >
                         <UserPlus className="h-4 w-4 text-purple-400 mr-1" /> Add User
                       </button>
                       <button
                         onClick={() => showToast('Create Assessment opened', 'info')}
-                        className="w-full flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer text-left bg-transparent"
+                        className="w-full flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] dark:border-white/[0.08] dark:bg-white/[0.04] px-4 py-3 text-xs font-bold text-[#171717] dark:text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer text-left bg-transparent"
                       >
                         <ClipboardList className="h-4 w-4 text-emerald-400 mr-1" /> Create Assessment
                       </button>
                       <button
                         onClick={handleExportCSV}
-                        className="w-full flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer text-left bg-transparent"
+                        className="w-full flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] dark:border-white/[0.08] dark:bg-white/[0.04] px-4 py-3 text-xs font-bold text-[#171717] dark:text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer text-left bg-transparent"
                       >
                         <FileText className="h-4 w-4 text-blue-400 mr-1" /> Generate Report
                       </button>
                       <button
                         onClick={() => showToast('Publish Certificate opened', 'info')}
-                        className="w-full flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3 text-xs font-bold text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer text-left bg-transparent"
+                        className="w-full flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] dark:border-white/[0.08] dark:bg-white/[0.04] px-4 py-3 text-xs font-bold text-[#171717] dark:text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer text-left bg-transparent"
                       >
                         <Award className="h-4 w-4 text-amber-400 mr-1" /> Publish Certificate
                       </button>
@@ -924,17 +916,17 @@ export default function Dashboard() {
                   </div>
 
                   {/* Latest Course Uploads */}
-                  <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300">
-                    <h4 className="text-sm font-bold text-white mb-4">Latest Course Uploads</h4>
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
+                    <h4 className="text-sm font-bold text-[#171717] dark:text-white mb-4">Latest Course Uploads</h4>
                     <div className="space-y-4">
                       {[
                         { title: 'Kubernetes Deep Dive', bu: 'Cloud & Infra', files: '12 submodules' },
                         { title: 'Advanced React Architecture', bu: 'Digital BU', files: '8 submodules' },
                         { title: 'Introduction to GenAI', bu: 'Data & AI BU', files: '6 submodules' }
                       ].map((c, i) => (
-                        <div key={c.title} className="text-xs flex gap-3 items-center justify-between border-b border-white/[0.06] pb-2 last:border-0 last:pb-0">
+                        <div key={c.title} className="text-xs flex gap-3 items-center justify-between border-b border-[#E5E7EB] dark:border-white/[0.06] pb-2 last:border-0 last:pb-0">
                           <div>
-                            <p className="font-bold text-slate-200">{c.title}</p>
+                            <p className="font-bold text-[#171717] dark:text-slate-200">{c.title}</p>
                             <p className="text-[10px] text-slate-500 font-semibold">{c.bu} · {c.files}</p>
                           </div>
                           <Play className="h-4 w-4 text-purple-400 shrink-0" />
@@ -944,8 +936,8 @@ export default function Dashboard() {
                   </div>
 
                   {/* Recent Student Registrations */}
-                  <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300">
-                    <h4 className="text-sm font-bold text-white mb-4">Recent Student Registrations</h4>
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
+                    <h4 className="text-sm font-bold text-[#171717] dark:text-white mb-4">Recent Student Registrations</h4>
                     <div className="space-y-3.5">
                       {[
                         { name: 'Rohit Vaishnav', practice: 'Java Development', badge: 'Online' },
@@ -954,25 +946,25 @@ export default function Dashboard() {
                       ].map((std, i) => (
                         <div key={std.name} className="flex justify-between items-center text-xs">
                           <div>
-                            <p className="font-bold text-slate-200">{std.name}</p>
+                            <p className="font-bold text-[#171717] dark:text-slate-200">{std.name}</p>
                             <p className="text-[10px] text-slate-500 font-semibold">{std.practice}</p>
                           </div>
-                          <span className={`text-[9px] font-black px-2 py-0.5 rounded ${std.badge === 'Online' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/10' : 'bg-white/[0.05] text-slate-400 border border-white/[0.06]'}`}>{std.badge}</span>
+                          <span className={`text-[9px] font-black px-2 py-0.5 rounded ${std.badge === 'Online' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/10' : 'bg-white/[0.05] text-slate-400 border border-[#E5E7EB] dark:border-white/[0.06]'}`}>{std.badge}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Pending Approvals */}
-                  <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300">
-                    <h4 className="text-sm font-bold text-white mb-4">Pending Approvals</h4>
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
+                    <h4 className="text-sm font-bold text-[#171717] dark:text-white mb-4">Pending Approvals</h4>
                     <div className="space-y-3 text-xs">
                       {[
                         { text: 'AWS Cloud Practitioner certification request', desc: 'Requested by Rohit Vaishnav' },
                         { text: 'Terraform Advanced course draft publish request', desc: 'Uploaded by Amit Patel' }
                       ].map((app, i) => (
-                        <div key={app.text} className="p-3 bg-white/[0.02] rounded-xl border border-white/[0.04] space-y-1">
-                          <p className="font-semibold text-slate-200 leading-tight">{app.text}</p>
+                        <div key={app.text} className="p-3 bg-[#F8F9FC] dark:bg-white/[0.02] rounded-xl border border-[#E5E7EB] dark:border-white/[0.04] space-y-1">
+                          <p className="font-semibold text-[#171717] dark:text-slate-200 leading-tight">{app.text}</p>
                           <p className="text-[10px] text-slate-500 font-semibold">{app.desc}</p>
                           <div className="flex gap-2 pt-1">
                             <button onClick={() => showToast('Approved successfully', 'success')} className="text-[9px] font-bold text-emerald-400 hover:underline bg-transparent border-0 cursor-pointer">Approve</button>
@@ -984,8 +976,8 @@ export default function Dashboard() {
                   </div>
 
                   {/* Upcoming Live Sessions */}
-                  <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300">
-                    <h4 className="text-sm font-bold text-white mb-4">Upcoming Live Sessions</h4>
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900">
+                    <h4 className="text-sm font-bold text-[#171717] dark:text-white mb-4">Upcoming Live Sessions</h4>
                     <div className="space-y-3.5">
                       {[
                         { title: 'Kubernetes Hands-on Workshop', date: 'July 5th, 2:00 PM', host: 'Sarah Chen' },
@@ -996,7 +988,7 @@ export default function Dashboard() {
                             <Calendar className="h-4 w-4 mx-auto" />
                           </div>
                           <div>
-                            <p className="font-bold text-slate-200">{ses.title}</p>
+                            <p className="font-bold text-[#171717] dark:text-slate-200">{ses.title}</p>
                             <p className="text-[10px] text-slate-500 font-semibold">Host: {ses.host} · {ses.date}</p>
                           </div>
                         </div>
@@ -1012,17 +1004,17 @@ export default function Dashboard() {
 
           {/* TAB 2: LEARNING COVERAGE */}
           {activeTab === 'coverage' && (
-            <div className="grid gap-6 md:grid-cols-2 animate-fade-in text-slate-100">
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300 space-y-4">
-                <h3 className="text-sm font-bold text-white">Coverage by Region & Location</h3>
+            <div className="grid gap-6 md:grid-cols-2 animate-fade-in text-[#171717] dark:text-slate-100">
+              <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                <h3 className="text-sm font-bold text-[#171717] dark:text-white">Coverage by Region & Location</h3>
                 <div className="space-y-3">
                   {Object.entries(data.learningCoverage.locationCoverage).map(([loc, val]) => (
                     <div key={loc} className="space-y-1">
-                      <div className="flex justify-between text-xs font-semibold text-slate-300">
+                      <div className="flex justify-between text-xs font-semibold text-[#252525] dark:text-slate-300">
                         <span>{loc} location</span>
                         <span>{val}%</span>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-[#E5E7EB] dark:bg-white/[0.06] overflow-hidden">
                         <div className="h-full" style={{ width: `${val}%`, background: 'linear-gradient(90deg, #8B5CF6, #10B981)' }} />
                       </div>
                     </div>
@@ -1030,28 +1022,28 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300 space-y-4">
-                <h3 className="text-sm font-bold text-white">Coverage by Employee Grade & BU</h3>
+              <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                <h3 className="text-sm font-bold text-[#171717] dark:text-white">Coverage by Employee Grade & BU</h3>
                 <div className="space-y-3">
                   {Object.entries(data.learningCoverage.gradeCoverage).map(([grade, val]) => (
                     <div key={grade} className="space-y-1">
-                      <div className="flex justify-between text-xs font-semibold text-slate-300">
+                      <div className="flex justify-between text-xs font-semibold text-[#252525] dark:text-slate-300">
                         <span>Grade {grade}</span>
                         <span>{val}%</span>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-[#E5E7EB] dark:bg-white/[0.06] overflow-hidden">
                         <div className="h-full" style={{ width: `${val}%`, background: 'linear-gradient(90deg, #8B5CF6, #6D28D9)' }} />
                       </div>
                     </div>
                   ))}
-                  <div className="border-t border-white/[0.06] my-4 pt-3" />
+                  <div className="border-t border-[#E5E7EB] dark:border-white/[0.06] my-4 pt-3" />
                   {Object.entries(data.learningCoverage.businessUnitCoverage).map(([bu, val]) => (
                     <div key={bu} className="space-y-1">
-                      <div className="flex justify-between text-xs font-semibold text-slate-300">
+                      <div className="flex justify-between text-xs font-semibold text-[#252525] dark:text-slate-300">
                         <span>BU: {bu}</span>
                         <span>{val}%</span>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-[#E5E7EB] dark:bg-white/[0.06] overflow-hidden">
                         <div className="h-full bg-emerald-500" style={{ width: `${val}%` }} />
                       </div>
                     </div>
@@ -1063,37 +1055,37 @@ export default function Dashboard() {
 
           {/* TAB 3: LEARNING HOURS */}
           {activeTab === 'hours' && (
-            <div className="space-y-6 animate-fade-in text-slate-100">
+            <div className="space-y-6 animate-fade-in text-[#171717] dark:text-slate-100">
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">TOTAL LEARNING HOURS</p>
                   <p className="text-3xl font-black mt-1 text-purple-400">{data.learningHoursAnalytics.totalLearningHours} hrs</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">AVG HOURS PER EMPLOYEE</p>
                   <p className="text-3xl font-black mt-1 text-indigo-400">{data.learningHoursAnalytics.avgLearningHoursPerEmployee} hrs</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">AVG HOURS PER ACTIVE LEARNER</p>
                   <p className="text-3xl font-black mt-1 text-emerald-400">{data.learningHoursAnalytics.avgLearningHoursPerActiveLearner} hrs</p>
                 </div>
               </div>
 
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Top 10 Learners</h3>
-                  <div className="overflow-x-auto rounded-xl border border-white/[0.06] bg-white/[0.02]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Top 10 Learners</h3>
+                  <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white dark:border-slate-800 dark:bg-slate-900">
                     <table className="w-full text-xs text-left">
                       <thead>
-                        <tr className="bg-white/[0.04] border-b border-white/[0.06] font-bold text-slate-400">
+                        <tr className="bg-[#F8F9FC] border-b border-[#E5E7EB] font-bold text-[#555555] dark:bg-slate-800 dark:border-slate-700 dark:text-[#252525] dark:text-slate-300">
                           <th className="px-4 py-2">Learner</th>
                           <th className="px-4 py-2 text-right">Hours</th>
                         </tr>
                       </thead>
                       <tbody>
                         {data.learningHoursAnalytics.topLearners.map((l, idx) => (
-                          <tr key={idx} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors">
-                            <td className="px-4 py-2 font-medium text-slate-200">{l.name}</td>
+                          <tr key={idx} className="border-b border-[#E5E7EB] last:border-0 hover:bg-[#F8F9FC] transition-colors dark:border-slate-800 dark:hover:bg-slate-800/40">
+                            <td className="px-4 py-2 font-medium text-[#171717] dark:text-slate-200">{l.name}</td>
                             <td className="px-4 py-2 text-right font-bold text-emerald-400">{l.hours} hrs</td>
                           </tr>
                         ))}
@@ -1102,24 +1094,24 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Hours by Project & Region</h3>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Hours by Project & Region</h3>
                   <div className="space-y-4">
                     <div className="space-y-2">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Projects Investment</p>
                       {data.learningHoursAnalytics.topProjects.map((p, idx) => (
                         <div key={idx} className="flex justify-between items-center text-xs">
-                          <span className="text-slate-300 font-medium">{p.project}</span>
+                          <span className="text-[#252525] dark:text-slate-300 font-medium">{p.project}</span>
                           <span className="font-bold text-purple-400">{p.hours} hrs</span>
                         </div>
                       ))}
                     </div>
-                    <div className="border-t border-white/[0.06] my-4" />
+                    <div className="border-t border-[#E5E7EB] dark:border-white/[0.06] my-4" />
                     <div className="space-y-2">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Regions Distribution</p>
                       {data.learningHoursAnalytics.topRegions.map((r, idx) => (
                         <div key={idx} className="flex justify-between items-center text-xs">
-                          <span className="text-slate-300 font-medium">{r.region}</span>
+                          <span className="text-[#252525] dark:text-slate-300 font-medium">{r.region}</span>
                           <span className="font-bold text-indigo-400">{r.hours} hrs</span>
                         </div>
                       ))}
@@ -1132,16 +1124,16 @@ export default function Dashboard() {
 
           {/* TAB 4: TRAINING PILLARS */}
           {activeTab === 'pillars' && (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 animate-fade-in text-slate-100">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 animate-fade-in text-[#171717] dark:text-slate-100">
               {data.learningPillars.map((p, idx) => (
-                <div key={idx} className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300 space-y-3">
-                  <div className="flex justify-between items-center border-b border-white/[0.06] pb-2">
-                    <h4 className="text-xs font-bold text-white">{p.pillar}</h4>
+                <div key={idx} className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-3">
+                  <div className="flex justify-between items-center border-b border-[#E5E7EB] dark:border-white/[0.06] pb-2">
+                    <h4 className="text-xs font-bold text-[#171717] dark:text-white">{p.pillar}</h4>
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   </div>
                   <div className="flex justify-between text-xs text-slate-400">
                     <span>Trained Employees:</span>
-                    <strong className="text-slate-200">{p.trained}</strong>
+                    <strong className="text-[#171717] dark:text-slate-200">{p.trained}</strong>
                   </div>
                   <div className="flex justify-between text-xs text-slate-400">
                     <span>Total Learning Hours:</span>
@@ -1154,29 +1146,29 @@ export default function Dashboard() {
 
           {/* TAB 5: AI TRANSFORMATION */}
           {activeTab === 'ai' && (
-            <div className="space-y-6 animate-fade-in text-slate-100">
+            <div className="space-y-6 animate-fade-in text-[#171717] dark:text-slate-100">
               <div className="grid gap-4 sm:grid-cols-4">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-550">AI READINESS INDEX</p>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#555555] dark:text-slate-400">AI READINESS INDEX</p>
                   <p className="text-3xl font-black mt-1 text-purple-400">{data.aiTransformation.aiReadinessIndex}%</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-550">TRAINED ON AI</p>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#555555] dark:text-slate-400">TRAINED ON AI</p>
                   <p className="text-3xl font-black mt-1 text-indigo-400">{data.aiTransformation.employeesTrainedOnAI}</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-550">AI CERTIFICATIONS</p>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#555555] dark:text-slate-400">AI CERTIFICATIONS</p>
                   <p className="text-3xl font-black mt-1 text-emerald-400">{data.aiTransformation.employeesCertifiedOnAI}</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-550">AI MATURITY SCORE</p>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#555555] dark:text-slate-400">AI MATURITY SCORE</p>
                   <p className="text-3xl font-black mt-1 text-orange-400">{data.aiTransformation.aiMaturityScore} / 100</p>
                 </div>
               </div>
 
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Adoption Funnel</h3>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Adoption Funnel</h3>
                   <div className="space-y-3">
                     {[
                       { label: 'Registered Pool', val: data.aiTransformation.funnel.registered, pct: 100, color: 'bg-slate-500' },
@@ -1186,11 +1178,11 @@ export default function Dashboard() {
                       { label: 'Active Tool Usage', val: data.aiTransformation.funnel.usingAITools, pct: Math.round((data.aiTransformation.funnel.usingAITools / data.aiTransformation.funnel.registered) * 100), color: 'bg-amber-500' }
                     ].map((step, idx) => (
                       <div key={idx} className="space-y-1 text-xs">
-                        <div className="flex justify-between font-semibold text-slate-300">
+                        <div className="flex justify-between font-semibold text-[#252525] dark:text-slate-300">
                           <span>{step.label}</span>
                           <span>{step.val} ({step.pct}%)</span>
                         </div>
-                        <div className="h-3 w-full rounded-lg bg-white/[0.06] overflow-hidden">
+                        <div className="h-3 w-full rounded-lg bg-[#E5E7EB] dark:bg-white/[0.06] overflow-hidden">
                           <div className={`h-full ${step.color}`} style={{ width: `${step.pct}%` }} />
                         </div>
                       </div>
@@ -1198,12 +1190,12 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Tools Adoption</h3>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Tools Adoption</h3>
                   <div className="space-y-4">
                     {data.aiTransformation.toolsAdoption.map((ta, idx) => (
-                      <div key={idx} className="flex justify-between items-center text-xs border-b border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
-                        <span className="font-semibold text-slate-300">{ta.tool}</span>
+                      <div key={idx} className="flex justify-between items-center text-xs border-b border-[#E5E7EB] dark:border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
+                        <span className="font-semibold text-[#252525] dark:text-slate-300">{ta.tool}</span>
                         <span className="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-0.5 rounded-full text-[10px] font-bold">{ta.count} active developers</span>
                       </div>
                     ))}
@@ -1215,10 +1207,10 @@ export default function Dashboard() {
 
           {/* TAB 6: CERTIFICATIONS */}
           {activeTab === 'certifications' && (
-            <div className="space-y-6 animate-fade-in text-slate-100">
+            <div className="space-y-6 animate-fade-in text-[#171717] dark:text-slate-100">
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Certification Pipeline Funnel</h3>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Certification Pipeline Funnel</h3>
                   <div className="space-y-3">
                     {[
                       { label: 'Assigned Certifications', count: data.certificationTracker.funnel.assigned, color: 'bg-amber-500/10 text-amber-400 border border-amber-500/20' },
@@ -1226,8 +1218,8 @@ export default function Dashboard() {
                       { label: 'Completed & Submitted', count: data.certificationTracker.funnel.completed, color: 'bg-purple-500/10 text-purple-400 border border-purple-500/20' },
                       { label: 'Zoho Approved', count: data.certificationTracker.funnel.approvedInZoho, color: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' }
                     ].map((item, idx) => (
-                      <div key={idx} className="flex justify-between items-center text-xs border-b border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
-                        <span className="font-medium text-slate-350">{item.label}</span>
+                      <div key={idx} className="flex justify-between items-center text-xs border-b border-[#E5E7EB] dark:border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
+                        <span className="font-medium text-[#252525] dark:text-slate-300">{item.label}</span>
                         <span className={`font-black px-3 py-1 rounded-full text-[10px] ${item.color}`}>
                           {item.count}
                         </span>
@@ -1236,12 +1228,12 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Certifications by Technology</h3>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Certifications by Technology</h3>
                   <div className="space-y-3">
                     {Object.entries(data.certificationTracker.certificationsByTechnology).map(([tech, count]) => (
                       <div key={tech} className="flex justify-between items-center text-xs">
-                        <span className="text-slate-300 font-semibold">{tech}</span>
+                        <span className="text-[#252525] dark:text-slate-300 font-semibold">{tech}</span>
                         <strong className="text-emerald-400">{count}</strong>
                       </div>
                     ))}
@@ -1253,12 +1245,12 @@ export default function Dashboard() {
 
           {/* TAB 7: FLAGSHIP PROGRAMS */}
           {activeTab === 'flagship' && (
-            <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300 space-y-4 animate-fade-in text-slate-100">
-              <h3 className="text-sm font-bold text-white">Flagship Programs Analytics</h3>
-              <div className="overflow-x-auto rounded-xl border border-white/[0.06] bg-white/[0.02]">
+            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 space-y-4 animate-fade-in text-[#171717] dark:text-slate-100">
+              <h3 className="text-sm font-bold text-[#171717] dark:text-white">Flagship Programs Analytics</h3>
+              <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white dark:border-slate-800 dark:bg-slate-900">
                 <table className="w-full text-xs text-left">
                   <thead>
-                    <tr className="bg-white/[0.04] border-b border-white/[0.06] font-bold text-slate-400">
+                    <tr className="bg-[#F8F9FC] border-b border-[#E5E7EB] font-bold text-[#555555] dark:bg-slate-800 dark:border-slate-700 dark:text-[#252525] dark:text-slate-300">
                       <th className="px-4 py-3">Program Name</th>
                       <th className="px-4 py-3">Participants</th>
                       <th className="px-4 py-3">Completion Rate</th>
@@ -1268,9 +1260,9 @@ export default function Dashboard() {
                   </thead>
                   <tbody>
                     {data.flagshipPrograms.map((p, idx) => (
-                      <tr key={idx} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors">
-                        <td className="px-4 py-3 font-semibold text-slate-200">{p.program}</td>
-                        <td className="px-4 py-3 text-slate-450">{p.participants} members</td>
+                      <tr key={idx} className="border-b border-[#E5E7EB] last:border-0 hover:bg-[#F8F9FC] transition-colors dark:border-slate-800 dark:hover:bg-slate-800/40">
+                        <td className="px-4 py-3 font-semibold text-[#171717] dark:text-slate-200">{p.program}</td>
+                        <td className="px-4 py-3 text-[#555555] dark:text-slate-400">{p.participants} members</td>
                         <td className="px-4 py-3 font-bold text-emerald-400">{p.completionRate}%</td>
                         <td className="px-4 py-3 font-bold text-indigo-400">{p.learningHours} hrs</td>
                         <td className="px-4 py-3 text-right font-black text-amber-400">⭐ {p.feedback}</td>
@@ -1284,12 +1276,12 @@ export default function Dashboard() {
 
           {/* TAB 8: TRENDS */}
           {activeTab === 'trends' && (
-            <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300 space-y-4 animate-fade-in text-slate-100">
-              <h3 className="text-sm font-bold text-white">Month-over-Month Learning Progress</h3>
-              <div className="overflow-x-auto rounded-xl border border-white/[0.06] bg-white/[0.02]">
+            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 space-y-4 animate-fade-in text-[#171717] dark:text-slate-100">
+              <h3 className="text-sm font-bold text-[#171717] dark:text-white">Month-over-Month Learning Progress</h3>
+              <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white dark:border-slate-800 dark:bg-slate-900">
                 <table className="w-full text-xs text-left">
                   <thead>
-                    <tr className="bg-white/[0.04] border-b border-white/[0.06] font-bold text-slate-400">
+                    <tr className="bg-[#F8F9FC] border-b border-[#E5E7EB] font-bold text-[#555555] dark:bg-slate-800 dark:border-slate-700 dark:text-[#252525] dark:text-slate-300">
                       <th className="px-4 py-3">Month</th>
                       <th className="px-4 py-3">Sessions Conducted</th>
                       <th className="px-4 py-3">Employees Trained</th>
@@ -1299,10 +1291,10 @@ export default function Dashboard() {
                   </thead>
                   <tbody>
                     {data.learningTrends.map((t, idx) => (
-                      <tr key={idx} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors">
-                        <td className="px-4 py-3 font-semibold text-slate-200">{t.label}</td>
-                        <td className="px-4 py-3 text-slate-450">{t.sessions} sessions</td>
-                        <td className="px-4 py-3 text-slate-450">{t.trained} trainees</td>
+                      <tr key={idx} className="border-b border-[#E5E7EB] last:border-0 hover:bg-[#F8F9FC] transition-colors dark:border-slate-800 dark:hover:bg-slate-800/40">
+                        <td className="px-4 py-3 font-semibold text-[#171717] dark:text-slate-200">{t.label}</td>
+                        <td className="px-4 py-3 text-[#555555] dark:text-slate-400">{t.sessions} sessions</td>
+                        <td className="px-4 py-3 text-[#555555] dark:text-slate-400">{t.trained} trainees</td>
                         <td className="px-4 py-3 font-bold text-purple-400">{t.hours} hrs</td>
                         <td className="px-4 py-3 text-right font-bold text-emerald-400">{t.certs} certs</td>
                       </tr>
@@ -1315,41 +1307,41 @@ export default function Dashboard() {
 
           {/* TAB 9: TRAINING EFFECTIVENESS */}
           {activeTab === 'effectiveness' && (
-            <div className="space-y-6 animate-fade-in text-slate-100">
+            <div className="space-y-6 animate-fade-in text-[#171717] dark:text-slate-100">
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">FEEDBACK SCORE</p>
                   <p className="text-3xl font-black mt-1 text-emerald-400">{data.trainingEffectiveness.feedbackScore} / 5.0</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">TRAINER RATING</p>
                   <p className="text-3xl font-black mt-1 text-purple-400">{data.trainingEffectiveness.trainerRating} / 5.0</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">RECOMMENDATION %</p>
                   <p className="text-3xl font-black mt-1 text-indigo-400">{data.trainingEffectiveness.recommendationPct}%</p>
                 </div>
               </div>
 
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Best Rated Courses</h3>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Best Rated Courses</h3>
                   <div className="space-y-3">
                     {data.trainingEffectiveness.bestRatedTrainings.map((br, idx) => (
-                      <div key={idx} className="flex justify-between items-center text-xs border-b border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
-                        <span className="font-semibold text-slate-300">{br.title}</span>
+                      <div key={idx} className="flex justify-between items-center text-xs border-b border-[#E5E7EB] dark:border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
+                        <span className="font-semibold text-[#252525] dark:text-slate-300">{br.title}</span>
                         <span className="text-amber-400 font-bold">⭐ {br.rating}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Top Trainers</h3>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Top Trainers</h3>
                   <div className="space-y-3">
                     {data.trainingEffectiveness.bestRatedTrainers.map((br, idx) => (
-                      <div key={idx} className="flex justify-between items-center text-xs border-b border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
-                        <span className="font-semibold text-slate-300">{br.name}</span>
+                      <div key={idx} className="flex justify-between items-center text-xs border-b border-[#E5E7EB] dark:border-white/[0.06] pb-2.5 last:border-0 last:pb-0">
+                        <span className="font-semibold text-[#252525] dark:text-slate-300">{br.name}</span>
                         <span className="text-emerald-400 font-bold">⭐ {br.rating}</span>
                       </div>
                     ))}
@@ -1361,32 +1353,32 @@ export default function Dashboard() {
 
           {/* TAB 10: LEARNING CHAMPIONS */}
           {activeTab === 'champions' && (
-            <div className="space-y-6 animate-fade-in text-slate-100">
+            <div className="space-y-6 animate-fade-in text-[#171717] dark:text-slate-100">
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 shadow-xl ring-1 ring-white/[0.04] space-y-2">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-2">
                   <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Top Learner of Quarter</p>
                   <h4 className="text-lg font-bold text-emerald-400">{data.learningChampions.topLearnerOfTheQuarter}</h4>
                   <p className="text-[10px] text-slate-500 font-semibold">Highest study hours recorded</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 shadow-xl ring-1 ring-white/[0.04] space-y-2">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-2">
                   <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Top AI Transformation Learner</p>
                   <h4 className="text-lg font-bold text-purple-400">{data.learningChampions.topAILearner}</h4>
                   <p className="text-[10px] text-slate-500 font-semibold">Top scorer in AI certifications</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 shadow-xl ring-1 ring-white/[0.04] space-y-2">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-2">
                   <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Top Certified Pioneer</p>
                   <h4 className="text-lg font-bold text-indigo-400">{data.learningChampions.topCertifiedEmployee}</h4>
                   <p className="text-[10px] text-slate-500 font-semibold">Completed multiple certifications</p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                <h3 className="text-sm font-bold text-white">Executive Learning Champions List</h3>
+              <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                <h3 className="text-sm font-bold text-[#171717] dark:text-white">Executive Learning Champions List</h3>
                 <div className="grid gap-3 sm:grid-cols-5 text-center">
                   {data.learningChampions.learningChampionsList.map((champ, idx) => (
-                    <div key={idx} className="bg-white/[0.02] p-3 rounded-xl border border-white/[0.06] hover:bg-white/[0.04] transition-all">
+                    <div key={idx} className="bg-[#F8F9FC] dark:bg-white/[0.02] p-3 rounded-xl border border-[#E5E7EB] dark:border-white/[0.06] hover:bg-white/[0.04] transition-all">
                       <span className="text-xl">🏆</span>
-                      <p className="text-xs font-bold text-slate-200 mt-1">{champ}</p>
+                      <p className="text-xs font-bold text-[#171717] dark:text-slate-200 mt-1">{champ}</p>
                     </div>
                   ))}
                 </div>
@@ -1396,12 +1388,12 @@ export default function Dashboard() {
 
           {/* TAB 11: PROJECT INVESTMENT */}
           {activeTab === 'investment' && (
-            <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] backdrop-blur-xl transition-all duration-300 space-y-4 animate-fade-in text-slate-100">
-              <h3 className="text-sm font-bold text-white">Project learning investments</h3>
-              <div className="overflow-x-auto rounded-xl border border-white/[0.06] bg-white/[0.02]">
+            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all duration-200 dark:border-slate-800 dark:bg-slate-900 space-y-4 animate-fade-in text-[#171717] dark:text-slate-100">
+              <h3 className="text-sm font-bold text-[#171717] dark:text-white">Project learning investments</h3>
+              <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white dark:border-slate-800 dark:bg-slate-900">
                 <table className="w-full text-xs text-left">
                   <thead>
-                    <tr className="bg-white/[0.04] border-b border-white/[0.06] font-bold text-slate-400">
+                    <tr className="bg-[#F8F9FC] border-b border-[#E5E7EB] font-bold text-[#555555] dark:bg-slate-800 dark:border-slate-700 dark:text-[#252525] dark:text-slate-300">
                       <th className="px-4 py-3">Project Code</th>
                       <th className="px-4 py-3">Employees Trained</th>
                       <th className="px-4 py-3">Total Hours Invested</th>
@@ -1412,11 +1404,11 @@ export default function Dashboard() {
                   </thead>
                   <tbody>
                     {data.projectInvestment.map((p, idx) => (
-                      <tr key={idx} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02] transition-colors">
-                        <td className="px-4 py-3 font-semibold text-slate-200">{p.project}</td>
-                        <td className="px-4 py-3 text-slate-450">{p.trained} trainees</td>
+                      <tr key={idx} className="border-b border-[#E5E7EB] last:border-0 hover:bg-[#F8F9FC] transition-colors dark:border-slate-800 dark:hover:bg-slate-800/40">
+                        <td className="px-4 py-3 font-semibold text-[#171717] dark:text-slate-200">{p.project}</td>
+                        <td className="px-4 py-3 text-[#555555] dark:text-slate-400">{p.trained} trainees</td>
                         <td className="px-4 py-3 font-bold text-emerald-400">{p.hours} hrs</td>
-                        <td className="px-4 py-3 text-slate-450">{p.certs} completed</td>
+                        <td className="px-4 py-3 text-[#555555] dark:text-slate-400">{p.certs} completed</td>
                         <td className="px-4 py-3 font-bold text-purple-400">{p.aiScore} pts</td>
                         <td className="px-4 py-3 text-right font-bold text-emerald-400">{p.coverage}%</td>
                       </tr>
@@ -1429,32 +1421,32 @@ export default function Dashboard() {
 
           {/* TAB 12: FRESHER JOURNEY */}
           {activeTab === 'fresher' && (
-            <div className="space-y-6 animate-fade-in text-slate-100">
+            <div className="space-y-6 animate-fade-in text-[#171717] dark:text-slate-100">
               <div className="grid gap-4 sm:grid-cols-4">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">CAMPUS RECRUITS</p>
                   <p className="text-3xl font-black mt-1 text-emerald-400">{data.fresherJourney.freshersHired}</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">TRAINING COMPLETION</p>
                   <p className="text-3xl font-black mt-1 text-emerald-400">{data.fresherJourney.trainingCompletionRate}%</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">DEPLOYMENT RATE</p>
                   <p className="text-3xl font-black mt-1 text-purple-400">{data.fresherJourney.deploymentRate}%</p>
                 </div>
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center shadow-xl ring-1 ring-white/[0.04]">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 text-center shadow-card dark:border-slate-800 dark:bg-slate-900">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">AVG TIME TO DEPLOY</p>
                   <p className="text-3xl font-black mt-1 text-amber-400">{data.fresherJourney.avgTimeToDeploymentDays} Days</p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                <h3 className="text-sm font-bold text-white">Campus to Deployment Funnel Tracker</h3>
+              <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                <h3 className="text-sm font-bold text-[#171717] dark:text-white">Campus to Deployment Funnel Tracker</h3>
                 <div className="space-y-3">
                   {[
                     { label: 'Hired & Inducted', count: data.fresherJourney.funnel.campusHiring, color: 'bg-slate-500' },
-                    { label: 'Enrolled in Technical Training', count: data.fresherJourney.funnel.trainingEnrollment, color: 'bg-blue-550' },
+                    { label: 'Enrolled in Technical Training', count: data.fresherJourney.funnel.trainingEnrollment, color: 'bg-blue-500' },
                     { label: 'Completed Learning Journey', count: data.fresherJourney.funnel.trainingCompletion, color: 'bg-purple-500' },
                     { label: 'Acquired Certification', count: data.fresherJourney.funnel.certificationCompletion, color: 'bg-pink-500' },
                     { label: 'Project Allocated', count: data.fresherJourney.funnel.projectAllocation, color: 'bg-amber-500' },
@@ -1464,11 +1456,11 @@ export default function Dashboard() {
                     const pct = maxCount > 0 ? Math.round((step.count / maxCount) * 100) : 0;
                     return (
                       <div key={idx} className="space-y-1 text-xs">
-                        <div className="flex justify-between font-semibold text-slate-300">
+                        <div className="flex justify-between font-semibold text-[#252525] dark:text-slate-300">
                           <span>{step.label}</span>
                           <span>{step.count} candidates ({pct}%)</span>
                         </div>
-                        <div className="h-2.5 w-full rounded-lg bg-white/[0.06] overflow-hidden">
+                        <div className="h-2.5 w-full rounded-lg bg-[#E5E7EB] dark:bg-white/[0.06] overflow-hidden">
                           <div className={`h-full ${step.color}`} style={{ width: `${pct}%` }} />
                         </div>
                       </div>
@@ -1481,31 +1473,31 @@ export default function Dashboard() {
 
           {/* FUTURE ANALYTICS */}
           {activeTab === 'future' && (
-            <div className="space-y-6 animate-fade-in text-slate-100">
+            <div className="space-y-6 animate-fade-in text-[#171717] dark:text-slate-100">
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white flex items-center gap-1.5">
                     <Shield className="h-4 w-4 text-purple-400" /> Skill Gap Analysis Matrix
                   </h3>
                   <div className="space-y-4">
                     {data.futureEnhancements.skillGapAnalysis.map((sg, idx) => (
                       <div key={idx} className="space-y-1 text-xs">
-                        <div className="flex justify-between font-semibold text-slate-350">
+                        <div className="flex justify-between font-semibold text-[#252525] dark:text-slate-300">
                           <span>{sg.skill}</span>
                           <span>Current: {sg.current}% / Target: {sg.required}%</span>
                         </div>
-                        <div className="relative h-3 w-full rounded-lg bg-white/[0.06] overflow-hidden">
+                        <div className="relative h-3 w-full rounded-lg bg-[#E5E7EB] dark:bg-white/[0.06] overflow-hidden">
                           {/* target indicator */}
                           <div className="absolute top-0 bottom-0 w-0.5 bg-red-500 z-10" style={{ left: `${sg.required}%` }} title="Target Required" />
-                          <div className="h-full bg-gradient-to-r from-emerald-400 to-purple-550" style={{ width: `${sg.current}%` }} />
+                          <div className="h-full bg-gradient-to-r from-emerald-400 to-[#86198F]" style={{ width: `${sg.current}%` }} />
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-4">
-                  <h3 className="text-sm font-bold text-white">Predictive Forecasts & Risk Indicators</h3>
+                <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-4">
+                  <h3 className="text-sm font-bold text-[#171717] dark:text-white">Predictive Forecasts & Risk Indicators</h3>
                   <div className="space-y-3">
                     <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-3 rounded-xl text-xs font-semibold">
                       <strong>🔮 Certification Forecast:</strong> {data.futureEnhancements.predictiveForecasts.certificationCompletionPrediction}
@@ -1520,12 +1512,12 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 shadow-xl ring-1 ring-white/[0.04] space-y-3">
-                <h3 className="text-sm font-bold text-white">Suggested Skills Mitigation Courses</h3>
+              <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 space-y-3">
+                <h3 className="text-sm font-bold text-[#171717] dark:text-white">Suggested Skills Mitigation Courses</h3>
                 <div className="grid gap-3 sm:grid-cols-2 text-xs">
                   {data.futureEnhancements.suggestedCourses.map((sc, idx) => (
-                    <div key={idx} className="bg-white/[0.02] p-3.5 rounded-xl border border-white/[0.06] space-y-1">
-                      <p className="font-bold text-slate-200">{sc.title}</p>
+                    <div key={idx} className="bg-[#F8F9FC] dark:bg-white/[0.02] p-3.5 rounded-xl border border-[#E5E7EB] dark:border-white/[0.06] space-y-1">
+                      <p className="font-bold text-[#171717] dark:text-slate-200">{sc.title}</p>
                       <p className="text-slate-400 font-semibold">{sc.reason}</p>
                     </div>
                   ))}
@@ -1542,17 +1534,17 @@ export default function Dashboard() {
           <motion.div 
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-modal text-[#171717] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           >
             <div className="flex justify-between items-center mb-6">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-purple-400" />
-                <h3 className="text-lg font-black text-white">LMS Dynamic Branding Control</h3>
+                <h3 className="text-lg font-black text-[#171717] dark:text-white">LMS Dynamic Branding Control</h3>
               </div>
               <button onClick={() => setShowBranding(false)} className="text-slate-400 hover:text-white bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
             </div>
             
-            <div className="space-y-4 text-slate-300 text-xs">
+            <div className="space-y-4 text-[#252525] dark:text-slate-300 text-xs">
               <div className="space-y-2">
                 <label className="block font-bold uppercase text-[10px] text-slate-400">Primary Color Preset</label>
                 <div className="flex gap-2">
@@ -1569,7 +1561,7 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <Button onClick={() => { setShowBranding(false); showToast('Theme branding synchronized globally.', 'success'); }} className="w-full mt-2 bg-gradient-to-r from-purple-650 to-[#FF6200] hover:opacity-90 border-0 flex items-center justify-center gap-2 py-3 rounded-xl cursor-pointer">
+              <Button onClick={() => { setShowBranding(false); showToast('Theme branding synchronized globally.', 'success'); }} className="w-full mt-2 bg-gradient-to-r from-[#86198F] to-[#FF6200] hover:opacity-90 border-0 flex items-center justify-center gap-2 py-3 rounded-xl cursor-pointer">
                 Synchronize Platform Branding
               </Button>
             </div>
@@ -1582,12 +1574,12 @@ export default function Dashboard() {
           <motion.div 
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="w-full max-w-lg rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl"
+            className="w-full max-w-lg rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-modal text-[#171717] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           >
             <div className="flex justify-between items-center mb-6">
               <div className="flex items-center gap-2">
                 <Brain className="h-5 w-5 text-[#01AC9F]" />
-                <h3 className="text-lg font-black text-white">AI Syllabus blueprint Builder</h3>
+                <h3 className="text-lg font-black text-[#171717] dark:text-white">AI Syllabus blueprint Builder</h3>
               </div>
               <button onClick={() => { setShowAIBuilder(false); setAiTopic(''); setAiResult(''); }} className="text-slate-400 hover:text-white bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
             </div>
@@ -1614,7 +1606,7 @@ export default function Dashboard() {
               </div>
 
               {aiResult && (
-                <div className="p-4 bg-white/5 border border-white/10 rounded-2xl text-left text-xs text-slate-350 leading-relaxed font-mono whitespace-pre-line max-h-56 overflow-y-auto">
+                <div className="p-4 bg-[#F8F9FC] border border-[#E5E7EB] dark:bg-white/5 dark:border-white/10 rounded-2xl text-left text-xs text-[#252525] dark:text-slate-300 leading-relaxed font-mono whitespace-pre-line max-h-56 overflow-y-auto">
                   {aiResult}
                 </div>
               )}
@@ -1628,21 +1620,21 @@ export default function Dashboard() {
           <motion.div 
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-modal text-[#171717] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           >
             <div className="flex justify-between items-center mb-6">
               <div className="flex items-center gap-2">
                 <Zap className="h-5 w-5 text-orange-500" />
-                <h3 className="text-lg font-black text-white">Zoho CRM Sync Pipeline</h3>
+                <h3 className="text-lg font-black text-[#171717] dark:text-white">Zoho CRM Sync Pipeline</h3>
               </div>
               <button onClick={() => setShowZohoSync(false)} className="text-slate-400 hover:text-white bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
             </div>
             
-            <div className="space-y-4 text-slate-300 text-xs">
-              <div className="p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between">
+            <div className="space-y-4 text-[#252525] dark:text-slate-300 text-xs">
+              <div className="p-4 bg-[#F8F9FC] border border-[#E5E7EB] dark:bg-white/5 dark:border-white/10 rounded-2xl flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-bold uppercase text-slate-400">Zoho Connection Status</p>
-                  <p className="text-sm font-black text-white mt-1">135 Employees Synced</p>
+                  <p className="text-sm font-black text-[#171717] dark:text-white mt-1">135 Employees Synced</p>
                 </div>
                 <span className="text-[11px] font-bold text-white bg-emerald-500 px-3 py-1 rounded-full uppercase">Connected</span>
               </div>
@@ -1670,12 +1662,12 @@ export default function Dashboard() {
           <motion.div 
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="w-full max-w-lg rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl"
+            className="w-full max-w-lg rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-modal text-[#171717] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           >
             <div className="flex justify-between items-center mb-6">
               <div className="flex items-center gap-2">
                 <ClipboardList className="h-5 w-5 text-purple-400" />
-                <h3 className="text-lg font-black text-white">Administrator Audit Logs</h3>
+                <h3 className="text-lg font-black text-[#171717] dark:text-white">Administrator Audit Logs</h3>
               </div>
               <button onClick={() => setShowLogs(false)} className="text-slate-400 hover:text-white bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
             </div>
@@ -1686,7 +1678,7 @@ export default function Dashboard() {
                 { actor: 'Admin Priya Sharma', action: 'Modified category DevOps & Cloud Architecture', time: '2 hours ago' },
                 { actor: 'Admin Akash Patel', action: 'Deleted draft course Legacy Java 6 Frameworks', time: '5 hours ago' },
               ].map((log, idx) => (
-                <div key={idx} className="p-4 bg-white/5 border border-white/10 rounded-2xl text-xs flex justify-between items-start gap-4">
+                <div key={idx} className="p-4 bg-[#F8F9FC] border border-[#E5E7EB] dark:bg-white/5 dark:border-white/10 rounded-2xl text-xs flex justify-between items-start gap-4">
                   <div>
                     <h4 className="font-extrabold text-white">{log.actor}</h4>
                     <p className="text-slate-400 mt-1 font-medium leading-snug">{log.action}</p>
@@ -1704,17 +1696,17 @@ export default function Dashboard() {
           <motion.div 
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-modal text-[#171717] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           >
             <div className="flex justify-between items-center mb-6">
               <div className="flex items-center gap-2">
                 <CheckSquare className="h-5 w-5 text-purple-400" />
-                <h3 className="text-lg font-black text-white">Academic Parameters</h3>
+                <h3 className="text-lg font-black text-[#171717] dark:text-white">Academic Parameters</h3>
               </div>
               <button onClick={() => setShowSettings(false)} className="text-slate-400 hover:text-white bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
             </div>
             
-            <div className="space-y-4 text-slate-300 text-xs">
+            <div className="space-y-4 text-[#252525] dark:text-slate-300 text-xs">
               <div className="flex justify-between items-center py-2.5 border-b border-white/5">
                 <span className="font-semibold">Maximum Active Cohorts</span>
                 <span className="font-black text-white">25 Cohorts</span>
@@ -1727,7 +1719,7 @@ export default function Dashboard() {
                 <span className="font-semibold">Redis Cache TTL Configuration</span>
                 <span className="font-black text-white">3600 seconds</span>
               </div>
-              <Button onClick={() => { setShowSettings(false); showToast('Academic parameters synchronized.', 'success'); }} className="w-full mt-2 bg-gradient-to-r from-purple-650 to-indigo-700 hover:opacity-90 border-0 flex items-center justify-center gap-2 py-3 rounded-xl cursor-pointer text-white font-bold">
+              <Button onClick={() => { setShowSettings(false); showToast('Academic parameters synchronized.', 'success'); }} className="w-full mt-2 bg-gradient-to-r from-[#86198F] to-indigo-700 hover:opacity-90 border-0 flex items-center justify-center gap-2 py-3 rounded-xl cursor-pointer text-white font-bold">
                 Apply System Configurations
               </Button>
             </div>
@@ -1740,12 +1732,12 @@ export default function Dashboard() {
           <motion.div 
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="w-full max-w-lg rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl"
+            className="w-full max-w-lg rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-modal text-[#171717] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           >
             <div className="flex justify-between items-center mb-6">
               <div className="flex items-center gap-2">
                 <Award className="h-5 w-5 text-purple-400" />
-                <h3 className="text-lg font-black text-white">Academy Certifications Status</h3>
+                <h3 className="text-lg font-black text-[#171717] dark:text-white">Academy Certifications Status</h3>
               </div>
               <button onClick={() => setShowImpact(false)} className="text-slate-400 hover:text-white bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
             </div>

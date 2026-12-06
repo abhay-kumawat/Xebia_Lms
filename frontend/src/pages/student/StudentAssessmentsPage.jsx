@@ -1,346 +1,252 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  PlayCircle, Trophy, Clock, CheckCircle, Award, Lock, Star,
-  BarChart3, BookOpen, Target, Zap, ChevronRight, AlertCircle,
-  Filter, Search, RefreshCw, Timer, Users, TrendingUp
+  PlayCircle,
+  Clock,
+  Award,
+  CheckCircle2,
+  Eye,
+  Download,
+  Search,
+  RefreshCw,
+  BookOpen,
+  User,
+  Calendar,
+  Hourglass,
+  FileCheck2,
 } from 'lucide-react';
-import Button from '@/components/ui/Button';
+import PageHeader from '@/components/layout/PageHeader';
+import { assessmentPlatformService } from '@/services/assessmentPlatformService';
 import { useToast } from '@/hooks/useToast';
-import { useStudentAuth } from '@/hooks/useStudentAuth';
-import { getQuizList, getAttemptByQuizAndEmail, getStudentAttempts, getAttemptCount } from '@/services/quizService';
-import { getCertificatesByEmail } from '@/services/certificateService';
-
-// ─── Stat Card ────────────────────────────────────────────────────────────────
-
-function StatCard({ icon: Icon, value, label, color }) {
-  const colorMap = {
-    purple: 'from-[#831B84]/10 to-[#FF6200]/10 text-[#831B84]',
-    emerald: 'from-emerald-500/10 to-teal-500/10 text-emerald-600',
-    amber: 'from-amber-500/10 to-orange-500/10 text-amber-600',
-    blue: 'from-blue-500/10 to-indigo-500/10 text-blue-600'
-  };
-  return (
-    <div className={`rounded-[20px] bg-gradient-to-br ${colorMap[color] || colorMap.purple} border border-white/5 p-5 flex items-center gap-4`}>
-      <div className="h-11 w-11 rounded-2xl bg-white dark:bg-slate-900 flex items-center justify-center shadow-sm">
-        <Icon className="h-5 w-5" />
-      </div>
-      <div>
-        <p className="text-xl font-black text-slate-900 dark:text-white">{value}</p>
-        <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">{label}</p>
-      </div>
-    </div>
-  );
-}
-
-// ─── Quiz Card ────────────────────────────────────────────────────────────────
-
-function QuizCard({ quiz, attempt, attemptsUsed, onStart, cert }) {
-  const status = attempt ? (attempt.passed ? 'passed' : 'failed') : 'not-started';
-  const maxAttempts = quiz.maxAttempts || 2;
-  const canRetake = !attempt?.passed && attemptsUsed < maxAttempts;
-
-  const difficultyColors = {
-    Easy: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
-    Medium: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
-    Hard: 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300'
-  };
-
-  const gradeColor = (g) => {
-    if (!g) return '';
-    if (['A+', 'A'].includes(g)) return 'text-emerald-600 dark:text-emerald-400';
-    if (['B+', 'B'].includes(g)) return 'text-blue-600 dark:text-blue-400';
-    if (g === 'C') return 'text-amber-600 dark:text-amber-400';
-    return 'text-rose-600 dark:text-rose-400';
-  };
-
-  return (
-    <div className="group rounded-[24px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden">
-      {/* Color accent top */}
-      <div className={`h-1.5 w-full ${
-        status === 'passed' ? 'bg-gradient-to-r from-emerald-400 to-teal-500' :
-        status === 'failed' ? 'bg-gradient-to-r from-rose-400 to-pink-500' :
-        'bg-gradient-to-r from-[#831B84] to-[#FF6200]'
-      }`} />
-
-      <div className="p-6 space-y-4">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              {quiz.status === 'Published' && (
-                <span className="text-[9px] font-black uppercase tracking-wider bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">
-                  Live
-                </span>
-              )}
-              <span className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${difficultyColors['Medium']}`}>
-                {quiz.subject}
-              </span>
-            </div>
-            <h3 className="text-base font-black text-slate-900 dark:text-white leading-snug group-hover:text-[#831B84] dark:group-hover:text-[#FF6200] transition-colors">
-              {quiz.title}
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{quiz.course}</p>
-          </div>
-
-          {/* Score badge */}
-          {attempt && (
-            <div className={`shrink-0 text-center rounded-2xl border-2 px-3 py-2 ${
-              attempt.passed
-                ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-900/10'
-                : 'border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-900/10'
-            }`}>
-              <p className={`text-xl font-black ${gradeColor(attempt.grade)}`}>{attempt.percentage}%</p>
-              <p className={`text-[10px] font-bold ${gradeColor(attempt.grade)}`}>{attempt.grade}</p>
-            </div>
-          )}
-        </div>
-
-        {/* Meta row */}
-        <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-          <span className="flex items-center gap-1"><Timer className="h-3 w-3" /> {quiz.timeLimitMinutes} min</span>
-          <span className="flex items-center gap-1"><BookOpen className="h-3 w-3" /> {quiz.questions?.length || 0} questions</span>
-          <span className="flex items-center gap-1"><Target className="h-3 w-3" /> Pass: {quiz.passingPercentage}%</span>
-          <span className="flex items-center gap-1"><Trophy className="h-3 w-3" /> {quiz.totalMarks} marks</span>
-        </div>
-
-        {/* Attempt tracker */}
-        <div className="flex items-center justify-between text-[10px] font-bold text-slate-400">
-          <span>Attempts: {attemptsUsed} / {maxAttempts}</span>
-          {quiz.dueDate && <span>Due: {new Date(quiz.dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>}
-        </div>
-
-        {/* Per-question result bar (if attempted) */}
-        {attempt && (
-          <div>
-            <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all ${attempt.passed ? 'bg-gradient-to-r from-emerald-400 to-teal-500' : 'bg-gradient-to-r from-rose-400 to-pink-500'}`}
-                style={{ width: `${attempt.percentage}%` }}
-              />
-            </div>
-            <div className="flex justify-between text-[10px] text-slate-400 mt-1">
-              <span>Score: {attempt.earnedMarks}/{attempt.totalMarks}</span>
-              <span>{attempt.passed ? '✓ Passed' : `✗ Need ${quiz.passingPercentage}%`}</span>
-            </div>
-          </div>
-        )}
-
-        {/* Certificate banner */}
-        {cert && (
-          <div className="flex items-center gap-2 rounded-xl bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 px-3 py-2">
-            <Award className="h-4 w-4 text-amber-500 shrink-0" />
-            <p className="text-[10px] font-bold text-amber-700 dark:text-amber-300 flex-1">Certificate earned — ID: {cert.certificateId}</p>
-          </div>
-        )}
-
-        {/* CTA Button */}
-        <div className="pt-1">
-          {!attempt ? (
-            <Button
-              onClick={() => onStart(quiz.id)}
-              variant="primary"
-              className="w-full rounded-2xl bg-gradient-to-r from-[#831B84] to-[#FF6200] text-white font-bold border-0 cursor-pointer py-3 flex items-center justify-center gap-2 hover:opacity-90 shadow-md"
-            >
-              <PlayCircle className="h-4 w-4" /> Start Quiz
-            </Button>
-          ) : attempt.passed ? (
-            <Button
-              onClick={() => onStart(quiz.id)}
-              variant="outline"
-              className="w-full rounded-2xl border-emerald-300 dark:border-emerald-700 text-emerald-600 dark:text-emerald-400 font-bold cursor-pointer py-3 flex items-center justify-center gap-2"
-            >
-              <CheckCircle className="h-4 w-4" /> View Results
-            </Button>
-          ) : canRetake ? (
-            <Button
-              onClick={() => onStart(quiz.id)}
-              variant="outline"
-              className="w-full rounded-2xl border-amber-400/30 bg-amber-50 dark:bg-amber-900/10 text-amber-600 dark:text-amber-400 font-bold cursor-pointer py-3 flex items-center justify-center gap-2"
-            >
-              <RefreshCw className="h-4 w-4" /> Retake Quiz ({maxAttempts - attemptsUsed} left)
-            </Button>
-          ) : (
-            <Button
-              onClick={() => onStart(quiz.id)}
-              variant="outline"
-              className="w-full rounded-2xl border-slate-200 dark:border-[#334155] text-slate-500 font-bold cursor-pointer py-3 flex items-center justify-center gap-2"
-            >
-              <BarChart3 className="h-4 w-4" /> View Results
-            </Button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function StudentAssessmentsPage() {
   const navigate = useNavigate();
   const { showToast } = useToast();
-  const { user } = useStudentAuth();
 
   const [quizzes, setQuizzes] = useState([]);
-  const [attempts, setAttempts] = useState([]);
-  const [certificates, setCertificates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [filterStatus, setFilterStatus] = useState('All');
+  const [filter, setFilter] = useState('all'); // 'all' | 'todo' | 'pending' | 'published'
 
-  const email = user?.email || 'abhay.kumawat@xebia.com';
+  const loadQuizzes = useCallback(async () => {
+    setLoading(true);
+    try {
+      const data = await assessmentPlatformService.studentListAssignedQuizzes();
+      setQuizzes(data || []);
+    } catch (err) {
+      showToast(err?.response?.data?.message || 'Failed to load assigned quizzes', 'error');
+    } finally {
+      setLoading(false);
+    }
+  }, [showToast]);
 
   useEffect(() => {
-    setQuizzes(getQuizList().filter(q => q.status === 'Published'));
-    setAttempts(getStudentAttempts(email));
-    setCertificates(getCertificatesByEmail(email));
-    setLoading(false);
-  }, [email]);
+    loadQuizzes();
+  }, [loadQuizzes]);
 
-  const filteredQuizzes = useMemo(() => {
-    return quizzes.filter(q => {
-      const matchSearch = q.title.toLowerCase().includes(search.toLowerCase()) ||
-        q.course.toLowerCase().includes(search.toLowerCase()) ||
-        q.subject.toLowerCase().includes(search.toLowerCase());
-      const attempt = attempts.find(a => a.quizId === q.id);
-      const matchFilter =
-        filterStatus === 'All' ||
-        (filterStatus === 'Not Started' && !attempt) ||
-        (filterStatus === 'Passed' && attempt?.passed) ||
-        (filterStatus === 'Failed' && attempt && !attempt.passed);
-      return matchSearch && matchFilter;
+  const filtered = useMemo(() => {
+    return quizzes.filter((q) => {
+      const qStr = `${q.title || ''} ${q.courseName || ''} ${q.teacherName || ''}`.toLowerCase();
+      if (search.trim() && !qStr.includes(search.trim().toLowerCase())) return false;
+      if (filter === 'todo') return !q.latestAttemptId || q.activeAttemptId;
+      if (filter === 'pending') return q.attemptsUsed > 0 && !q.resultPublished;
+      if (filter === 'published') return Boolean(q.resultPublished);
+      return true;
     });
-  }, [quizzes, attempts, search, filterStatus]);
+  }, [quizzes, search, filter]);
 
   const stats = useMemo(() => {
-    const passed = attempts.filter(a => a.passed).length;
     const total = quizzes.length;
-    const avgScore = attempts.length > 0
-      ? Math.round(attempts.reduce((s, a) => s + a.percentage, 0) / attempts.length)
-      : 0;
-    return { total, attempted: attempts.length, passed, avgScore };
-  }, [quizzes, attempts]);
-
-  const handleStart = (quizId) => {
-    navigate('/student/quiz/run', { state: { quizId } });
-  };
-
-  if (loading) {
-    return (
-      <div className="flex h-64 items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#831B84] border-t-transparent" />
-      </div>
-    );
-  }
+    const completed = quizzes.filter((q) => q.attemptsUsed > 0).length;
+    const passed = quizzes.filter((q) => q.resultPublished && q.passed).length;
+    const pendingResults = quizzes.filter((q) => q.attemptsUsed > 0 && !q.resultPublished).length;
+    return { total, completed, passed, pendingResults };
+  }, [quizzes]);
 
   return (
-    <div className="space-y-8 pb-12 px-4 sm:px-6 lg:px-8">
-
-      {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6">
-        <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white">Quizzes & Assessments</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Attempt timed quizzes, track your scores, and earn certificates.
-          </p>
-        </div>
-      </div>
-
-      {/* ── Stat Cards ──────────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard icon={BookOpen} value={stats.total} label="Total Quizzes" color="purple" />
-        <StatCard icon={PlayCircle} value={stats.attempted} label="Attempted" color="blue" />
-        <StatCard icon={CheckCircle} value={stats.passed} label="Passed" color="emerald" />
-        <StatCard icon={TrendingUp} value={`${stats.avgScore}%`} label="Average Score" color="amber" />
-      </div>
-
-      {/* ── Filter & Search ─────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row items-center gap-3">
-        <div className="relative flex-1 w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-          <input
-            type="text"
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            placeholder="Search quizzes by title, course, or subject..."
-            className="w-full rounded-2xl border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] pl-9 pr-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-[#831B84] transition-colors placeholder:text-slate-400"
-          />
-        </div>
-        <div className="flex gap-2">
-          {['All', 'Not Started', 'Passed', 'Failed'].map(s => (
+    <div className="space-y-6">
+      <PageHeader
+        title="My Assigned Quizzes & Assessments"
+        description="Complete timed assessments, track evaluation progress, inspect published results, and earn verified certificates."
+        action={
+          <div className="flex items-center gap-2.5">
             <button
-              key={s}
               type="button"
-              onClick={() => setFilterStatus(s)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold cursor-pointer border transition-all ${
-                filterStatus === s
-                  ? 'bg-[#831B84] text-white border-[#831B84]'
-                  : 'border-slate-200 dark:border-[#334155] text-slate-600 dark:text-slate-400 bg-white dark:bg-[#111827] hover:border-slate-300'
+              onClick={() => navigate('/student/certificates')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#86198F]/30 bg-[#86198F]/10 px-4 py-2.5 text-xs font-bold text-[#86198F] hover:bg-[#86198F]/15"
+            >
+              <Award className="h-4 w-4" /> My Certificates
+            </button>
+            <button
+              type="button"
+              onClick={loadQuizzes}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-xs font-bold text-[#171717]"
+            >
+              <RefreshCw className="h-3.5 w-3.5" /> Refresh
+            </button>
+          </div>
+        }
+      />
+
+      {/* Summary KPIs */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { label: 'Assigned Quizzes', value: stats.total, icon: FileCheck2, color: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+          { label: 'Submitted Attempts', value: stats.completed, icon: CheckCircle2, color: '#01AC9F', bg: 'rgba(1, 172, 159, 0.10)' },
+          { label: 'Pending Results', value: stats.pendingResults, icon: Hourglass, color: '#F59E0B', bg: 'rgba(245, 158, 11, 0.12)' },
+          { label: 'Passed Assessments', value: stats.passed, icon: Award, color: '#FF6B00', bg: 'rgba(255, 107, 0, 0.10)' },
+        ].map((s) => {
+          const Icon = s.icon;
+          return (
+            <div key={s.label} className="rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-xs">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ backgroundColor: s.bg, color: s.color }}>
+                <Icon className="h-4 w-4" />
+              </div>
+              <p className="mt-3 text-2xl font-extrabold text-[#171717]">{s.value}</p>
+              <p className="text-xs font-semibold text-[#555555]">{s.label}</p>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-xs">
+        <div className="flex flex-wrap gap-2">
+          {[
+            { id: 'all', label: 'All Assigned' },
+            { id: 'todo', label: 'Ready to Start' },
+            { id: 'pending', label: 'Under Evaluation' },
+            { id: 'published', label: 'Published Results' },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setFilter(t.id)}
+              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
+                filter === t.id ? 'bg-[#86198F] text-white' : 'bg-[#F8F9FC] text-[#555555] hover:text-[#171717]'
               }`}
             >
-              {s}
+              {t.label}
             </button>
           ))}
         </div>
+
+        <div className="relative w-full sm:w-72">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#555555]" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search quiz, course, or teacher..."
+            className="w-full rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] py-2 pl-9 pr-3 text-xs outline-none focus:border-[#86198F] focus:bg-white"
+          />
+        </div>
       </div>
 
-      {/* ── Quiz Grid ───────────────────────────────────────────────────────── */}
-      {filteredQuizzes.length === 0 ? (
-        <div className="text-center py-16 rounded-[24px] border border-dashed border-slate-200 dark:border-slate-700">
-          <BookOpen className="h-12 w-12 text-slate-300 dark:text-slate-600 mx-auto mb-3" />
-          <p className="font-bold text-slate-500">No quizzes match your filters.</p>
-          <button
-            type="button"
-            onClick={() => { setSearch(''); setFilterStatus('All'); }}
-            className="mt-3 text-sm text-[#831B84] font-bold cursor-pointer hover:underline"
-          >
-            Clear filters
-          </button>
+      {/* Assigned Quizzes Grid */}
+      {loading ? (
+        <div className="py-14 text-center text-sm text-[#555555]">Loading your assigned quizzes...</div>
+      ) : filtered.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-[#E5E7EB] bg-white p-12 text-center">
+          <p className="text-sm font-semibold text-[#555555]">No assigned quizzes match this view yet.</p>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {filteredQuizzes.map(quiz => (
-            <QuizCard
-              key={quiz.id}
-              quiz={quiz}
-              attempt={attempts.find(a => a.quizId === quiz.id)}
-              attemptsUsed={getAttemptCount(quiz.id, email)}
-              onStart={handleStart}
-              cert={certificates.find(c => c.quizName === quiz.title || c.assignmentName === quiz.title + ' (Quiz)')}
-            />
-          ))}
-        </div>
-      )}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((q) => {
+            const canStart = q.attemptsRemaining > 0 && q.quizStatus !== 'CLOSED' && q.quizStatus !== 'SCHEDULED';
+            const statusText = q.resultPublished
+              ? q.passed
+                ? 'PASSED'
+                : 'FAILED'
+              : q.activeAttemptId
+                ? 'IN PROGRESS'
+                : q.attemptsUsed > 0
+                  ? 'PENDING RESULT'
+                  : q.quizStatus;
 
-      {/* ── Certificates Earned ─────────────────────────────────────────────── */}
-      {certificates.length > 0 && (
-        <div className="rounded-[24px] border border-amber-200 dark:border-amber-800/50 bg-amber-50/50 dark:bg-amber-900/10 p-6">
-          <h2 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2 mb-4">
-            <Award className="h-4 w-4 text-amber-500" /> Your Certificates ({certificates.length})
-          </h2>
-          <div className="space-y-3">
-            {certificates.map(cert => (
-              <div key={cert.id} className="flex items-center justify-between gap-4 bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-[#334155] p-4">
-                <div>
-                  <p className="text-sm font-bold text-slate-800 dark:text-white">{cert.courseName || cert.assignmentName}</p>
-                  <p className="text-[10px] text-slate-400 font-mono mt-0.5">ID: {cert.certificateId} · Issued: {cert.completionDate}</p>
+            const badgeCls = q.resultPublished
+              ? q.passed
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : 'bg-red-50 text-red-700 border-red-200'
+              : q.activeAttemptId
+                ? 'bg-amber-50 text-amber-700 border-amber-200'
+                : q.attemptsUsed > 0
+                  ? 'bg-blue-50 text-blue-700 border-blue-200'
+                  : 'bg-[#86198F]/10 text-[#86198F] border-[#86198F]/20';
+
+            return (
+              <div key={q.quizId} className="flex flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card transition-all hover:border-[#86198F]/35">
+                <div className="space-y-3.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className={`rounded-lg border px-2.5 py-0.5 text-[11px] font-bold ${badgeCls}`}>
+                      {statusText}
+                    </span>
+                    {q.resultPublished && (
+                      <span className="text-sm font-extrabold text-[#86198F]">
+                        {q.latestPercentage}%
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-extrabold text-[#171717]">{q.title}</h3>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#555555]">
+                      <BookOpen className="h-3.5 w-3.5 text-[#86198F]" /> {q.courseName || 'General Course'}
+                    </p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#555555]">
+                      <User className="h-3.5 w-3.5 text-[#FF6B00]" /> {q.teacherName}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F8F9FC] p-3 text-xs text-[#555555]">
+                    <span>Total Marks: <strong className="text-[#171717]">{q.totalMarks}</strong></span>
+                    <span>Passing: <strong className="text-[#171717]">{q.passingMarks}</strong></span>
+                    <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {q.durationMinutes} min</span>
+                    <span>Attempts Left: <strong className="text-[#86198F]">{q.attemptsRemaining}</strong></span>
+                  </div>
+
+                  {q.dueDate && (
+                    <p className="flex items-center gap-1.5 text-xs font-medium text-[#555555]">
+                      <Calendar className="h-3.5 w-3.5" /> Due: {new Date(q.dueDate).toLocaleString()}
+                    </p>
+                  )}
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 px-2 py-1 rounded-lg">
-                    {cert.grade} · {cert.finalPercentage}%
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/student/assessments/certificate', { state: { certificateId: cert.certificateId } })}
-                    className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-[#FF6200] text-white text-[10px] font-black cursor-pointer border-0 hover:opacity-90"
-                  >
-                    View →
-                  </button>
+
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-[#E5E7EB] pt-4">
+                  {(q.activeAttemptId || (canStart && (!q.resultPublished || !q.passed))) && (
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/student/quiz/${q.quizId}`)}
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FF6B00] px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#E65D00]"
+                    >
+                      <PlayCircle className="h-4 w-4" />
+                      <span>{q.activeAttemptId ? 'Resume Quiz' : q.attemptsUsed > 0 ? 'Retake Quiz' : 'Start Quiz'}</span>
+                    </button>
+                  )}
+
+                  {q.latestAttemptId && !q.activeAttemptId && (
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/student/quiz/${q.quizId}?attemptId=${q.latestAttemptId}`)}
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-4 py-2.5 text-xs font-bold text-[#171717] hover:border-[#86198F] hover:text-[#86198F]"
+                    >
+                      <Eye className="h-4 w-4" />
+                      <span>{q.resultPublished ? 'View Result' : 'Submission Status'}</span>
+                    </button>
+                  )}
+
+                  {q.certificateId && (
+                    <button
+                      type="button"
+                      onClick={() => assessmentPlatformService.studentDownloadCertificatePdf(q.certificateId)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#86198F] px-3.5 py-2.5 text-xs font-bold text-white hover:bg-[#701a75]"
+                    >
+                      <Download className="h-3.5 w-3.5" /> PDF
+                    </button>
+                  )}
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       )}
     </div>

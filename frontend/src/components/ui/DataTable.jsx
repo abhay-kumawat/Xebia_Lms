@@ -112,11 +112,11 @@ export function DataTable({
   return (
     <div className="space-y-4">
       {/* Controls Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-brand-border dark:border-slate-800 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-[#E5E7EB] dark:border-slate-800 shadow-card">
         <div className="flex items-center gap-3 flex-1 min-w-[240px]">
           {searchable && searchKey && (
             <div className="relative flex-1 max-w-sm">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-text-secondary dark:text-slate-400" />
+              <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#555555] dark:text-slate-400" />
               <input
                 type="text"
                 placeholder="Search..."
@@ -125,7 +125,7 @@ export function DataTable({
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full rounded-full border border-brand-border dark:border-slate-800 bg-brand-surface dark:bg-slate-950 py-1.5 pl-9 pr-4 text-xs text-brand-text-primary dark:text-slate-100 placeholder:text-brand-text-secondary/50 focus:border-accent-teal focus:ring-2 focus:ring-accent-teal/20 transition-all outline-none"
+                className="w-full rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-[#F8F9FC] dark:bg-slate-950 py-2 pl-10 pr-4 text-xs text-[#171717] dark:text-slate-100 placeholder:text-[#555555]/60 focus:border-[#86198F] focus:ring-2 focus:ring-[#86198F]/15 transition-all outline-none"
               />
             </div>
           )}
@@ -180,13 +180,13 @@ export function DataTable({
 
       {/* Main Table Grid */}
       {!filteredData.length ? (
-        <div className="rounded-xl border border-brand-border dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-brand-text-secondary dark:text-slate-400">
+        <div className="rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm text-[#555555] dark:text-slate-400 shadow-card">
           {emptyMessage}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-brand-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card">
+        <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card">
           <table className="w-full text-xs">
-            <thead className="bg-brand-surface dark:bg-slate-950 border-b border-brand-border dark:border-slate-800 text-brand-text-secondary select-none">
+            <thead className="bg-[#F8F9FC] dark:bg-slate-950 border-b border-[#E5E7EB] dark:border-slate-800 text-[#555555] select-none">
               <tr>
                 {bulkActions && (
                   <th className="px-4 py-3 text-left w-10">
@@ -239,7 +239,7 @@ export function DataTable({
                       </td>
                     )}
                     {columns.map((col) => (
-                      <td key={col.key} className="px-4 py-3 text-brand-text-primary dark:text-slate-350">
+                      <td key={col.key} className="px-4 py-3 text-[#171717] dark:text-slate-200">
                         {col.render ? col.render(row) : row[col.key]}
                       </td>
                     ))}
@@ -283,10 +283,10 @@ export function DataTable({
                     key={pg}
                     onClick={() => setCurrentPage(pg)}
                     className={cn(
-                      "h-7 w-7 rounded-lg border text-[11px] font-semibold transition-all",
+                      "h-7 w-7 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer",
                       currentPage === pg 
-                        ? "bg-accent-teal text-white border-accent-teal shadow-sm"
-                        : "border-brand-border dark:border-slate-800 bg-white dark:bg-slate-900 text-brand-text-secondary dark:text-slate-450 hover:bg-brand-surface dark:hover:bg-slate-800"
+                        ? "bg-[#86198F] text-white border-[#86198F] shadow-sm"
+                        : "border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 text-[#555555] dark:text-slate-400 hover:bg-[#F8F9FC] dark:hover:bg-slate-800"
                     )}
                   >
                     {pg}

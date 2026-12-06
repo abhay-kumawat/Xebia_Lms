@@ -3,14 +3,15 @@
 import { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mail, Lock, ShieldAlert, CheckCircle, ArrowLeft } from 'lucide-react';
+import { Mail, Lock, ShieldAlert, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import Logo from '@/components/ui/Logo';
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, googleLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   
@@ -24,7 +25,6 @@ export default function LoginPage() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
 
-  // Redirect target
   const from = location.state?.from?.pathname || '/admin/dashboard';
 
   const validate = () => {
@@ -48,24 +48,20 @@ export default function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setServerError('');
-    
     if (!validate()) return;
     
     setLoading(true);
     try {
       await login(email, password);
-      // Redirect to the originally requested route or default dashboard
       navigate(from, { replace: true });
     } catch (err) {
       let errorMsg;
       if (err.response) {
-        // Server responded — use its message, or fall back by status code
         errorMsg = err.response.data?.message
           || (err.response.status === 401 || err.response.status === 403
             ? 'Invalid email or password. Please try again.'
             : `Server error (${err.response.status}). Please try again.`);
       } else if (err.request) {
-        // Request was sent but no response came back — backend down, wrong URL, or CORS block
         errorMsg = `Can't reach the server at ${import.meta.env.VITE_API_URL || '/api'}. Make sure the backend is running and allows requests from this origin (CORS).`;
       } else {
         errorMsg = err.message || 'Something went wrong. Please try again.';
@@ -76,47 +72,75 @@ export default function LoginPage() {
     }
   };
 
-  return (
-    <div className="relative flex min-h-screen items-center justify-center bg-brand-surface px-4 py-12 overflow-hidden select-none">
-      <div className="absolute top-[-10%] left-[-10%] h-[50%] w-[50%] rounded-full bg-accent-teal/5 blur-[120px]" />
-      <div className="absolute bottom-[-10%] right-[-10%] h-[50%] w-[50%] rounded-full bg-brand-secondary/5 blur-[120px]" />
+  const fillDemo = () => {
+    setEmail('admin@xebia.com');
+    setPassword('admin123');
+    setErrors({});
+  };
 
+  return (
+    <div
+      className="relative flex min-h-screen items-center justify-center px-4 py-12 overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 45% at 50% 0%, rgba(134, 25, 143, 0.06) 0%, #F8F9FC 65%)',
+        backgroundColor: '#F8F9FC',
+      }}
+    >
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-md space-y-8 rounded-2xl border border-slate-200/60 bg-white p-8 shadow-xl"
+        transition={{ duration: 0.45 }}
+        className="w-full max-w-md space-y-6 rounded-2xl border border-[#E5E7EB] bg-white p-8 shadow-card"
       >
         <Link
           to="/portal-selector"
-          className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-slate-600 transition-colors group"
+          className="group inline-flex items-center gap-2 text-xs font-bold text-[#555555] transition-colors hover:text-[#86198F]"
         >
-          <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-0.5 transition-transform" />
+          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           Back to Portal Selector
         </Link>
 
         <div className="flex flex-col items-center justify-center text-center">
-          <Logo className="mb-2 h-12 w-auto" variant="light" />
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
-            Welcome Back
-          </h2>
-          <p className="mt-2 text-sm text-brand-text-secondary">
-            Sign in to the Xebia Academy Admin Panel
+          <Logo subtitle="ADMIN PANEL" />
+          <h1 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-[#171717] sm:text-3xl">
+            Admin Sign In
+          </h1>
+          <p className="mt-1.5 text-sm text-[#555555]">
+            Sign in with an authorized administrator Google account or credentials
           </p>
+        </div>
+
+        <div className="space-y-3">
+          <GoogleSignInButton
+            onCredential={async (idToken) => {
+              await googleLogin(idToken);
+              navigate(from, { replace: true });
+            }}
+            buttonText="continue_with"
+            portalLabel="Admin Panel"
+          />
+          <div className="relative flex items-center py-1">
+            <div className="flex-grow border-t border-[#E5E7EB]" />
+            <span className="mx-3 shrink-0 text-[11px] font-bold uppercase tracking-wider text-[#555555]">
+              or sign in with email
+            </span>
+            <div className="flex-grow border-t border-[#E5E7EB]" />
+          </div>
         </div>
 
         {serverError && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400"
+            className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700"
           >
-            <ShieldAlert className="h-5 w-5 shrink-0 text-red-400" />
+            <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
             <p className="font-medium">{serverError}</p>
           </motion.div>
         )}
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+        <form className="space-y-5" onSubmit={handleSubmit}>
           <div className="space-y-4">
             <div className="relative">
               <Input
@@ -127,9 +151,9 @@ export default function LoginPage() {
                 value={email}
                 error={errors.email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full"
+                className="pr-10"
               />
-              <Mail className="absolute right-3 top-[38px] h-5 w-5 text-slate-400" />
+              <Mail className="pointer-events-none absolute right-3.5 top-[38px] h-4 w-4 text-[#555555]" />
             </div>
 
             <div className="relative">
@@ -141,51 +165,57 @@ export default function LoginPage() {
                 value={password}
                 error={errors.password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full"
+                className="pr-10"
               />
-              <Lock className="absolute right-3 top-[38px] h-5 w-5 text-slate-400" />
+              <Lock className="pointer-events-none absolute right-3.5 top-[38px] h-4 w-4 text-[#555555]" />
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-sm">
-            <div className="flex items-center">
+          <div className="flex items-center justify-between text-xs">
+            <label className="flex items-center gap-2 cursor-pointer text-[#555555]">
               <input
                 id="remember-me"
                 name="remember-me"
                 type="checkbox"
                 defaultChecked
-                className="h-4 w-4 rounded border-white/10 bg-white/5 text-brand-primary focus:ring-brand-primary focus:ring-offset-slate-900"
+                className="h-4 w-4 rounded border-[#E5E7EB] text-[#86198F] focus:ring-[#86198F]"
               />
-              <label htmlFor="remember-me" className="ml-2 block text-sm text-slate-300">
-                Remember me
-              </label>
-            </div>
+              <span>Remember me</span>
+            </label>
             
-            <span className="cursor-pointer text-sm font-medium text-brand-primary hover:text-brand-primary/80 transition-colors">
-              Forgot password?
-            </span>
+            <button
+              type="button"
+              onClick={fillDemo}
+              className="font-bold text-[#86198F] hover:text-[#FF6B00] transition-colors cursor-pointer"
+            >
+              Auto-fill Demo
+            </button>
           </div>
 
           <Button
             type="submit"
             disabled={loading}
-            className="w-full py-3 text-base font-semibold shadow-lg shadow-brand-primary/25 hover:shadow-brand-primary/35 transition-all flex items-center justify-center gap-2"
+            variant="primary"
+            className="w-full py-3 text-sm font-bold"
           >
             {loading ? (
               <>
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
                 Signing in...
               </>
             ) : (
-              'Sign In'
+              <>
+                <span>Sign In to Admin Panel</span>
+                <ArrowRight className="h-4 w-4" />
+              </>
             )}
           </Button>
         </form>
 
-        <div className="text-center text-xs text-slate-500 border-t border-white/5 pt-4">
-          <p>Demo Accounts:</p>
-          <p className="mt-1">
-            Admin: <code className="text-slate-400">admin@xebia.com</code> / <code className="text-slate-400">admin123</code>
+        <div className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] p-3.5 text-center text-xs text-[#555555]">
+          <p className="font-bold uppercase tracking-wider text-[10px] text-[#86198F]">Demo Account</p>
+          <p className="mt-1 font-mono text-[#171717]">
+            admin@xebia.com <span className="text-[#555555]">/</span> admin123
           </p>
         </div>
       </motion.div>

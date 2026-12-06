@@ -16,14 +16,14 @@ import api from '@/services/api';
 
 /* ─── colours that match the design tokens ─── */
 const C = {
-  primary:  '#831B84',
+  primary:  '#86198F',
   secondary:'#01ac9f',
-  accent:   '#ff6200',
-  border:   '#dadcea',
-  muted:    '#f7f8fc',
-  mutedFg:  '#5a5a5a',
+  accent:   '#FF6B00',
+  border:   '#E5E7EB',
+  muted:    '#F8F9FC',
+  mutedFg:  '#555555',
   card:     '#ffffff',
-  fg:       '#000000',
+  fg:       '#171717',
 };
 
 const EMPTY_FORM = {

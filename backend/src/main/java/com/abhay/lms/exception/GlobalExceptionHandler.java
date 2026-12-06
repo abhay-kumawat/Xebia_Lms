@@ -3,6 +3,8 @@ package com.abhay.lms.exception;
 import com.abhay.lms.response.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -42,9 +44,16 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 
-    // Handle illegal arguments (bad request)
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ApiResponse> handleIllegalArgumentException(IllegalArgumentException ex) {
+    // Handle access denied / authorization exceptions
+    @ExceptionHandler({AccessDeniedException.class, AuthorizationDeniedException.class})
+    public ResponseEntity<ApiResponse> handleAccessDeniedException(Exception ex) {
+        ApiResponse response = new ApiResponse(ex.getMessage() != null ? ex.getMessage() : "Access denied", null);
+        return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
+    }
+
+    // Handle illegal arguments & invalid state transitions (bad request)
+    @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})
+    public ResponseEntity<ApiResponse> handleIllegalArgumentException(RuntimeException ex) {
         ApiResponse response = new ApiResponse(ex.getMessage(), null);
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }

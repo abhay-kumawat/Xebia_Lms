@@ -18,13 +18,13 @@ function SelectDropdown({ value, options, onChange }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none cursor-pointer rounded-xl border bg-white/[0.04] border-white/[0.08] py-2.5 pl-3.5 pr-8 text-sm text-white focus:outline-none hover:border-white/[0.14] transition-all"
+        className="appearance-none cursor-pointer rounded-xl border border-[#E5E7EB] bg-white py-2.5 pl-3.5 pr-9 text-sm font-medium text-[#171717] focus:border-[#86198F] focus:ring-2 focus:ring-[#86198F]/15 focus:outline-none hover:border-[#86198F]/40 transition-all dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
       >
         {options.map((o) => (
-          <option key={o.value} value={o.value} className="bg-[#09090E] text-white">{o.label}</option>
+          <option key={o.value} value={o.value} className="bg-white text-[#171717] dark:bg-slate-900 dark:text-slate-100">{o.label}</option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#555555]" />
     </div>
   );
 }
@@ -136,32 +136,32 @@ export default function CourseManagement({ categoryId = null }) {
   if (!hydrated) return null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-transparent text-slate-100 transition-colors">
+    <div className="flex min-h-screen flex-col bg-transparent text-[#171717] dark:text-slate-100 transition-colors">
       {/* Page header bar */}
-      <div className="flex items-center justify-between px-8 py-5 bg-[#0C0D12]/40 border-b border-white/[0.06] backdrop-blur-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] bg-white px-5 py-5 sm:px-8 dark:border-slate-800 dark:bg-slate-900">
         <div>
-          <h1 className="text-xl font-bold text-white">
+          <h2 className="font-display text-xl font-extrabold text-[#171717] dark:text-white">
             {category ? `${category.name} — Courses` : 'All Courses'}
-          </h1>
-          <p className="mt-1 text-xs text-slate-500">
+          </h2>
+          <p className="mt-1 text-xs text-[#555555] dark:text-slate-400">
             {category ? `Manage courses under category ${category.name}` : 'Browse and manage all courses on the platform.'}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* Quick stat pills */}
-          <span className="rounded-full px-3 py-1 text-xs font-bold bg-[#831B84]/10 text-[#831B84] border border-[#831B84]/20">
+          <span className="rounded-full border border-[#86198F]/20 bg-[#86198F]/10 px-3 py-1 text-xs font-bold text-[#86198F]">
             {baseCourses.length} Courses
           </span>
-          <span className="rounded-full px-3 py-1 text-xs font-bold bg-[#FF6200]/10 text-[#FF6200] border border-[#FF6200]/20">
+          <span className="rounded-full border border-[#FF6B00]/20 bg-[#FF6B00]/10 px-3 py-1 text-xs font-bold text-[#E65D00]">
             {activeCourses} Active
           </span>
-          <span className="rounded-full px-3 py-1 text-xs font-bold bg-blue-500/10 text-blue-455 border border-blue-500/20">
+          <span className="rounded-full border border-[#01AC9F]/25 bg-[#01AC9F]/10 px-3 py-1 text-xs font-bold text-[#0B7F76]">
             {publishedCourses} Published
           </span>
           <button
             type="button"
             onClick={handleCreate}
-            className="flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold text-white bg-gradient-to-tr from-[#831B84] to-[#FF6200] shadow-md hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border-0"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B00] px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-[#FF6B00]/25 hover:bg-[#E65D00] hover:shadow-md active:scale-[0.98] transition-all cursor-pointer border-0"
           >
             <Plus className="h-4 w-4" />
             Create Course
@@ -170,22 +170,22 @@ export default function CourseManagement({ categoryId = null }) {
       </div>
 
       {/* Content area */}
-      <div className="flex-1 px-8 py-7">
+      <div className="flex-1 px-5 py-6 sm:px-8">
 
         {/* Filters toolbar */}
-        <div className="mb-6 flex items-center gap-3">
+        <div className="mb-6 flex flex-wrap items-center gap-3">
           {/* Search */}
           <div
-            className="flex flex-1 items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-2 text-sm hover:border-white/[0.14] transition-all"
+            className="flex min-w-[240px] flex-1 items-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 text-sm hover:border-[#86198F]/40 focus-within:border-[#86198F] focus-within:ring-2 focus-within:ring-[#86198F]/15 transition-all dark:border-slate-700 dark:bg-slate-900"
             style={{ maxWidth: 420 }}
           >
-            <Search className="h-[15px] w-[15px] shrink-0 text-slate-500" />
+            <Search className="h-[15px] w-[15px] shrink-0 text-[#555555]" />
             <input
               type="text"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
               placeholder="Search courses by title or slug..."
-              className="w-full bg-transparent py-2 text-sm text-white placeholder:text-slate-600 focus:outline-none"
+              className="w-full bg-transparent py-0.5 text-sm text-[#171717] placeholder:text-[#555555]/60 focus:outline-none dark:text-slate-100"
             />
           </div>
 

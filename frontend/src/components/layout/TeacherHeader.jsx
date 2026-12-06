@@ -1,10 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Bell, Sun, Moon, LogOut, User, Settings, X } from 'lucide-react';
+import { Sun, Moon, LogOut, User, Menu, ArrowLeftRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTeacherAuth } from '@/hooks/useTeacherAuth';
 import { useTheme } from '@/context/ThemeContext';
-import { cn } from '@/utils';
 
 function getInitials(name) {
   if (!name) return 'TR';
@@ -15,7 +14,7 @@ function getInitials(name) {
   return name.slice(0, 2).toUpperCase();
 }
 
-export default function TeacherHeader({ title, subtitle }) {
+export default function TeacherHeader({ title, subtitle, onMenuClick }) {
   const { user, logout } = useTeacherAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -32,25 +31,41 @@ export default function TeacherHeader({ title, subtitle }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 dark:border-[#334155] bg-white/95 dark:bg-[#111827]/90 backdrop-blur-md px-6 transition-colors duration-200">
-      <div>
-        {title && (
-          <h1 className="text-lg font-bold text-emerald-600 dark:text-slate-100 flex items-center gap-2">
-            {title}
-          </h1>
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E5E7EB] bg-white/95 px-4 backdrop-blur-md transition-colors duration-200 sm:px-6 dark:border-slate-800 dark:bg-slate-900/95">
+      <div className="flex min-w-0 items-center gap-3">
+        {onMenuClick && (
+          <button
+            type="button"
+            onClick={onMenuClick}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#252525] hover:border-[#86198F]/40 hover:text-[#86198F] lg:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer"
+            aria-label="Open navigation menu"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
         )}
-        {subtitle && <p className="text-xs text-slate-400 dark:text-slate-400">{subtitle}</p>}
+        <div className="min-w-0">
+          {title && (
+            <h1 className="truncate font-display text-base font-bold text-[#171717] sm:text-lg dark:text-white">
+              {title}
+            </h1>
+          )}
+          {subtitle && (
+            <p className="hidden truncate text-xs text-[#555555] sm:block dark:text-slate-400">
+              {subtitle}
+            </p>
+          )}
+        </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5 sm:gap-3">
         {/* Theme Toggle */}
         <button
           type="button"
           onClick={toggleTheme}
-          className="rounded-xl p-2 text-slate-500 dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="rounded-xl p-2 text-[#555555] transition-colors hover:bg-[#F8F9FC] hover:text-[#171717] dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
           aria-label="Toggle dark mode"
         >
-          {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-500" /> : <Moon className="h-5 w-5 text-slate-600" />}
+          {theme === 'dark' ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
         </button>
 
         {/* Profile Dropdown */}
@@ -58,12 +73,15 @@ export default function TeacherHeader({ title, subtitle }) {
           <button
             type="button"
             onClick={() => setProfileOpen(!profileOpen)}
-            className="flex items-center gap-2.5 rounded-full border border-slate-200 dark:border-[#334155] px-3.5 py-1.5 bg-white dark:bg-[#111827] hover:bg-slate-50 dark:hover:bg-[#1E293B] transition-all cursor-pointer shadow-sm"
+            className="flex items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-white px-3 py-1.5 shadow-sm transition-all hover:border-[#86198F]/35 hover:bg-[#F8F9FC] dark:border-slate-700 dark:bg-slate-800 cursor-pointer"
           >
-            <div className="h-7 w-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-black shrink-0 border border-white/20 shadow-sm select-none">
+            <div
+              className="flex h-7 w-7 shrink-0 select-none items-center justify-center rounded-full text-[10px] font-black text-white shadow-sm"
+              style={{ background: 'linear-gradient(135deg, #86198F 0%, #FF6B00 100%)' }}
+            >
               {getInitials(user?.fullName)}
             </div>
-            <span className="hidden sm:inline text-xs font-bold text-slate-800 dark:text-[#F8FAFC]">
+            <span className="hidden text-xs font-bold text-[#171717] sm:inline dark:text-white">
               {user?.fullName || 'Teacher'}
             </span>
           </button>
@@ -74,28 +92,37 @@ export default function TeacherHeader({ title, subtitle }) {
                 initial={{ opacity: 0, y: 8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                transition={{ duration: 0.2 }}
-                className="absolute right-0 top-full mt-2 z-50 w-56 rounded-2xl border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] p-2.5 shadow-2xl space-y-1 select-none"
+                transition={{ duration: 0.18 }}
+                className="absolute right-0 top-full z-50 mt-2 w-56 select-none space-y-1 rounded-2xl border border-[#E5E7EB] bg-white p-2.5 shadow-modal dark:border-slate-700 dark:bg-slate-900"
               >
-                <div className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#1E293B] border border-slate-100 dark:border-[#334155]/60 mb-1.5">
-                  <h4 className="font-extrabold text-xs text-slate-900 dark:text-[#F8FAFC] truncate">
+                <div className="mb-1.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-3 py-2.5 dark:border-slate-800 dark:bg-slate-800">
+                  <h4 className="truncate text-xs font-extrabold text-[#171717] dark:text-white">
                     {user?.fullName || 'Teacher'}
                   </h4>
-                  <p className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 uppercase tracking-wider">
-                    Teacher
+                  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FF6B00]">
+                    Instructor Portal
                   </p>
                 </div>
 
                 <Link
                   to="/teacher/dashboard"
                   onClick={() => setProfileOpen(false)}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-[#F8FAFC] hover:bg-slate-100 dark:hover:bg-[#2D3748] transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[#252525] transition-colors hover:bg-[#F8F9FC] hover:text-[#86198F] dark:text-slate-200 dark:hover:bg-slate-800"
                 >
-                  <User className="h-4 w-4 text-emerald-600" />
+                  <User className="h-4 w-4 text-[#86198F]" />
                   <span>Dashboard</span>
                 </Link>
 
-                <div className="my-1.5 border-t border-slate-100 dark:border-[#334155]" />
+                <Link
+                  to="/portal-selector"
+                  onClick={() => setProfileOpen(false)}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-[#252525] transition-colors hover:bg-[#F8F9FC] hover:text-[#86198F] dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  <ArrowLeftRight className="h-4 w-4 text-[#01AC9F]" />
+                  <span>Switch Portal</span>
+                </Link>
+
+                <div className="my-1.5 border-t border-[#E5E7EB] dark:border-slate-800" />
 
                 <button
                   type="button"
@@ -104,10 +131,10 @@ export default function TeacherHeader({ title, subtitle }) {
                     logout();
                     navigate('/');
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer text-left border-0 bg-transparent"
+                  className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl bg-transparent px-3 py-2 text-left text-xs font-bold text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
                 >
-                  <LogOut className="h-4 w-4 text-rose-500" />
-                  <span>Logout</span>
+                  <LogOut className="h-4 w-4" />
+                  <span>Sign Out</span>
                 </button>
               </motion.div>
             )}

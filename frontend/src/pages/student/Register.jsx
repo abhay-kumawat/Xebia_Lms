@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mail, Lock, User, Check, AlertTriangle, Eye, EyeOff } from 'lucide-react';
+import { Mail, User, AlertTriangle, Eye, EyeOff, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useStudentAuth } from '@/hooks/useStudentAuth';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import StudentLogo from '@/components/ui/StudentLogo';
+import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 
 export default function StudentRegisterPage() {
-  const { register } = useStudentAuth();
+  const { register, googleLogin } = useStudentAuth();
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState('');
@@ -56,13 +57,11 @@ export default function StudentRegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setServerError('');
-    
     if (!validate()) return;
     
     setLoading(true);
     try {
       await register(fullName, email, password);
-      // Redirect to login with success state
       navigate('/student/login', { 
         state: { successMsg: 'Account created successfully. Please sign in.' } 
       });
@@ -73,174 +72,165 @@ export default function StudentRegisterPage() {
     }
   };
 
-  // Educational floating background objects
-  const floatingElements = [
-    { id: 1, delay: 0, x: '10%', y: '15%', size: 'w-16 h-16', color: 'bg-purple-300/10' },
-    { id: 2, delay: 2, x: '80%', y: '12%', size: 'w-20 h-20', color: 'bg-violet-400/10' },
-    { id: 3, delay: 4, x: '75%', y: '75%', size: 'w-24 h-24', color: 'bg-indigo-300/10' },
-    { id: 4, delay: 1, x: '15%', y: '70%', size: 'w-14 h-14', color: 'bg-purple-400/10' }
-  ];
-
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-tr from-[#faf5ff] via-[#ffffff] to-[#eef2ff] px-4 py-12 overflow-hidden select-none">
-      
-      {/* ── Educational-Themed Floating elements ── */}
-      {floatingElements.map(el => (
-        <motion.div
-          key={el.id}
-          className={`absolute rounded-2xl ${el.size} ${el.color} blur-[2px]`}
-          style={{ top: el.y, left: el.x }}
-          animate={{
-            y: [0, -15, 0],
-            rotate: [0, 10, -10, 0]
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            delay: el.delay,
-            ease: 'easeInOut'
-          }}
-        />
-      ))}
-
-      {/* Abstract Background SVG shapes (low-opacity educational theme) */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        {/* Network points & grid lines */}
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(167, 139, 250, 0.3)" strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid-pattern)" />
-        </svg>
-      </div>
-
+    <div
+      className="relative flex min-h-screen items-center justify-center px-4 py-12"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 45% at 50% 0%, rgba(134, 25, 143, 0.06) 0%, #F8F9FC 65%)',
+        backgroundColor: '#F8F9FC',
+      }}
+    >
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-md space-y-8 rounded-2xl border border-brand-border/70 bg-white p-8 shadow-2xl z-10"
+        transition={{ duration: 0.45 }}
+        className="w-full max-w-md space-y-6 rounded-2xl border border-[#E5E7EB] bg-white p-8 shadow-card"
       >
-        <div className="flex flex-col items-center justify-center text-center font-semibold">
-          <StudentLogo className="mb-2" size="lg" />
-          <span className="text-[10px] uppercase font-bold tracking-wider text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full mt-2">
-            Xebia Login Portal
+        <Link
+          to="/student/login"
+          className="group inline-flex items-center gap-2 text-xs font-bold text-[#555555] transition-colors hover:text-[#86198F]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+          Back to Sign In
+        </Link>
+
+        <div className="flex flex-col items-center justify-center text-center">
+          <StudentLogo size="lg" />
+          <span className="mt-3 rounded-full bg-[#86198F]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#86198F]">
+            Student Registration
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#171717] sm:text-3xl">
             Create Account
-          </h2>
+          </h1>
+          <p className="mt-1 text-sm text-[#555555]">
+            Register instantly with Google or create a student account below
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <GoogleSignInButton
+            onCredential={async (idToken) => {
+              await googleLogin(idToken);
+              navigate('/student/dashboard', { replace: true });
+            }}
+            buttonText="signup_with"
+            portalLabel="Student Portal"
+          />
+          <div className="relative flex items-center py-1">
+            <div className="flex-grow border-t border-[#E5E7EB]" />
+            <span className="mx-3 shrink-0 text-[11px] font-bold uppercase tracking-wider text-[#555555]">
+              or register with email
+            </span>
+            <div className="flex-grow border-t border-[#E5E7EB]" />
+          </div>
         </div>
 
         {serverError && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600"
+            className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700"
           >
-            <AlertTriangle className="h-5 w-5 shrink-0 text-red-500" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-red-600" />
             <p className="font-semibold">{serverError}</p>
           </motion.div>
         )}
 
-        <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
-          <div className="space-y-4">
-            
-            {/* Full Name Input */}
-            <div className="relative">
-              <Input
-                label="Full Name"
-                type="text"
-                required
-                placeholder="Enter your full name"
-                value={fullName}
-                error={errors.fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                className="w-full"
-              />
-              <User className="absolute right-3 top-[38px] h-5 w-5 text-slate-400" />
-            </div>
+        <form className="space-y-4" onSubmit={handleSubmit}>
+          <div className="relative">
+            <Input
+              label="Full Name"
+              type="text"
+              required
+              placeholder="Enter your full name"
+              value={fullName}
+              error={errors.fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              className="pr-10"
+            />
+            <User className="pointer-events-none absolute right-3.5 top-[38px] h-4 w-4 text-[#555555]" />
+          </div>
 
-            {/* Email Input */}
-            <div className="relative">
-              <Input
-                label="Email Address"
-                type="email"
-                required
-                placeholder="Enter your email address"
-                value={email}
-                error={errors.email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full"
-              />
-              <Mail className="absolute right-3 top-[38px] h-5 w-5 text-slate-400" />
-            </div>
+          <div className="relative">
+            <Input
+              label="Email Address"
+              type="email"
+              required
+              placeholder="Enter your email address"
+              value={email}
+              error={errors.email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="pr-10"
+            />
+            <Mail className="pointer-events-none absolute right-3.5 top-[38px] h-4 w-4 text-[#555555]" />
+          </div>
 
-            {/* Password Input */}
-            <div className="relative">
-              <Input
-                label="Password"
-                type={showPassword ? 'text' : 'password'}
-                required
-                placeholder="••••••••"
-                value={password}
-                error={errors.password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-[38px] text-slate-400 hover:text-slate-600 cursor-pointer"
-              >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            </div>
+          <div className="relative">
+            <Input
+              label="Password"
+              type={showPassword ? 'text' : 'password'}
+              required
+              placeholder="••••••••"
+              value={password}
+              error={errors.password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="pr-10"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3.5 top-[38px] text-[#555555] hover:text-[#171717] cursor-pointer"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
 
-            {/* Confirm Password Input */}
-            <div className="relative">
-              <Input
-                label="Confirm Password"
-                type={showConfirmPassword ? 'text' : 'password'}
-                required
-                placeholder="••••••••"
-                value={confirmPassword}
-                error={errors.confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-[38px] text-slate-400 hover:text-slate-600 cursor-pointer"
-              >
-                {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-              </button>
-            </div>
-
+          <div className="relative">
+            <Input
+              label="Confirm Password"
+              type={showConfirmPassword ? 'text' : 'password'}
+              required
+              placeholder="••••••••"
+              value={confirmPassword}
+              error={errors.confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              className="pr-10"
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              className="absolute right-3.5 top-[38px] text-[#555555] hover:text-[#171717] cursor-pointer"
+            >
+              {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
           </div>
 
           <Button
             type="submit"
             disabled={loading}
-            className="w-full py-3 text-base font-semibold text-white bg-[#A78BFA] hover:bg-[#906ef5] transition-all rounded-xl shadow-lg shadow-purple-400/20 flex items-center justify-center gap-2 border-0 cursor-pointer"
+            variant="cta"
+            className="mt-2 w-full py-3 text-sm font-bold"
           >
             {loading ? (
               <>
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
                 Creating account...
               </>
             ) : (
-              'Sign Up'
+              <>
+                <span>Create Student Account</span>
+                <ArrowRight className="h-4 w-4" />
+              </>
             )}
           </Button>
         </form>
 
-        <div className="text-center text-sm text-brand-text-secondary mt-4 pt-2 border-t border-brand-border/40">
+        <div className="border-t border-[#E5E7EB] pt-4 text-center text-sm text-[#555555]">
           Already have an account?{' '}
           <Link
             to="/student/login"
-            className="font-semibold text-brand-primary hover:text-brand-primary/80 transition-colors"
+            className="font-bold text-[#86198F] transition-colors hover:text-[#FF6B00]"
           >
             Sign In
           </Link>

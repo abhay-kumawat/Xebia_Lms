@@ -1,8 +1,22 @@
 package com.abhay.lms.controller;
 
+import com.abhay.lms.dto.auth.AuthDtos.*;
 import com.abhay.lms.response.ApiResponse;
+import com.abhay.lms.security.AuthenticatedUserPrincipal;
+import com.abhay.lms.security.JwtAuthenticationFilter;
+import com.abhay.lms.service.AuthService;
+import com.abhay.lms.service.AuthService.AuthSessionPayload;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -12,91 +26,204 @@ import java.util.Map;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    // Simple request model
-    public static class LoginRequest {
-        private String email;
-        private String password;
+    private static final String REFRESH_COOKIE_NAME = "xebia_refresh_token";
 
-        public String getEmail() { return email; }
-        public void setEmail(String email) { this.email = email; }
-        public String getPassword() { return password; }
-        public void setPassword(String password) { this.password = password; }
+    private final AuthService authService;
+    private final String googleClientId;
+    private final boolean allowPasswordLogin;
+    private final boolean cookieSecure;
+
+    public AuthController(
+            AuthService authService,
+            @Value("${app.auth.google-client-id:}") String googleClientId,
+            @Value("${app.auth.allow-password-login:true}") boolean allowPasswordLogin,
+            @Value("${app.auth.cookie-secure:false}") boolean cookieSecure
+    ) {
+        this.authService = authService;
+        this.googleClientId = googleClientId != null ? googleClientId.trim() : "";
+        this.allowPasswordLogin = allowPasswordLogin;
+        this.cookieSecure = cookieSecure;
     }
 
-    // Simple refresh model
-    public static class RefreshRequest {
-        private String refreshToken;
+    @GetMapping("/config")
+    public ResponseEntity<ApiResponse> getAuthConfig() {
+        Map<String, Object> config = new HashMap<>();
+        config.put("googleClientId", googleClientId);
+        config.put("googleEnabled", !googleClientId.isEmpty());
+        config.put("passwordLoginEnabled", allowPasswordLogin);
+        return ResponseEntity.ok(new ApiResponse("Auth configuration loaded", config));
+    }
 
-        public String getRefreshToken() { return refreshToken; }
-        public void setRefreshToken(String refreshToken) { this.refreshToken = refreshToken; }
+    @PostMapping("/google")
+    public ResponseEntity<ApiResponse> googleSignIn(
+            @Valid @RequestBody GoogleAuthRequest request,
+            HttpServletResponse response
+    ) {
+        try {
+            AuthSessionPayload session = authService.authenticateWithGoogle(request);
+            attachSessionCookies(response, session);
+            return ResponseEntity.ok(new ApiResponse("Google authentication successful", toPayloadMap(session)));
+        } catch (AccessDeniedException ade) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ApiResponse(ade.getMessage(), null));
+        } catch (SecurityException se) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ApiResponse(se.getMessage(), null));
+        } catch (IllegalStateException ise) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(new ApiResponse(ise.getMessage(), null));
+        }
     }
 
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse> login(@RequestBody LoginRequest request) {
-        if (request.getEmail() == null || request.getPassword() == null) {
-            return ResponseEntity.badRequest().body(new ApiResponse("Email and password are required", null));
+    public ResponseEntity<ApiResponse> login(
+            @Valid @RequestBody PasswordLoginRequest request,
+            HttpServletResponse response
+    ) {
+        try {
+            AuthSessionPayload session = authService.loginWithPassword(request);
+            attachSessionCookies(response, session);
+            return ResponseEntity.ok(new ApiResponse("Login successful", toPayloadMap(session)));
+        } catch (AccessDeniedException ade) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ApiResponse(ade.getMessage(), null));
+        } catch (IllegalArgumentException iae) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ApiResponse(iae.getMessage(), null));
         }
+    }
 
-        String email = request.getEmail().trim().toLowerCase();
-        String password = request.getPassword();
-
-        // Simple validation check (accept admin@xebia.com / admin123)
-        if ("admin@xebia.com".equals(email) && "admin123".equals(password)) {
-            Map<String, Object> responseData = createAuthResponse(email, "Sarah Chen");
-            return ResponseEntity.ok(new ApiResponse("Login successful", responseData));
-        } else if ("instructor@xebia.com".equals(email) && "instructor123".equals(password)) {
-            Map<String, Object> responseData = createAuthResponse(email, "Priya Sharma");
-            return ResponseEntity.ok(new ApiResponse("Login successful", responseData));
-        }
-
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(new ApiResponse("Invalid email or password", null));
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse> registerStudent(@Valid @RequestBody StudentRegisterRequest request) {
+        UserResponse user = authService.registerStudentWithPassword(request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse("Student registered successfully", user));
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<ApiResponse> refresh(@RequestBody RefreshRequest request) {
-        if (request.getRefreshToken() == null || !request.getRefreshToken().startsWith("mock-refresh-")) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new ApiResponse("Invalid refresh token", null));
+    public ResponseEntity<ApiResponse> refresh(
+            @RequestBody(required = false) RefreshRequest request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse response
+    ) {
+        String rawRefreshToken = (request != null && request.refreshToken() != null && !request.refreshToken().isBlank())
+                ? request.refreshToken()
+                : extractCookie(httpRequest, REFRESH_COOKIE_NAME);
+
+        try {
+            AuthSessionPayload session = authService.refreshAccessToken(rawRefreshToken);
+            attachAccessCookie(response, session.accessToken(), session.expiresIn());
+            return ResponseEntity.ok(new ApiResponse("Token refreshed successfully", toPayloadMap(session)));
+        } catch (AccessDeniedException ade) {
+            clearSessionCookies(response);
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ApiResponse(ade.getMessage(), null));
+        } catch (SecurityException se) {
+            clearSessionCookies(response);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ApiResponse(se.getMessage(), null));
         }
-
-        Map<String, Object> responseData = new HashMap<>();
-        responseData.put("accessToken", "mock-jwt-access-token-" + System.currentTimeMillis());
-        responseData.put("refreshToken", request.getRefreshToken());
-        responseData.put("expiresIn", 3600); // 1 hour
-
-        return ResponseEntity.ok(new ApiResponse("Token refreshed successfully", responseData));
     }
 
-    @GetMapping("/profile")
-    public ResponseEntity<ApiResponse> getProfile(@RequestHeader(value = "Authorization", required = false) String authHeader) {
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new ApiResponse("Missing or invalid authorization header", null));
-        }
-
-        Map<String, Object> user = new HashMap<>();
-        user.put("email", "admin@xebia.com");
-        user.put("fullName", "Sarah Chen");
-        user.put("role", "Admin");
-        user.put("avatar", "https://api.dicebear.com/7.x/initials/svg?seed=Sarah%20Chen");
-
-        return ResponseEntity.ok(new ApiResponse("Profile retrieved successfully", user));
+    @PostMapping("/logout")
+    public ResponseEntity<ApiResponse> logout(
+            @RequestBody(required = false) RefreshRequest request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse response
+    ) {
+        String rawRefreshToken = (request != null && request.refreshToken() != null && !request.refreshToken().isBlank())
+                ? request.refreshToken()
+                : extractCookie(httpRequest, REFRESH_COOKIE_NAME);
+        authService.logout(rawRefreshToken);
+        clearSessionCookies(response);
+        return ResponseEntity.ok(new ApiResponse("Logged out successfully", null));
     }
 
-    private Map<String, Object> createAuthResponse(String email, String name) {
-        Map<String, Object> responseData = new HashMap<>();
-        responseData.put("accessToken", "mock-jwt-access-token-" + System.currentTimeMillis());
-        responseData.put("refreshToken", "mock-refresh-token-" + System.currentTimeMillis());
-        responseData.put("expiresIn", 3600); // 1 hour
+    @GetMapping({"/me", "/profile"})
+    public ResponseEntity<ApiResponse> getCurrentUser(Authentication authentication) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof AuthenticatedUserPrincipal principal)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new ApiResponse("Authentication required", null));
+        }
+        try {
+            UserResponse profile = authService.getUserProfile(principal.id());
+            return ResponseEntity.ok(new ApiResponse("Profile retrieved successfully", profile));
+        } catch (AccessDeniedException ade) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ApiResponse(ade.getMessage(), null));
+        }
+    }
 
-        Map<String, Object> user = new HashMap<>();
-        user.put("email", email);
-        user.put("fullName", name);
-        user.put("role", "Admin");
-        user.put("avatar", "https://api.dicebear.com/7.x/initials/svg?seed=" + name.replace(" ", "%20"));
+    @PostMapping("/portal-check")
+    public ResponseEntity<ApiResponse> checkPortalAccess(
+            @Valid @RequestBody PortalCheckRequest request,
+            Authentication authentication
+    ) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof AuthenticatedUserPrincipal principal)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new ApiResponse("Authentication required", null));
+        }
+        authService.verifyPortalAccessForUser(principal.id(), request.portal());
+        return ResponseEntity.ok(new ApiResponse("Portal access authorized", Map.of("authorized", true, "portal", request.portal())));
+    }
 
-        responseData.put("user", user);
-        return responseData;
+    @GetMapping("/invitations/verify")
+    public ResponseEntity<ApiResponse> verifyInvitation(@RequestParam String token) {
+        InvitationResponse invitation = authService.verifyInvitation(token);
+        return ResponseEntity.ok(new ApiResponse("Invitation verified", invitation));
+    }
+
+    private void attachSessionCookies(HttpServletResponse response, AuthSessionPayload session) {
+        attachAccessCookie(response, session.accessToken(), session.expiresIn());
+        ResponseCookie refreshCookie = ResponseCookie.from(REFRESH_COOKIE_NAME, session.refreshToken())
+                .httpOnly(true)
+                .secure(cookieSecure)
+                .path("/api/auth")
+                .sameSite("Lax")
+                .maxAge(7 * 24 * 3600L)
+                .build();
+        response.addHeader(HttpHeaders.SET_COOKIE, refreshCookie.toString());
+    }
+
+    private void attachAccessCookie(HttpServletResponse response, String accessToken, long maxAgeSeconds) {
+        ResponseCookie accessCookie = ResponseCookie.from(JwtAuthenticationFilter.ACCESS_COOKIE_NAME, accessToken)
+                .httpOnly(true)
+                .secure(cookieSecure)
+                .path("/")
+                .sameSite("Lax")
+                .maxAge(maxAgeSeconds)
+                .build();
+        response.addHeader(HttpHeaders.SET_COOKIE, accessCookie.toString());
+    }
+
+    private void clearSessionCookies(HttpServletResponse response) {
+        ResponseCookie clearAccess = ResponseCookie.from(JwtAuthenticationFilter.ACCESS_COOKIE_NAME, "")
+                .httpOnly(true)
+                .secure(cookieSecure)
+                .path("/")
+                .sameSite("Lax")
+                .maxAge(0)
+                .build();
+        ResponseCookie clearRefresh = ResponseCookie.from(REFRESH_COOKIE_NAME, "")
+                .httpOnly(true)
+                .secure(cookieSecure)
+                .path("/api/auth")
+                .sameSite("Lax")
+                .maxAge(0)
+                .build();
+        response.addHeader(HttpHeaders.SET_COOKIE, clearAccess.toString());
+        response.addHeader(HttpHeaders.SET_COOKIE, clearRefresh.toString());
+    }
+
+    private String extractCookie(HttpServletRequest request, String name) {
+        Cookie[] cookies = request.getCookies();
+        if (cookies == null) return null;
+        for (Cookie cookie : cookies) {
+            if (name.equals(cookie.getName())) {
+                return cookie.getValue();
+            }
+        }
+        return null;
+    }
+
+    private Map<String, Object> toPayloadMap(AuthSessionPayload session) {
+        Map<String, Object> data = new HashMap<>();
+        data.put("accessToken", session.accessToken());
+        data.put("refreshToken", session.refreshToken());
+        data.put("expiresIn", session.expiresIn());
+        data.put("user", session.user());
+        return data;
     }
 }

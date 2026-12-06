@@ -31,13 +31,13 @@ function SelectDropdown({ value, options, onChange }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="appearance-none cursor-pointer rounded-xl border bg-white/[0.04] border-white/[0.08] py-2 pl-3 pr-8 text-sm text-white focus:outline-none hover:border-white/[0.14] transition-all"
+        className="appearance-none cursor-pointer rounded-xl border border-[#E5E7EB] bg-white py-2.5 pl-3.5 pr-9 text-sm font-medium text-[#171717] focus:border-[#86198F] focus:ring-2 focus:ring-[#86198F]/15 focus:outline-none hover:border-[#86198F]/40 transition-all dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
       >
         {options.map((o) => (
-          <option key={o.value} value={o.value} className="bg-[#09090E] text-white">{o.label}</option>
+          <option key={o.value} value={o.value} className="bg-white text-[#171717] dark:bg-slate-900 dark:text-slate-100">{o.label}</option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#555555]" />
     </div>
   );
 }
@@ -128,17 +128,17 @@ export default function CategoryManagement() {
   if (!hydrated) return null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-transparent text-slate-100 transition-colors">
+    <div className="flex min-h-screen flex-col bg-transparent text-[#171717] dark:text-slate-100 transition-colors">
       {/* Page header bar */}
-      <div className="flex items-center justify-between px-8 py-5 bg-[#0C0D12]/40 border-b border-white/[0.06] backdrop-blur-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] bg-white px-5 py-5 sm:px-8 dark:border-slate-800 dark:bg-slate-900">
         <div>
-          <h1 className="text-xl font-bold text-white">Categories</h1>
-          <p className="mt-1 text-xs text-slate-505">Manage all learning categories on the platform</p>
+          <h2 className="font-display text-xl font-extrabold text-[#171717] dark:text-white">Categories</h2>
+          <p className="mt-1 text-xs text-[#555555] dark:text-slate-400">Manage all learning categories on the platform</p>
         </div>
         <button
           type="button"
           onClick={() => navigate('/admin/categories/new')}
-          className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-tr from-purple-600 to-indigo-600 shadow-md hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border-0"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#86198F] px-5 py-2.5 text-xs font-bold text-white shadow-sm shadow-[#86198F]/20 hover:bg-[#701478] hover:shadow-md active:scale-[0.98] transition-all cursor-pointer border-0"
         >
           <Plus className="h-[15px] w-[15px]" />
           Create Category
@@ -146,7 +146,7 @@ export default function CategoryManagement() {
       </div>
 
       {/* Content area */}
-      <div className="flex-1 px-8 py-6">
+      <div className="flex-1 px-5 py-6 sm:px-8">
         {/* Stats grid */}
         <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           <StatCard icon={Tag}          label="Total Categories" value={stats.total}        color="purple" index={0} />
@@ -156,19 +156,19 @@ export default function CategoryManagement() {
         </div>
 
         {/* Filters toolbar */}
-        <div className="mb-5 flex items-center gap-3">
+        <div className="mb-5 flex flex-wrap items-center gap-3">
           {/* Search */}
           <div
-            className="flex flex-1 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-2 hover:border-white/[0.14] transition-all"
-            style={{ maxWidth: 280 }}
+            className="flex min-w-[220px] flex-1 items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 hover:border-[#86198F]/40 focus-within:border-[#86198F] focus-within:ring-2 focus-within:ring-[#86198F]/15 transition-all dark:border-slate-700 dark:bg-slate-900"
+            style={{ maxWidth: 300 }}
           >
-            <Search className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+            <Search className="h-4 w-4 shrink-0 text-[#555555]" />
             <input
               type="text"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
               placeholder="Search categories..."
-              className="w-full bg-transparent py-2 text-sm text-white placeholder:text-slate-600 focus:outline-none"
+              className="w-full bg-transparent py-0.5 text-sm text-[#171717] placeholder:text-[#555555]/60 focus:outline-none dark:text-slate-100"
             />
           </div>
 
@@ -179,31 +179,31 @@ export default function CategoryManagement() {
           <SelectDropdown value={sortBy} options={SORT_OPTIONS} onChange={(v) => { setSortBy(v); setPage(1); }} />
 
           {/* View toggle */}
-          <div
-            className="ml-auto flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.04] p-1"
-          >
+          <div className="ml-auto flex items-center gap-1 rounded-xl border border-[#E5E7EB] bg-white p-1 dark:border-slate-700 dark:bg-slate-900">
             <button
               type="button"
               onClick={() => setView('grid')}
-              className="flex h-7 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
-              style={view === 'grid' ? { backgroundColor: 'rgba(168,85,247,0.2)' } : {}}
+              className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                view === 'grid' ? 'bg-[#86198F] text-white' : 'text-[#555555] hover:bg-[#F8F9FC]'
+              }`}
               title="Grid view"
             >
-              <LayoutGrid className="h-3.5 w-3.5" style={{ color: view === 'grid' ? '#10b981' : '#64748b' }} />
+              <LayoutGrid className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => setView('table')}
-              className="flex h-7 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer"
-              style={view === 'table' ? { backgroundColor: 'rgba(168,85,247,0.2)' } : {}}
+              className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                view === 'table' ? 'bg-[#86198F] text-white' : 'text-[#555555] hover:bg-[#F8F9FC]'
+              }`}
               title="List view"
             >
-              <List className="h-3.5 w-3.5" style={{ color: view === 'table' ? '#10b981' : '#64748b' }} />
+              <List className="h-4 w-4" />
             </button>
           </div>
 
           {/* Result count */}
-          <span className="whitespace-nowrap text-xs font-semibold text-slate-500">
+          <span className="whitespace-nowrap text-xs font-semibold text-[#555555] dark:text-slate-400">
             {filtered.length} categories
           </span>
         </div>

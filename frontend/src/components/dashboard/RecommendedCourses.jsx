@@ -89,7 +89,7 @@ export default function RecommendedCourses({ recommendations = [], isLoading = f
             </div>
 
             {/* Actions footer */}
-            <div className="p-5 pt-0 mt-auto border-t border-brand-border/40 dark:border-slate-850">
+            <div className="p-5 pt-0 mt-auto border-t border-brand-border/40 dark:border-slate-800">
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <Button
                   size="sm"

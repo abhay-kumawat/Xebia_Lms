@@ -298,18 +298,18 @@ export default function StudentDashboardPage() {
   }, [dbAssessments, dbSubmissions, user]);
 
   const studentCards = useMemo(() => [
-    { title: 'My Courses', sub: 'Explore active enrollments', icon: BookOpen, to: '/student/courses', color: 'from-[#831B84] to-[#4A1E47]' },
-    { title: 'Timetable', sub: 'Online classes & schedules', icon: Calendar, action: () => setShowTimetable(true), color: 'from-[#FF6200] to-[#5B1E53]' },
-    { title: 'My Exams', sub: 'Quizzes & final evaluations', icon: FileText, to: '/student/assessments', color: 'from-[#4A1E47] to-[#331431]' },
-    { title: 'Student Support', sub: 'Get help and resolve issues', icon: Users, to: '/student/discussion', color: 'from-[#5C4F61] to-[#3D3441]' },
-    { title: 'myCard', sub: 'Student Profile & Digital ID', icon: Award, to: '/student/profile', color: 'from-[#793B74] to-[#51234E]' },
-    { title: 'My Fees', sub: 'Pending dues & receipt invoices', icon: BookMarked, action: () => setShowFees(true), color: 'from-[#01AC9F] to-[#0b7f76]' },
-    { title: 'Overall Progress', sub: 'View completed modules', icon: TrendingUp, action: () => setActiveTab('progress'), color: 'from-[#01AC9F] to-[#018d82]' },
-    { title: 'Lecture Videos', sub: 'Recorded lectures repository', icon: Play, to: '/student/learning-content', color: 'from-[#5B1E53] to-[#3f1239]' },
-    { title: 'No Dues', sub: `${pendingAssignmentsCount} pending assignments`, icon: CheckCircle2, to: '/student/assignments', color: 'from-[#855889] to-[#5C395F]' },
-    { title: 'RESULT', sub: 'Final marks & transcript sheets', icon: GraduationCap, action: () => setActiveTab('progress'), color: 'from-[#91759E] to-[#674F73]' },
-    { title: 'Radio Xebia', sub: 'LMS Broadcast & Podcasts', icon: Zap, action: () => setShowRadio(true), color: 'from-[#FF6200] to-[#cc4e00]' },
-    { title: 'Xebia Impact', sub: 'Global achievements logs', icon: Sparkles, action: () => setShowImpact(true), color: 'from-[#831B84] to-[#FF6200]' }
+    { title: 'My Courses', sub: 'Explore active enrollments', icon: BookOpen, to: '/student/courses', accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+    { title: 'Timetable', sub: 'Online classes & schedules', icon: Calendar, action: () => setShowTimetable(true), accent: '#FF6B00', bg: 'rgba(255, 107, 0, 0.10)' },
+    { title: 'My Exams', sub: 'Quizzes & final evaluations', icon: FileText, to: '/student/assessments', accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+    { title: 'Student Support', sub: 'Get help and resolve issues', icon: Users, to: '/student/discussion', accent: '#01AC9F', bg: 'rgba(1, 172, 159, 0.10)' },
+    { title: 'myCard', sub: 'Student Profile & Digital ID', icon: Award, to: '/student/profile', accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+    { title: 'My Fees', sub: 'Pending dues & receipt invoices', icon: BookMarked, action: () => setShowFees(true), accent: '#01AC9F', bg: 'rgba(1, 172, 159, 0.10)' },
+    { title: 'Overall Progress', sub: 'View completed modules', icon: TrendingUp, action: () => setActiveTab('progress'), accent: '#01AC9F', bg: 'rgba(1, 172, 159, 0.10)' },
+    { title: 'Lecture Videos', sub: 'Recorded lectures repository', icon: Play, to: '/student/learning-content', accent: '#FF6B00', bg: 'rgba(255, 107, 0, 0.10)' },
+    { title: 'Assessments', sub: `${pendingAssignmentsCount} active assessments`, icon: CheckCircle2, to: '/student/assessments', accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' },
+    { title: 'RESULT', sub: 'Final marks & transcript sheets', icon: GraduationCap, action: () => setActiveTab('progress'), accent: '#555555', bg: 'rgba(85, 85, 85, 0.10)' },
+    { title: 'Radio Xebia', sub: 'LMS Broadcast & Podcasts', icon: Zap, action: () => setShowRadio(true), accent: '#FF6B00', bg: 'rgba(255, 107, 0, 0.10)' },
+    { title: 'Xebia Impact', sub: 'Global achievements logs', icon: Sparkles, action: () => setShowImpact(true), accent: '#86198F', bg: 'rgba(134, 25, 143, 0.10)' }
   ], [pendingAssignmentsCount]);
 
   const getCalendarDays = () => {
@@ -377,63 +377,44 @@ export default function StudentDashboardPage() {
   ];
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-gradient-to-br from-slate-50 via-white to-purple-50/20 text-brand-text-primary transition-colors duration-300">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-20 top-20 h-72 w-72 rounded-full bg-[#7C3AED]/8 blur-3xl" />
-        <div className="absolute right-[-6rem] top-32 h-96 w-96 rounded-full bg-[#10B5A5]/8 blur-3xl" />
-        <div className="absolute bottom-0 left-1/2 h-72 w-72 rounded-full bg-[#F59E0B]/8 blur-3xl" />
-      </div>
-      <div className="relative p-6 lg:p-8 space-y-6">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#F8F9FC] text-[#171717] transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+      <div className="relative p-5 sm:p-6 lg:p-8 space-y-6">
 
         {/* ── Premium Welcome Banner ── */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          whileHover={{ y: -3 }}
-          className="relative overflow-hidden rounded-[32px] border border-white/10 shadow-[0_35px_120px_-45px_rgba(76,29,149,0.9)]"
-          style={{ background: 'linear-gradient(135deg, #2E1065 0%, #4C1D95 34%, #312E81 68%, #0F172A 100%)' }}
+          transition={{ duration: 0.4 }}
+          className="relative overflow-hidden rounded-3xl border border-white/15 shadow-xl"
+          style={{ background: 'linear-gradient(135deg, #86198F 0%, #5B1063 58%, #3B0942 100%)' }}
         >
-          {/* Decorative blobs */}
-          <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-purple-400/20 blur-3xl" />
-          <div className="absolute -bottom-10 -left-10 h-48 w-48 rounded-full bg-cyan-400/10 blur-2xl" />
-          <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.12)_0%,transparent_35%,transparent_65%,rgba(255,255,255,0.06)_100%)]" />
-          <div className="absolute top-0 left-1/2 h-full w-px bg-gradient-to-b from-white/10 via-white/5 to-transparent" />
-
-          {/* Dot grid pattern */}
-          <div className="absolute inset-0 opacity-10" style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)',
-            backgroundSize: '24px 24px'
-          }} />
+          <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#FF6B00]/20 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-12 -left-10 h-48 w-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
 
           <div className="relative p-7 md:p-9">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               
               {/* Left: Avatar + Greeting */}
               <div className="flex items-center gap-5">
-                <motion.div
-                  whileHover={{ scale: 1.08, rotate: 3 }}
-                  className="relative shrink-0"
-                >
-                  <div className="h-18 w-18 md:h-20 md:w-20 rounded-2xl border-2 border-white/30 flex items-center justify-center text-2xl font-black bg-gradient-to-br from-purple-400 to-pink-500 text-white shadow-lg select-none" style={{ height: '72px', width: '72px' }}>
+                <div className="relative shrink-0">
+                  <div
+                    className="flex items-center justify-center rounded-2xl border-2 border-white/30 text-2xl font-black text-white shadow-lg select-none"
+                    style={{ height: '68px', width: '68px', background: 'linear-gradient(135deg, #A21CAF 0%, #FF6B00 100%)' }}
+                  >
                     {getInitials(userName)}
                   </div>
-                  <div className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-emerald-400 border-2 border-white flex items-center justify-center">
-                    <div className="h-2 w-2 rounded-full bg-emerald-600 animate-ping" />
-                  </div>
-                </motion.div>
+                  <div className="absolute -bottom-1 -right-1 h-4.5 w-4.5 rounded-full bg-[#01AC9F] border-2 border-white" />
+                </div>
 
                 <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-purple-300 bg-white/10 px-2 py-0.5 rounded-full border border-white/10">
-                      Xebia Academy
-                    </span>
-                  </div>
-                  <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-                    Welcome back, {userName.split(' ')[0]}! 👋
+                  <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-white/90 bg-white/15 px-2.5 py-0.5 rounded-full border border-white/15 mb-1.5">
+                    Xebia Academy · Student Portal
+                  </span>
+                  <h2 className="font-display text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+                    Welcome back, {userName.split(' ')[0]}!
                   </h2>
-                  <p className="text-sm text-purple-200/80 mt-1 font-medium">
-                    You're on a <span className="text-orange-300 font-bold">5-day streak</span>. Keep the momentum going!
+                  <p className="text-sm text-white/85 mt-1 font-medium">
+                    You're on a <span className="text-[#FF6B00] font-bold bg-white/95 px-2 py-0.5 rounded-full text-xs">5-day streak</span> — keep the momentum going!
                   </p>
                 </div>
               </div>
@@ -441,31 +422,32 @@ export default function StudentDashboardPage() {
               {/* Right: Quick Metrics */}
               <div className="grid grid-cols-3 gap-3 shrink-0">
                 {[
-                  { label: 'Streak', value: '5 Days', icon: '🔥', accent: 'text-orange-300' },
-                  { label: 'Completion', value: `${processedProgressData?.metrics?.overallCourseCompletion || 78}%`, icon: '📈', accent: 'text-emerald-300' },
-                  { label: 'Rank', value: '#4', icon: '🏆', accent: 'text-yellow-300' },
+                  { label: 'Streak', value: '5 Days', icon: '🔥', accent: 'text-orange-200' },
+                  { label: 'Completion', value: `${processedProgressData?.metrics?.overallCourseCompletion || 78}%`, icon: '📈', accent: 'text-emerald-200' },
+                  { label: 'Rank', value: '#4', icon: '🏆', accent: 'text-amber-200' },
                 ].map((m) => (
-                  <div key={m.label} className="text-center bg-white/8 border border-white/10 rounded-2xl px-4 py-3 backdrop-blur-sm hover:bg-white/12 transition-colors">
-                    <div className="text-xl mb-1">{m.icon}</div>
-                    <div className={`text-base font-black ${m.accent}`}>{m.value}</div>
-                    <div className="text-[10px] text-white/50 mt-0.5 font-semibold uppercase tracking-wide">{m.label}</div>
+                  <div key={m.label} className="text-center bg-white/10 border border-white/15 rounded-2xl px-4 py-3 backdrop-blur-sm hover:bg-white/15 transition-colors">
+                    <div className="text-lg mb-0.5">{m.icon}</div>
+                    <div className={`font-display text-base font-extrabold ${m.accent}`}>{m.value}</div>
+                    <div className="text-[10px] text-white/75 mt-0.5 font-semibold uppercase tracking-wide">{m.label}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Progress bar at bottom */}
-            <div className="mt-6 pt-5 border-t border-white/10">
-              <div className="flex items-center justify-between text-xs text-white/60 mb-2">
+            <div className="mt-6 pt-5 border-t border-white/15">
+              <div className="flex items-center justify-between text-xs text-white/80 mb-2">
                 <span className="font-semibold">Weekly Goal Progress</span>
                 <span className="font-bold text-white">4.5 / 6 hours</span>
               </div>
-              <div className="h-2.5 w-full bg-white/10 rounded-full overflow-hidden">
+              <div className="h-2.5 w-full bg-white/15 rounded-full overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: '75%' }}
-                  transition={{ duration: 1.2, ease: 'easeOut', delay: 0.5 }}
-                  className="h-full rounded-full bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400"
+                  transition={{ duration: 1.1, ease: 'easeOut', delay: 0.4 }}
+                  className="h-full rounded-full"
+                  style={{ background: 'linear-gradient(90deg, #FDE047 0%, #FF6B00 100%)' }}
                 />
               </div>
             </div>
@@ -473,26 +455,23 @@ export default function StudentDashboardPage() {
         </motion.div>
 
         {/* ── Tabs Navigation ── */}
-        <div className="sticky top-6 z-40 flex flex-wrap gap-1 bg-white/90 border border-slate-200/80 rounded-2xl p-1.5 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.3)] backdrop-blur-xl select-none">
+        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#E5E7EB] bg-white p-1.5 shadow-card dark:border-slate-800 dark:bg-slate-900 select-none">
           {tabs.map((tab, idx) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
             return (
-              <motion.button
+              <button
                 key={tab.id}
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.04, duration: 0.3 }}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-r from-[#831B84] to-[#511345] text-white shadow-md shadow-purple-500/20'
-                    : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100/60'
+                    ? 'bg-[#86198F] text-white shadow-sm'
+                    : 'text-[#555555] hover:text-[#171717] hover:bg-[#F8F9FC] dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {tab.label}
-              </motion.button>
+              </button>
             );
           })}
         </div>
@@ -513,37 +492,33 @@ export default function StudentDashboardPage() {
             {activeTab === 'overview' && (
               <div className="space-y-6">
 
-                {/* Shoolini-style Visual LMS Navigation Grid */}
-                <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 select-none">
+                {/* Clean Enterprise Student Workspace Grid */}
+                <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 select-none">
                   {studentCards.map((card, idx) => {
                     const Icon = card.icon;
                     const content = (
                       <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: idx * 0.03, duration: 0.4 }}
-                        whileHover={{ y: -6, scale: 1.02, boxShadow: '0 20px 30px rgba(108,29,95,0.12)' }}
-                        className={`group relative overflow-hidden rounded-[28px] p-6 text-white shadow-md cursor-pointer h-44 bg-gradient-to-br ${card.color} flex flex-col justify-between`}
+                        transition={{ delay: idx * 0.025, duration: 0.3 }}
+                        whileHover={{ y: -3 }}
+                        className="group flex h-full cursor-pointer flex-col justify-between rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-card transition-all duration-200 hover:border-[#86198F]/35 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900"
                       >
-                        {/* Huge background visual icon */}
-                        <div className="absolute right-[-10px] bottom-[-10px] opacity-10 group-hover:opacity-25 group-hover:scale-110 transition-all duration-300 pointer-events-none">
-                          <Icon size={100} strokeWidth={1} />
-                        </div>
-                        
-                        <div className="flex justify-between items-start">
-                          <span className="text-[10px] font-black uppercase tracking-wider text-white/70 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 backdrop-blur-sm">
-                            Access Portal
-                          </span>
-                          <div className="h-9 w-9 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm shadow-sm group-hover:rotate-6 transition-transform">
-                            <Icon size={18} className="text-white" />
+                        <div className="flex items-start justify-between gap-3">
+                          <div
+                            className="flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105"
+                            style={{ backgroundColor: card.bg, color: card.accent }}
+                          >
+                            <Icon size={20} strokeWidth={2.2} />
                           </div>
+                          <ArrowUpRight className="h-4 w-4 text-[#555555]/50 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#86198F]" />
                         </div>
 
-                        <div>
-                          <h3 className="text-base font-black tracking-tight leading-tight text-white mb-1 group-hover:translate-x-1 transition-transform">
+                        <div className="mt-4">
+                          <h3 className="font-display text-sm font-bold text-[#171717] transition-colors group-hover:text-[#86198F] dark:text-white">
                             {card.title}
                           </h3>
-                          <p className="text-[11px] text-white/75 leading-tight font-medium">
+                          <p className="mt-1 text-xs leading-relaxed text-[#555555] dark:text-slate-400">
                             {card.sub}
                           </p>
                         </div>
@@ -551,9 +526,9 @@ export default function StudentDashboardPage() {
                     );
 
                     return card.to ? (
-                      <Link key={card.title} to={card.to}>{content}</Link>
+                      <Link key={card.title} to={card.to} className="block h-full">{content}</Link>
                     ) : (
-                      <div key={card.title} onClick={card.action}>{content}</div>
+                      <div key={card.title} onClick={card.action} className="h-full">{content}</div>
                     );
                   })}
                 </div>
@@ -565,7 +540,7 @@ export default function StudentDashboardPage() {
                   <div className="space-y-5">
                     <motion.div
                       whileHover={{ y: -3 }}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-lg transition-all overflow-hidden relative"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900 overflow-hidden relative"
                     >
                       <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-purple-50 -translate-y-10 translate-x-10 pointer-events-none" />
                       <div className="flex items-center justify-between mb-4">
@@ -598,8 +573,8 @@ export default function StudentDashboardPage() {
                       </p>
 
                       <div className="mt-4 space-y-2.5">
-                        <AnimatedBar value={processedDashboardData?.continueLearning?.progress || 68} color="bg-gradient-to-r from-[#831B84] to-purple-500" />
-                        <Button className="w-full flex items-center justify-center gap-2 py-2.5 text-xs bg-gradient-to-r from-[#831B84] to-[#9b2d89] hover:opacity-90 border-0 cursor-pointer rounded-xl shadow-md shadow-purple-500/20">
+                        <AnimatedBar value={processedDashboardData?.continueLearning?.progress || 68} color="bg-gradient-to-r from-[#86198F] to-[#FF6B00]" />
+                        <Button variant="primary" className="w-full py-2.5 text-xs">
                           Resume Session <ArrowRight className="h-3.5 w-3.5" />
                         </Button>
                       </div>
@@ -611,7 +586,7 @@ export default function StudentDashboardPage() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.15, duration: 0.4 }}
                       whileHover={{ y: -4, scale: 1.01 }}
-                      className="rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.5)] ring-1 ring-white/60 backdrop-blur-xl hover:shadow-[0_25px_80px_-30px_rgba(15,23,42,0.7)] transition-all"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex items-center gap-2 mb-4">
                         <div className="h-8 w-8 rounded-xl bg-red-50 flex items-center justify-center">
@@ -648,7 +623,7 @@ export default function StudentDashboardPage() {
                     {/* Skill Progress */}
                     <motion.div
                       whileHover={{ y: -3 }}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-lg transition-all"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex items-center justify-between mb-5">
                         <h3 className="text-sm font-bold text-slate-800">Skill Mastery</h3>
@@ -671,7 +646,7 @@ export default function StudentDashboardPage() {
                     {/* Learning Insights */}
                     <motion.div
                       whileHover={{ y: -3 }}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-lg transition-all"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex items-center gap-2 mb-4">
                         <div className="h-8 w-8 rounded-xl bg-purple-50 flex items-center justify-center">
@@ -700,7 +675,7 @@ export default function StudentDashboardPage() {
                     {/* Achievements */}
                     <motion.div
                       whileHover={{ y: -3 }}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-lg transition-all"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex items-center justify-between mb-4">
                         <h4 className="text-sm font-bold text-slate-800">Recent Achievements</h4>
@@ -731,7 +706,7 @@ export default function StudentDashboardPage() {
                     {/* Weekly Goal */}
                     <motion.div
                       whileHover={{ y: -3 }}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-lg transition-all"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex items-center gap-2 mb-4">
                         <div className="h-8 w-8 rounded-xl bg-amber-50 flex items-center justify-center">
@@ -774,7 +749,7 @@ export default function StudentDashboardPage() {
                     {/* Learning Streak */}
                     <motion.div
                       whileHover={{ y: -3 }}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-lg transition-all"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex items-center gap-2 mb-4">
                         <div className="h-8 w-8 rounded-xl bg-orange-50 flex items-center justify-center">
@@ -814,7 +789,7 @@ export default function StudentDashboardPage() {
                     {/* Calendar Deadlines */}
                     <motion.div
                       whileHover={{ y: -3 }}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-lg transition-all"
+                      className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex items-center gap-2 mb-4">
                         <div className="h-8 w-8 rounded-xl bg-blue-50 flex items-center justify-center">
@@ -859,7 +834,7 @@ export default function StudentDashboardPage() {
                 {/* Recommended Courses */}
                 <motion.div
                   whileHover={{ y: -2 }}
-                  className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-lg transition-all"
+                  className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card hover:shadow-card-hover transition-all dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex items-center justify-between mb-5">
                     <div className="flex items-center gap-2">
@@ -941,9 +916,9 @@ export default function StudentDashboardPage() {
               <div className="flex justify-between items-center mb-6">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-5 w-5 text-brand-primary" />
-                  <h3 className="text-lg font-black text-slate-850 dark:text-white">Weekly Academic Timetable</h3>
+                  <h3 className="text-lg font-black text-[#171717] dark:text-white">Weekly Academic Timetable</h3>
                 </div>
-                <button onClick={() => setShowTimetable(false)} className="text-slate-400 hover:text-slate-650 bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
+                <button onClick={() => setShowTimetable(false)} className="text-slate-400 hover:text-[#171717] bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
               </div>
               <div className="space-y-3.5">
                 {[
@@ -951,10 +926,10 @@ export default function StudentDashboardPage() {
                   { day: 'Wednesday', time: '02:00 PM - 03:30 PM', subject: 'Docker & Kubernetes Mastery', room: 'Cloud Room A' },
                   { day: 'Friday', time: '04:00 PM - 05:30 PM', subject: 'Generative AI Foundation', room: 'AI Theater' },
                 ].map((slot) => (
-                  <div key={slot.day} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-slate-50 dark:bg-slate-950/40 rounded-2xl border border-slate-100 dark:border-slate-850">
+                  <div key={slot.day} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-slate-50 dark:bg-slate-950/40 rounded-2xl border border-slate-100 dark:border-slate-800">
                     <div>
                       <p className="text-xs font-black text-brand-primary uppercase tracking-wide">{slot.day}</p>
-                      <h4 className="text-sm font-extrabold text-slate-800 dark:text-slate-200 mt-1">{slot.subject}</h4>
+                      <h4 className="text-sm font-extrabold text-[#171717] dark:text-slate-200 mt-1">{slot.subject}</h4>
                     </div>
                     <div className="text-left sm:text-right mt-2 sm:mt-0">
                       <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold">{slot.time}</p>
@@ -977,24 +952,24 @@ export default function StudentDashboardPage() {
               <div className="flex justify-between items-center mb-6">
                 <div className="flex items-center gap-2">
                   <BookMarked className="h-5 w-5 text-emerald-500" />
-                  <h3 className="text-lg font-black text-slate-850 dark:text-white">Fees & Financial Ledger</h3>
+                  <h3 className="text-lg font-black text-[#171717] dark:text-white">Fees & Financial Ledger</h3>
                 </div>
-                <button onClick={() => setShowFees(false)} className="text-slate-400 hover:text-slate-650 bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
+                <button onClick={() => setShowFees(false)} className="text-slate-400 hover:text-[#171717] bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
               </div>
               
               <div className="space-y-4">
                 <div className="p-5 bg-emerald-50/50 dark:bg-emerald-950/10 border border-emerald-100 dark:border-emerald-900/30 rounded-2xl flex items-center justify-between">
                   <div>
                     <p className="text-[10px] font-black uppercase text-emerald-600 tracking-wider">Account Balance</p>
-                    <p className="text-3xl font-black text-slate-850 dark:text-white mt-1">$0.00</p>
+                    <p className="text-3xl font-black text-[#171717] dark:text-white mt-1">$0.00</p>
                   </div>
                   <span className="text-[11px] font-bold text-white bg-emerald-500 px-3 py-1 rounded-full uppercase">All Paid</span>
                 </div>
 
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-350">
-                  <div className="py-2.5 flex justify-between"><span>Enterprise Tuition Fees</span><span className="font-extrabold text-slate-850 dark:text-white">$1,200.00</span></div>
-                  <div className="py-2.5 flex justify-between"><span>Laboratory & AWS Sandboxes</span><span className="font-extrabold text-slate-850 dark:text-white">$150.00</span></div>
-                  <div className="py-2.5 flex justify-between"><span>Final Examination Fee</span><span className="font-extrabold text-slate-850 dark:text-white">$100.00</span></div>
+                <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <div className="py-2.5 flex justify-between"><span>Enterprise Tuition Fees</span><span className="font-extrabold text-[#171717] dark:text-white">$1,200.00</span></div>
+                  <div className="py-2.5 flex justify-between"><span>Laboratory & AWS Sandboxes</span><span className="font-extrabold text-[#171717] dark:text-white">$150.00</span></div>
+                  <div className="py-2.5 flex justify-between"><span>Final Examination Fee</span><span className="font-extrabold text-[#171717] dark:text-white">$100.00</span></div>
                 </div>
 
                 <Button className="w-full mt-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-90 border-0 flex items-center justify-center gap-2 py-3 rounded-xl cursor-pointer">
@@ -1014,11 +989,11 @@ export default function StudentDashboardPage() {
             >
               <div className="flex justify-between items-center mb-6">
                 <span className="text-xs font-bold text-orange-500 bg-orange-50 dark:bg-orange-950/20 px-2.5 py-1 rounded-full uppercase border border-orange-100 dark:border-orange-900/20">Podcast Stream</span>
-                <button onClick={() => setShowRadio(false)} className="text-slate-400 hover:text-slate-650 bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
+                <button onClick={() => setShowRadio(false)} className="text-slate-400 hover:text-[#171717] bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
               </div>
 
               {/* Album Art Icon */}
-              <div className="mx-auto h-28 w-28 rounded-[24px] bg-gradient-to-tr from-[#FF6200] to-[#FF6200] flex items-center justify-center text-white shadow-lg relative overflow-hidden group">
+              <div className="mx-auto h-28 w-28 rounded-3xl bg-gradient-to-tr from-[#86198F] to-[#FF6B00] flex items-center justify-center text-white shadow-lg relative overflow-hidden group">
                 <Zap size={44} className={`text-white transition-all ${radioPlaying ? 'scale-110' : 'group-hover:rotate-12'}`} />
                 {radioPlaying && (
                   <div className="absolute inset-0 bg-black/10 flex items-end justify-center pb-2">
@@ -1031,26 +1006,26 @@ export default function StudentDashboardPage() {
                 )}
               </div>
 
-              <h4 className="text-base font-extrabold text-slate-850 dark:text-white mt-5">{tracks[currentTrack].title}</h4>
+              <h4 className="text-base font-extrabold text-[#171717] dark:text-white mt-5">{tracks[currentTrack].title}</h4>
               <p className="text-xs text-slate-500 mt-1">Xebia Radio Broadcast · {tracks[currentTrack].duration}</p>
 
               {/* Audio Controls */}
               <div className="flex items-center justify-center gap-6 mt-6">
                 <button 
                   onClick={() => setCurrentTrack(prev => (prev === 0 ? tracks.length - 1 : prev - 1))}
-                  className="h-10 w-10 rounded-full border-0 bg-slate-50 dark:bg-slate-850 text-slate-600 dark:text-slate-350 flex items-center justify-center cursor-pointer hover:bg-slate-100"
+                  className="h-10 w-10 rounded-full border-0 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center cursor-pointer hover:bg-slate-100"
                 >
                   ⏮
                 </button>
                 <button 
                   onClick={() => setRadioPlaying(!radioPlaying)}
-                  className="h-14 w-14 rounded-full border-0 bg-[#FF6200] text-white flex items-center justify-center cursor-pointer hover:opacity-95 shadow-md shadow-orange-500/20 text-lg font-bold"
+                  className="h-14 w-14 rounded-full border-0 bg-[#FF6B00] hover:bg-[#E65D00] text-white flex items-center justify-center cursor-pointer shadow-md shadow-[#FF6B00]/25 text-lg font-bold transition-colors"
                 >
                   {radioPlaying ? '⏸' : '▶'}
                 </button>
                 <button 
                   onClick={() => setCurrentTrack(prev => (prev === tracks.length - 1 ? 0 : prev + 1))}
-                  className="h-10 w-10 rounded-full border-0 bg-slate-50 dark:bg-slate-850 text-slate-600 dark:text-slate-350 flex items-center justify-center cursor-pointer hover:bg-slate-100"
+                  className="h-10 w-10 rounded-full border-0 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center cursor-pointer hover:bg-slate-100"
                 >
                   ⏭
                 </button>
@@ -1069,19 +1044,19 @@ export default function StudentDashboardPage() {
               <div className="flex justify-between items-center mb-6">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-brand-primary" />
-                  <h3 className="text-lg font-black text-slate-850 dark:text-white">Xebia Academy Global Impact</h3>
+                  <h3 className="text-lg font-black text-[#171717] dark:text-white">Xebia Academy Global Impact</h3>
                 </div>
-                <button onClick={() => setShowImpact(false)} className="text-slate-400 hover:text-slate-650 bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
+                <button onClick={() => setShowImpact(false)} className="text-slate-400 hover:text-[#171717] bg-transparent border-0 cursor-pointer text-xl font-bold">×</button>
               </div>
 
               <div className="grid gap-4 grid-cols-2 text-center">
                 {[
-                  { value: '5,000+', label: 'Trained Professionals', color: 'text-purple-650 bg-purple-50/50' },
-                  { value: '120+', label: 'Expert Courses', color: 'text-blue-650 bg-blue-50/50' },
-                  { value: '94%', label: 'Certification Passing Rate', color: 'text-emerald-650 bg-emerald-50/50' },
-                  { value: '26k+', label: 'Total Learning Hours', color: 'text-orange-650 bg-orange-50/50' },
+                  { value: '5,000+', label: 'Trained Professionals', color: 'text-[#86198F] bg-[#86198F]/10' },
+                  { value: '120+', label: 'Expert Courses', color: 'text-blue-600 bg-blue-50/60' },
+                  { value: '94%', label: 'Certification Passing Rate', color: 'text-emerald-600 bg-emerald-50/60' },
+                  { value: '26k+', label: 'Total Learning Hours', color: 'text-[#FF6B00] bg-[#FF6B00]/10' },
                 ].map((metric) => (
-                  <div key={metric.label} className={`p-5 rounded-2xl border border-slate-100 dark:border-slate-850 flex flex-col justify-center items-center`}>
+                  <div key={metric.label} className={`p-5 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-center items-center`}>
                     <p className={`text-2xl font-black ${metric.color.split(' ')[0]}`}>{metric.value}</p>
                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1.5 leading-snug">{metric.label}</p>
                   </div>

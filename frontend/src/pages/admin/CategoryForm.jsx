@@ -505,11 +505,11 @@ export default function CategoryForm() {
       {/* Breadcrumb Bar */}
       <div className="bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-[#334155] px-8 py-3.5 flex items-center justify-between">
         <nav className="flex items-center gap-2 text-xs font-bold text-slate-400 tracking-wider">
-          <Link to="/admin/dashboard" className="hover:text-slate-650 dark:hover:text-slate-250 transition-colors">
+          <Link to="/admin/dashboard" className="hover:text-slate-600 dark:hover:text-slate-250 transition-colors">
             Dashboard
           </Link>
           <ChevronRight className="h-3 w-3 text-slate-400" />
-          <Link to="/admin/categories" className="hover:text-slate-650 dark:hover:text-slate-250 transition-colors">
+          <Link to="/admin/categories" className="hover:text-slate-600 dark:hover:text-slate-250 transition-colors">
             Categories
           </Link>
           <ChevronRight className="h-3 w-3 text-slate-400" />
@@ -517,7 +517,7 @@ export default function CategoryForm() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider rounded-full px-3 py-1 border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] text-slate-450 dark:text-slate-400">
+          <span className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider rounded-full px-3 py-1 border border-slate-200 dark:border-[#334155] bg-slate-50 dark:bg-[#1E293B] text-slate-400 dark:text-slate-400">
             <Clock className="w-3 h-3 text-emerald-500" />
             <span>Draft recovered</span>
           </span>
@@ -546,7 +546,7 @@ export default function CategoryForm() {
                   <h1 className="text-xl font-bold text-slate-900 dark:text-white">
                     {isEdit ? 'Edit Category' : 'Create New Category'}
                   </h1>
-                  <p className="text-xs text-slate-500 dark:text-slate-450 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Fill in the details below to set up a new learning category.
                   </p>
                 </div>
@@ -672,7 +672,7 @@ export default function CategoryForm() {
                 <Button
                   onClick={() => navigate('/admin/categories')}
                   variant="ghost"
-                  className="rounded-xl border border-slate-200 dark:border-[#334155] text-slate-650 dark:text-slate-350 cursor-pointer font-bold px-5 py-2.5 bg-transparent"
+                  className="rounded-xl border border-slate-200 dark:border-[#334155] text-slate-600 dark:text-slate-300 cursor-pointer font-bold px-5 py-2.5 bg-transparent"
                 >
                   Cancel
                 </Button>
@@ -773,7 +773,7 @@ export default function CategoryForm() {
           {/* Field Summary Checklist */}
           <div className="space-y-3.5">
             <div className="rounded-[24px] border border-slate-200 dark:border-[#334155] bg-white dark:bg-[#111827] overflow-hidden shadow-sm">
-              <div className="px-5 py-4 border-b border-slate-100 dark:border-[#334155]/60 bg-slate-50 dark:bg-white/[0.01] text-xs font-bold uppercase tracking-wider text-slate-450 dark:text-slate-350">
+              <div className="px-5 py-4 border-b border-slate-100 dark:border-[#334155]/60 bg-slate-50 dark:bg-white/[0.01] text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-300">
                 Field Summary
               </div>
               <div className="divide-y divide-slate-100 dark:divide-white/[0.03]">

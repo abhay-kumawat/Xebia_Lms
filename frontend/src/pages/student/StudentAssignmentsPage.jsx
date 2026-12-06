@@ -262,7 +262,7 @@ export default function StudentAssignmentsPage() {
     return (
       <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-[#831B84]" />
+          <Loader2 className="h-8 w-8 animate-spin text-[#86198F]" />
           <p className="text-xs font-bold text-slate-500">Loading your assignments...</p>
         </div>
       </div>
@@ -425,7 +425,7 @@ export default function StudentAssignmentsPage() {
                     <button
                       type="button"
                       onClick={() => navigate('/student/assessments/certificate', { state: { certificateId: sub.certificateId } })}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-[#FF6200] text-white text-xs font-black shadow-md hover:opacity-90 transition-opacity cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-[#FF6B00] text-white text-xs font-black shadow-md hover:opacity-90 transition-opacity cursor-pointer"
                     >
                       <Award className="h-4 w-4" /> View Certificate
                     </button>

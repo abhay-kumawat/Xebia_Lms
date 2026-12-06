@@ -95,7 +95,7 @@ export default function LearningHistory({ history = [], isLoading = false }) {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search course or activity..."
-              className="w-full rounded-xl border border-brand-border bg-brand-surface px-4 py-2 pl-9 text-xs text-brand-text-primary placeholder-brand-text-secondary shadow-sm transition-colors focus:border-brand-primary dark:border-slate-850 dark:bg-slate-950 md:w-56"
+              className="w-full rounded-xl border border-brand-border bg-brand-surface px-4 py-2 pl-9 text-xs text-brand-text-primary placeholder-brand-text-secondary shadow-sm transition-colors focus:border-brand-primary dark:border-slate-800 dark:bg-slate-950 md:w-56"
             />
           </div>
 
@@ -104,7 +104,7 @@ export default function LearningHistory({ history = [], isLoading = false }) {
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="w-full cursor-pointer rounded-xl border border-brand-border bg-brand-surface px-4 py-2 pl-9 text-xs font-semibold text-brand-text-primary shadow-sm dark:border-slate-850 dark:bg-slate-950"
+              className="w-full cursor-pointer rounded-xl border border-brand-border bg-brand-surface px-4 py-2 pl-9 text-xs font-semibold text-brand-text-primary shadow-sm dark:border-slate-800 dark:bg-slate-950"
             >
               {activityCategories.map((cat) => (
                 <option key={cat.value} value={cat.value}>

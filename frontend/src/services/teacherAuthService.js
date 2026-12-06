@@ -1,63 +1,43 @@
 import api from '@/services/api';
 
-// Local mock database for teacher logins
-const registeredTeachers = new Map();
-
-// Prepopulate with default teacher credential
-registeredTeachers.set('teacher@xebia.com', {
-  email: 'teacher@xebia.com',
-  fullName: 'Prof. Abhay Kumawat',
-  password: 'teacher123',
-  role: 'teacher',
-  avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Prof+Abhay'
-});
+function extractErrorMessage(err, fallback) {
+  return err?.response?.data?.message || err?.message || fallback;
+}
 
 export const teacherAuthService = {
-  login: async (email, password) => {
-    const cleanEmail = email.trim().toLowerCase();
-    
-    // Check local teacher mock store
-    if (registeredTeachers.has(cleanEmail)) {
-      const teacher = registeredTeachers.get(cleanEmail);
-      if (teacher.password === password) {
-        return {
-          accessToken: 'mock-teacher-jwt-token-' + Date.now(),
-          refreshToken: 'mock-teacher-refresh-token-' + Date.now(),
-          user: {
-            email: teacher.email,
-            fullName: teacher.fullName,
-            role: 'teacher',
-            avatar: teacher.avatar
-          }
-        };
-      }
-    }
-
+  googleLogin: async (idToken, inviteToken = null) => {
     try {
-      const response = await api.post('/auth/login', { email, password });
+      const payload = { idToken, portal: 'TEACHER' };
+      if (inviteToken) payload.inviteToken = inviteToken;
+      const response = await api.post('/auth/google', payload);
       return response.data.data;
     } catch (err) {
-      const msg = err.response?.data?.message || 'Invalid Email or Password.';
-      throw new Error(msg);
+      const error = new Error(extractErrorMessage(err, 'Teacher Google Sign-In failed.'));
+      error.status = err?.response?.status;
+      throw error;
     }
   },
 
-  register: async (fullName, email, password) => {
-    const cleanEmail = email.trim().toLowerCase();
-    
-    registeredTeachers.set(cleanEmail, {
-      email: cleanEmail,
-      fullName: fullName,
-      password: password,
-      role: 'teacher',
-      avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(fullName)}`
-    });
-
+  login: async (email, password) => {
     try {
-      const response = await api.post('/auth/register', { fullName, email, password });
-      return response.data;
+      const response = await api.post('/auth/login', {
+        email: email.trim().toLowerCase(),
+        password,
+        portal: 'TEACHER',
+      });
+      return response.data.data;
     } catch (err) {
-      return { message: 'Mock teacher registration successful', data: null };
+      const error = new Error(extractErrorMessage(err, 'Invalid email or password.'));
+      error.status = err?.response?.status;
+      throw error;
     }
-  }
+  },
+
+  logout: async (refreshToken) => {
+    try {
+      await api.post('/auth/logout', refreshToken ? { refreshToken } : {});
+    } catch {
+      // Ignore client logout network failure
+    }
+  },
 };

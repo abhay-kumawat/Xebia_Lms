@@ -1,86 +1,56 @@
 import api from '@/services/api';
 
-// Local mock database for student logins to bypass backend hardcoded checks
-const registeredStudents = new Map();
-
-// Prepopulate with default student credential
-registeredStudents.set('abhay.kumawat@xebia.com', {
-  email: 'abhay.kumawat@xebia.com',
-  fullName: 'Abhay Kumawat',
-  password: 'student123',
-  role: 'student',
-  avatar: 'https://api.dicebear.com/7.x/initials/svg?seed=Abhay+Kumawat'
-});
+function extractErrorMessage(err, fallback) {
+  return err?.response?.data?.message || err?.message || fallback;
+}
 
 export const studentAuthService = {
-  login: async (email, password) => {
-    const cleanEmail = email.trim().toLowerCase();
-    
-    // Check local student mock store first
-    if (registeredStudents.has(cleanEmail)) {
-      const student = registeredStudents.get(cleanEmail);
-      if (student.password === password) {
-        return {
-          accessToken: 'mock-student-jwt-token-' + Date.now(),
-          refreshToken: 'mock-student-refresh-token-' + Date.now(),
-          user: {
-            email: student.email,
-            fullName: student.fullName,
-            role: 'student',
-            avatar: student.avatar
-          }
-        };
-      }
-    }
-
+  googleLogin: async (idToken, inviteToken = null) => {
     try {
-      const response = await api.post('/auth/login', { email, password });
-      // Returns backend payload: { accessToken, refreshToken, user: { email, fullName, role, avatar } }
+      const payload = { idToken, portal: 'STUDENT' };
+      if (inviteToken) payload.inviteToken = inviteToken;
+      const response = await api.post('/auth/google', payload);
       return response.data.data;
     } catch (err) {
-      const msg = err.response?.data?.message || 'Invalid Email or Password.';
-      throw new Error(msg);
+      const error = new Error(extractErrorMessage(err, 'Google Sign-In failed.'));
+      error.status = err?.response?.status;
+      throw error;
+    }
+  },
+
+  login: async (email, password) => {
+    try {
+      const response = await api.post('/auth/login', {
+        email: email.trim().toLowerCase(),
+        password,
+        portal: 'STUDENT',
+      });
+      return response.data.data;
+    } catch (err) {
+      const error = new Error(extractErrorMessage(err, 'Invalid email or password.'));
+      error.status = err?.response?.status;
+      throw error;
     }
   },
 
   register: async (fullName, email, password) => {
-    const cleanEmail = email.trim().toLowerCase();
-    
-    // Save to local mock store so login succeeds
-    registeredStudents.set(cleanEmail, {
-      email: cleanEmail,
-      fullName: fullName,
-      password: password,
-      role: 'student',
-      avatar: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(fullName)}`
-    });
-
     try {
-      const response = await api.post('/auth/register', { fullName, email, password });
+      const response = await api.post('/auth/register', {
+        fullName: fullName.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+      });
       return response.data;
     } catch (err) {
-      // Return success anyway to support offline mock registrations
-      return { message: 'Mock registration successful', data: null };
+      throw new Error(extractErrorMessage(err, 'Registration failed.'));
     }
   },
 
-  forgotPassword: async (email) => {
+  logout: async (refreshToken) => {
     try {
-      const response = await api.post('/auth/forgot-password', { email });
-      return response.data;
-    } catch (err) {
-      const msg = err.response?.data?.message || 'Password recovery request failed.';
-      throw new Error(msg);
+      await api.post('/auth/logout', refreshToken ? { refreshToken } : {});
+    } catch {
+      // Ignore client logout network failure
     }
   },
-
-  resetPassword: async (token, password) => {
-    try {
-      const response = await api.post('/auth/reset-password', { token, password });
-      return response.data;
-    } catch (err) {
-      const msg = err.response?.data?.message || 'Password reset failed.';
-      throw new Error(msg);
-    }
-  }
 };

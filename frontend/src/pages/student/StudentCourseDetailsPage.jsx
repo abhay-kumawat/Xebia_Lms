@@ -75,9 +75,9 @@ export default function StudentCourseDetailsPage() {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] p-8 text-center">
-        <h2 className="text-xl font-bold text-slate-800 dark:text-white">Course Not Found</h2>
-        <Link to="/student/courses" className="mt-4 inline-block text-xs font-bold text-purple-600 underline">Return to My Courses</Link>
+      <div className="min-h-screen bg-[#F8F9FC] dark:bg-slate-950 p-8 text-center">
+        <h2 className="font-display text-xl font-bold text-[#171717] dark:text-white">Course Not Found</h2>
+        <Link to="/student/courses" className="mt-4 inline-block text-xs font-bold text-[#86198F] underline">Return to My Courses</Link>
       </div>
     );
   }
@@ -85,7 +85,7 @@ export default function StudentCourseDetailsPage() {
   const categoryName = typeof course.category === 'object' ? course.category?.name : (course.category || 'General');
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] p-6 lg:p-8 text-slate-800 dark:text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F8F9FC] dark:bg-slate-950 p-6 lg:p-8 text-[#171717] dark:text-slate-100">
       
       {/* Top Breadcrumb */}
       <div className="mb-4 flex items-center gap-3">
@@ -115,7 +115,7 @@ export default function StudentCourseDetailsPage() {
               <div key={m.id} className="space-y-1.5">
                 <div
                   onClick={() => { setActiveModuleIndex(mIdx); setActiveSubmoduleIndex(0); }}
-                  className={`p-3 rounded-xl border transition-all cursor-pointer font-bold text-xs flex items-center justify-between ${mIdx === activeModuleIndex ? 'bg-purple-50 dark:bg-purple-950/40 border-[#7C3AED] text-purple-900 dark:text-purple-300' : 'bg-slate-50 dark:bg-[#111827] border-slate-200 dark:border-[#334155] text-slate-700 dark:text-[#CBD5E1]'}`}
+                  className={`p-3 rounded-xl border transition-all cursor-pointer font-bold text-xs flex items-center justify-between ${mIdx === activeModuleIndex ? 'bg-[#86198F]/[0.08] dark:bg-purple-950/40 border-[#86198F] text-[#86198F] dark:text-purple-300' : 'bg-[#F8F9FC] dark:bg-slate-900 border-[#E5E7EB] dark:border-slate-700 text-[#252525] dark:text-slate-300'}`}
                 >
                   <span className="truncate">{mIdx + 1}. {m.title}</span>
                   <span className="text-[10px] text-slate-400">{(m.submodules || []).length} lessons</span>

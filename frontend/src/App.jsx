@@ -1,11 +1,14 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Providers } from './providers';
+import { resolveApiBaseUrl } from '@/services/api';
 import AppLayout from '@/components/layout/AppLayout';
 import StudentLayout from '@/components/layout/StudentLayout';
 
 // Features
 import Dashboard from '@/pages/admin/Dashboard';
+import UserManagement from '@/pages/admin/UserManagement';
+import AdminAssessmentManagement from '@/pages/admin/AdminAssessmentManagement';
 import CategoryManagement from '@/pages/admin/CategoryManagement';
 import CategoryForm from '@/pages/admin/CategoryForm';
 import MediaLibrary from '@/pages/admin/MediaLibrary';
@@ -35,6 +38,8 @@ import StudentLeaderboardPage from '@/pages/student/StudentLeaderboardPage';
 import LoginPage from './pages/LoginPage';
 import LoginSelectorPage from './pages/LoginSelectorPage';
 import LandingPage from './pages/LandingPage';
+import AcceptInvitationPage from './pages/AcceptInvitationPage';
+import AccessDeniedPage from './pages/AccessDeniedPage';
 import UploadContentPage from './pages/UploadContentPage';
 import ProtectedRoute from '@/components/layout/ProtectedRoute';
 
@@ -59,11 +64,14 @@ import TeacherAnalytics from '@/pages/teacher/TeacherAnalytics';
 // New Student Assessment Pages
 import StudentSubmissionRunner from '@/pages/student/StudentSubmissionRunner';
 import StudentQuizRunner from '@/pages/student/StudentQuizRunner';
+import StudentCertificatesPage from '@/pages/student/StudentCertificatesPage';
 import CertificateViewer from '@/pages/student/CertificateViewer';
 import CertificateVerification from '@/pages/CertificateVerification';
 
-// New Teacher Quiz Builder
+// Teacher Quiz Builder & Evaluation Center
 import CreateQuiz from '@/pages/teacher/CreateQuiz';
+import TeacherQuizBuilderPage from '@/pages/teacher/TeacherQuizBuilderPage';
+import TeacherEvaluationCenter from '@/pages/teacher/TeacherEvaluationCenter';
 
 function RouteTitle({ title, children }) {
   React.useEffect(() => {
@@ -74,8 +82,7 @@ function RouteTitle({ title, children }) {
 
 export default function App() {
   React.useEffect(() => {
-    const baseUrl = import.meta.env.VITE_API_URL || '/api';
-    const cleanUrl = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+    const cleanUrl = resolveApiBaseUrl();
     fetch(`${cleanUrl}/status`)
       .then(res => res.json())
       .then(data => {
@@ -152,6 +159,24 @@ export default function App() {
             </RouteTitle>
           } />
 
+          <Route path="/verify-certificate/:certificateId" element={
+            <RouteTitle title="Verify Certificate">
+              <CertificateVerification />
+            </RouteTitle>
+          } />
+
+          <Route path="/accept-invitation" element={
+            <RouteTitle title="Accept Portal Invitation">
+              <AcceptInvitationPage />
+            </RouteTitle>
+          } />
+
+          <Route path="/access-denied" element={
+            <RouteTitle title="Access Denied">
+              <AccessDeniedPage />
+            </RouteTitle>
+          } />
+
           {/* Student Protected Routes */}
           <Route path="/student/*" element={
             <StudentProtectedRoute>
@@ -181,11 +206,7 @@ export default function App() {
                     </RouteTitle>
                   } />
 
-                  <Route path="assignments" element={
-                    <RouteTitle title="Assignments">
-                      <StudentAssignmentsPage />
-                    </RouteTitle>
-                  } />
+                  <Route path="assignments" element={<Navigate to="/student/assessments" replace />} />
 
                   <Route path="assessments" element={
                     <RouteTitle title="Assessments">
@@ -208,6 +229,18 @@ export default function App() {
                   <Route path="quiz/run" element={
                     <RouteTitle title="Quiz in Progress">
                       <StudentQuizRunner />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="quiz/:quizId" element={
+                    <RouteTitle title="Quiz Assessment">
+                      <StudentQuizRunner />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="certificates" element={
+                    <RouteTitle title="My Certificates">
+                      <StudentCertificatesPage />
                     </RouteTitle>
                   } />
 
@@ -302,9 +335,33 @@ export default function App() {
                     </RouteTitle>
                   } />
 
+                  <Route path="import-quiz" element={
+                    <RouteTitle title="Import Quiz from Excel">
+                      <ImportQuizFromExcel />
+                    </RouteTitle>
+                  } />
+
                   <Route path="assessments/quiz/create" element={
                     <RouteTitle title="Create Quiz">
-                      <CreateQuiz />
+                      <TeacherQuizBuilderPage />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="create-quiz" element={
+                    <RouteTitle title="Create Quiz">
+                      <TeacherQuizBuilderPage />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="quiz/:quizId/edit" element={
+                    <RouteTitle title="Edit Quiz">
+                      <TeacherQuizBuilderPage />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="evaluations" element={
+                    <RouteTitle title="Evaluation Center">
+                      <TeacherEvaluationCenter />
                     </RouteTitle>
                   } />
                   
@@ -348,6 +405,18 @@ export default function App() {
                   <Route path="/admin/dashboard" element={
                     <RouteTitle title="Dashboard">
                       <Dashboard />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="/admin/users" element={
+                    <RouteTitle title="User Management">
+                      <UserManagement />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="/admin/assessments" element={
+                    <RouteTitle title="Assessment & Certificate Governance">
+                      <AdminAssessmentManagement />
                     </RouteTitle>
                   } />
 

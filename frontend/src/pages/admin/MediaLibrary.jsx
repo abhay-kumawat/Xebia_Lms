@@ -127,19 +127,19 @@ export default function MediaLibrary() {
                     ) : item.type === 'pdf' ? (
                       <div className="relative w-full h-full flex flex-col justify-between bg-gradient-to-br from-orange-500/10 to-red-500/10 p-3">
                         <FileText className="h-7 w-7 text-orange-500/80" />
-                        <span className="text-[9px] font-bold text-orange-650 dark:text-orange-400 uppercase tracking-wider">PDF DOCUMENT</span>
+                        <span className="text-[9px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider">PDF DOCUMENT</span>
                       </div>
                     ) : item.type === 'ppt' ? (
                       <div className="relative w-full h-full flex flex-col justify-between bg-gradient-to-br from-amber-500/10 to-yellow-500/10 p-3">
                         <Presentation className="h-7 w-7 text-amber-500/80" />
-                        <span className="text-[9px] font-bold text-amber-650 dark:text-amber-400 uppercase tracking-wider">SLIDE SHOW</span>
+                        <span className="text-[9px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">SLIDE SHOW</span>
                       </div>
                     ) : item.type === 'image' ? (
                       <img src={item.fileUrl || 'https://picsum.photos/400/240'} alt="" className="w-full h-full object-cover" />
                     ) : (
                       <div className="relative w-full h-full flex flex-col justify-between bg-gradient-to-br from-blue-500/10 to-indigo-500/10 p-3">
                         <FileType className="h-7 w-7 text-blue-500/80" />
-                        <span className="text-[9px] font-bold text-blue-650 dark:text-blue-400 uppercase tracking-wider">ZIP / CODE</span>
+                        <span className="text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">ZIP / CODE</span>
                       </div>
                     )}
                   </div>
@@ -156,7 +156,7 @@ export default function MediaLibrary() {
                   <button
                     type="button"
                     onClick={() => setPreview({ ...item, type: item.type })}
-                    className="mt-3 flex w-full items-center justify-center gap-1 rounded-lg border border-brand-border dark:border-slate-800 py-1.5 text-xs text-brand-text-primary dark:text-slate-350 hover:bg-brand-surface dark:hover:bg-slate-800 transition-colors"
+                    className="mt-3 flex w-full items-center justify-center gap-1 rounded-lg border border-brand-border dark:border-slate-800 py-1.5 text-xs text-brand-text-primary dark:text-slate-300 hover:bg-brand-surface dark:hover:bg-slate-800 transition-colors cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5" /> Preview Asset
                   </button>

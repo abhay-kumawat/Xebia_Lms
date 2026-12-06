@@ -4,16 +4,16 @@ export default function Select({ label, error, options = [], placeholder, classN
   return (
     <div className="space-y-1.5">
       {label && (
-        <label className="block text-sm font-medium text-brand-text-primary dark:text-slate-200">
+        <label className="block text-sm font-semibold text-[#171717] dark:text-slate-200">
           {label}
-          {props.required && <span className="text-red-500 ml-0.5">*</span>}
+          {props.required && <span className="ml-0.5 text-red-500">*</span>}
         </label>
       )}
       <select
         className={cn(
-          'w-full rounded-xl border border-brand-border dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm appearance-none text-brand-text-primary dark:text-slate-100',
-          'hover:border-brand-primary/30 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20',
-          error && 'border-red-400',
+          'w-full rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-sm appearance-none text-[#171717] dark:text-slate-100 outline-none transition-all',
+          'hover:border-[#86198F]/40 focus:border-[#86198F] focus:ring-2 focus:ring-[#86198F]/15',
+          error && 'border-red-400 focus:border-red-500',
           className
         )}
         {...props}
@@ -25,8 +25,7 @@ export default function Select({ label, error, options = [], placeholder, classN
           </option>
         ))}
       </select>
-      {error && <p className="text-xs text-red-655 dark:text-red-400">{error}</p>}
+      {error && <p className="text-xs font-medium text-red-600 dark:text-red-400">{error}</p>}
     </div>
   );
 }
-

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Lock, ShieldAlert, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import { studentAuthService } from '@/services/studentAuthService';
@@ -10,7 +10,6 @@ import { useToast } from '@/hooks/useToast';
 
 export default function StudentResetPasswordPage() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
   const { showToast } = useToast();
   
   const token = searchParams.get('token') || 'mock-reset-token';
@@ -52,51 +51,55 @@ export default function StudentResetPasswordPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-brand-primary-dark px-4 py-12 overflow-hidden select-none">
-      <div className="absolute top-[-10%] left-[-10%] h-[50%] w-[50%] rounded-full bg-accent-teal/10 blur-[120px]" />
-      <div className="absolute bottom-[-10%] right-[-10%] h-[50%] w-[50%] rounded-full bg-brand-secondary/20 blur-[120px]" />
-
+    <div
+      className="relative flex min-h-screen items-center justify-center px-4 py-12"
+      style={{
+        background:
+          'radial-gradient(ellipse 80% 45% at 50% 0%, rgba(134, 25, 143, 0.06) 0%, #F8F9FC 65%)',
+        backgroundColor: '#F8F9FC',
+      }}
+    >
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-md space-y-8 rounded-2xl border border-white/10 bg-white p-8 shadow-2xl"
+        transition={{ duration: 0.45 }}
+        className="w-full max-w-md space-y-6 rounded-2xl border border-[#E5E7EB] bg-white p-8 shadow-card"
       >
-        <div className="flex flex-col items-center justify-center text-center font-semibold">
-          <Logo className="mb-2" variant="light" size="lg" />
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
+        <div className="flex flex-col items-center justify-center text-center">
+          <Logo subtitle="ACCOUNT SECURITY" />
+          <h1 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-[#171717] sm:text-3xl">
             Set New Password
-          </h2>
-          <p className="mt-2 text-sm text-brand-text-secondary">
+          </h1>
+          <p className="mt-1.5 text-sm text-[#555555]">
             Set a new secure password for your student profile
           </p>
         </div>
 
         {error && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-650"
+            className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700"
           >
-            <ShieldAlert className="h-5 w-5 shrink-0 text-red-500" />
+            <ShieldAlert className="h-4 w-4 shrink-0 text-red-600" />
             <p className="font-semibold">{error}</p>
           </motion.div>
         )}
 
         {success ? (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             className="space-y-6 text-center"
           >
             <div className="flex justify-center">
-              <div className="rounded-full bg-emerald-500/10 p-3 text-emerald-600">
+              <div className="rounded-full bg-emerald-50 p-3 text-emerald-600">
                 <CheckCircle className="h-10 w-10" />
               </div>
             </div>
             <div className="space-y-2">
-              <p className="font-bold text-slate-800 text-sm">Reset Successful!</p>
-              <p className="text-xs text-brand-text-secondary leading-relaxed">
+              <p className="text-sm font-bold text-[#171717]">Reset Successful!</p>
+              <p className="text-xs leading-relaxed text-[#555555]">
                 Your password has been updated. You can now use your new password to log in.
               </p>
             </div>
@@ -105,7 +108,7 @@ export default function StudentResetPasswordPage() {
             </Link>
           </motion.div>
         ) : (
-          <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+          <form className="space-y-5" onSubmit={handleSubmit}>
             <div className="space-y-4">
               <div className="relative">
                 <Input
@@ -115,14 +118,14 @@ export default function StudentResetPasswordPage() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full"
+                  className="pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-[38px] text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute right-3.5 top-[38px] text-[#555555] hover:text-[#171717] cursor-pointer"
                 >
-                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
 
@@ -134,16 +137,17 @@ export default function StudentResetPasswordPage() {
                   placeholder="••••••••"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full"
+                  className="pr-10"
                 />
-                <Lock className="absolute right-3 top-[38px] h-5 w-5 text-slate-400" />
+                <Lock className="pointer-events-none absolute right-3.5 top-[38px] h-4 w-4 text-[#555555]" />
               </div>
             </div>
 
             <Button
               type="submit"
               disabled={loading}
-              className="w-full py-3 text-base font-semibold transition-all flex items-center justify-center gap-2"
+              variant="primary"
+              className="w-full py-3 text-sm font-bold"
             >
               {loading ? 'Updating password...' : 'Update Password'}
             </Button>

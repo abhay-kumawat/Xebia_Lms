@@ -1,8 +1,22 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { authService } from '@/services/authService';
 import { useToast } from '@/hooks/useToast';
+import {
+  clearPortalSession,
+  normalizeUser,
+  readPortalSession,
+  savePortalSession,
+} from '@/utils/authStorage';
 
 const AuthContext = createContext(null);
+
+function extractAuthError(error, fallback = 'Authentication failed.') {
+  if (error?.response?.data?.message) return error.response.data.message;
+  if (error?.response?.status === 403) return 'Administrator access required.';
+  if (error?.response?.status === 401) return 'Invalid email or password.';
+  if (error?.message) return error.message;
+  return fallback;
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -10,64 +24,72 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const { showToast } = useToast();
 
-  // Load token and user from localStorage on mount
   useEffect(() => {
-    const storedToken = localStorage.getItem('xebia-lms-token');
-    const storedUser = localStorage.getItem('xebia-lms-user');
-    
-    if (storedToken && storedUser) {
-      setToken(storedToken);
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch {
-        localStorage.removeItem('xebia-lms-user');
-      }
+    const session = readPortalSession('ADMIN');
+    if (session.token && session.user) {
+      setToken(session.token);
+      setUser(session.user);
     }
     setLoading(false);
+  }, []);
+
+  const persistSession = useCallback((payload) => {
+    const { accessToken, refreshToken, user: rawUser } = payload;
+    const savedUser = savePortalSession('ADMIN', { accessToken, refreshToken, user: rawUser });
+    setToken(accessToken);
+    setUser(savedUser);
+    return savedUser;
   }, []);
 
   const login = useCallback(async (email, password) => {
     setLoading(true);
     try {
-      const response = await authService.login(email, password);
-      const { accessToken, refreshToken, user: loggedUser } = response.data;
-      
-      localStorage.setItem('xebia-lms-token', accessToken);
-      localStorage.setItem('xebia-lms-refresh-token', refreshToken);
-      localStorage.setItem('xebia-lms-user', JSON.stringify(loggedUser));
-      
-      setToken(accessToken);
-      setUser(loggedUser);
-      
-      showToast('Successfully logged in', 'success');
-      return loggedUser;
+      const response = await authService.login(email, password, 'ADMIN');
+      const savedUser = persistSession(response.data);
+      showToast('Successfully logged in to Admin Portal', 'success');
+      return savedUser;
     } catch (error) {
-      let errorMsg;
-      if (error.response) {
-        errorMsg = error.response.data?.message
-          || (error.response.status === 401 || error.response.status === 403
-            ? 'Invalid email or password.'
-            : `Server error (${error.response.status}).`);
-      } else if (error.request) {
-        errorMsg = 'Could not reach the server. Check that the backend is running and reachable.';
-      } else {
-        errorMsg = 'Login failed. Please check your credentials.';
-      }
-      showToast(errorMsg, 'error');
+      const msg = extractAuthError(error, 'Login failed. Please check your credentials.');
+      showToast(msg, 'error');
       throw error;
     } finally {
       setLoading(false);
     }
-  }, [showToast]);
+  }, [persistSession, showToast]);
 
-  const logout = useCallback(() => {
-    localStorage.removeItem('xebia-lms-token');
-    localStorage.removeItem('xebia-lms-refresh-token');
-    localStorage.removeItem('xebia-lms-user');
-    
+  const googleLogin = useCallback(async (idToken, inviteToken = null) => {
+    setLoading(true);
+    try {
+      const response = await authService.googleLogin(idToken, 'ADMIN', inviteToken);
+      const savedUser = persistSession(response.data);
+      showToast(`Signed in as ${savedUser.fullName}`, 'success');
+      return savedUser;
+    } catch (error) {
+      const msg = extractAuthError(error, 'Google sign-in failed.');
+      showToast(msg, 'error');
+      throw error;
+    } finally {
+      setLoading(false);
+    }
+  }, [persistSession, showToast]);
+
+  const refreshProfile = useCallback(async () => {
+    const res = await authService.getProfile();
+    if (res?.data) {
+      const normalized = normalizeUser(res.data);
+      setUser(normalized);
+      localStorage.setItem('xebia-lms-user', JSON.stringify(normalized));
+      return normalized;
+    }
+    return null;
+  }, []);
+
+  const logout = useCallback(async () => {
+    const session = readPortalSession('ADMIN');
+    await authService.logout(session.refreshToken);
+    clearPortalSession('ADMIN');
     setToken(null);
     setUser(null);
-    
     showToast('Logged out successfully', 'info');
   }, [showToast]);
 
@@ -76,9 +98,11 @@ export function AuthProvider({ children }) {
     token,
     loading,
     login,
+    googleLogin,
+    refreshProfile,
     logout,
     isAuthenticated: !!token,
-  }), [user, token, loading, login, logout]);
+  }), [user, token, loading, login, googleLogin, refreshProfile, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

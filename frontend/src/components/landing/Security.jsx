@@ -12,12 +12,12 @@ export default function Security() {
 
   return (
     <section id="security" style={{ 
-      padding: '80px 20px', 
+      padding: '56px 0 16px 0', 
       display: 'grid', 
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
       gap: '40px', 
       alignItems: 'center',
-      borderTop: '1px solid #E6E6E6'
+      borderTop: '1px solid #E2E5F0'
     }}>
       
       {/* Left side info */}
@@ -25,29 +25,29 @@ export default function Security() {
         <span className="badge badge-velvet" style={{ padding: '6px 16px', fontWeight: '800' }}>
           ZERO-TRUST ARCHITECTURE
         </span>
-        <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#000000', marginTop: '16px', marginBottom: '16px', letterSpacing: '-0.02em', lineHeight: '1.2' }}>
+        <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '36px', fontWeight: '800', color: '#171717', marginTop: '16px', marginBottom: '12px', letterSpacing: '-0.02em', lineHeight: '1.2' }}>
           Security isn't an afterthought. It's the foundation.
         </h2>
-        <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: '#555555', lineHeight: '1.65', margin: 0 }}>
           Our platform operates on a rigid Zero-Trust security approach, ensuring that institutional intellectual property and student privacy remains protected.
         </p>
       </div>
 
       {/* Right side checklist */}
       <div style={{ 
-        background: '#ffffff', 
-        border: '1px solid #E6E6E6', 
+        background: '#FFFFFF', 
+        border: '1px solid #E2E5F0', 
         borderRadius: '16px', 
         padding: '30px', 
         display: 'flex', 
         flexDirection: 'column', 
         gap: '20px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.01)'
+        boxShadow: '0 4px 20px rgba(23, 23, 23, 0.03)'
       }}>
         {securityFeatures.map((feature, idx) => (
           <div key={idx} style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
             <div style={{
-              background: 'rgba(108, 29, 95, 0.08)',
+              background: 'rgba(134, 25, 143, 0.1)',
               width: '32px',
               height: '32px',
               borderRadius: '50%',
@@ -56,9 +56,9 @@ export default function Security() {
               justifyContent: 'center',
               flexShrink: 0
             }}>
-              <Check size={16} color="#831B84" strokeWidth={3} />
+              <Check size={16} color="#86198F" strokeWidth={3} />
             </div>
-            <span style={{ fontSize: '14px', fontWeight: '700', color: '#000000' }}>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: '600', color: '#171717' }}>
               {feature}
             </span>
           </div>

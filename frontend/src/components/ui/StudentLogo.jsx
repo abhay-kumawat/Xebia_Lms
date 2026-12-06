@@ -1,59 +1,29 @@
-import { motion } from 'framer-motion';
+import { GraduationCap } from 'lucide-react';
 import { cn } from '@/utils';
-import { useCatalog } from '@/hooks/useCatalog';
 
 export default function StudentLogo({ className, iconOnly = false, size = 'md' }) {
-  let branding = null;
-
-  try {
-    const catalog = useCatalog();
-    branding = catalog?.branding;
-  } catch (e) {
-    // Context may not be available
-  }
-
-  const companyName = branding?.companyName || 'Xebia Academy';
-  
-  // Resolve logos to assets provided (Defaulting to light variant since Student portal uses white header/dark sidebar)
-  let logoUrl = branding?.lightModeLogo || branding?.headerLogo || branding?.websiteLogo || '/assets/Logo-Purple.png';
-
-  if (!logoUrl || logoUrl.includes('xebia-logo.svg')) {
-    logoUrl = '/assets/Logo-Purple.png';
-  }
-
-  const heightClasses = {
-    sm: 'h-8',
-    md: 'h-10',
-    lg: 'h-12',
-    xl: 'h-16'
-  };
-
-  const heightClass = heightClasses[size] || heightClasses.md;
+  const boxSize = size === 'lg' || size === 'xl' ? 'h-11 w-11' : 'h-9 w-9';
+  const iconSize = size === 'lg' || size === 'xl' ? 'h-6 w-6' : 'h-5 w-5';
 
   return (
-    <div className={cn('flex items-center gap-3 select-none', className)}>
-      <motion.div
-        whileHover={{ scale: 1.02 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-        className={cn('relative flex shrink-0 items-center justify-center cursor-pointer', heightClass)}
+    <div className={cn('inline-flex items-center gap-3 select-none', className)}>
+      <div
+        className={cn('flex shrink-0 items-center justify-center rounded-xl shadow-sm', boxSize)}
+        style={{
+          background: 'linear-gradient(135deg, #86198F 0%, #701478 100%)',
+          boxShadow: '0 4px 12px rgba(134, 25, 143, 0.24)',
+        }}
       >
-        <img 
-          src={logoUrl} 
-          alt="Xebia" 
-          className={cn('w-auto object-contain bg-transparent', heightClass)} 
-        />
-      </motion.div>
+        <GraduationCap className={cn('text-white', iconSize)} strokeWidth={2.2} />
+      </div>
 
       {!iconOnly && (
         <div className="flex flex-col">
-          <span
-            className={cn(
-              'font-extrabold tracking-tight transition-colors truncate text-white',
-              size === 'lg' || size === 'xl' ? 'text-lg' : 'text-sm'
-            )}
-            style={{ fontFamily: 'Inter, sans-serif' }}
-          >
-            {companyName}
+          <span className="font-display text-lg font-extrabold leading-tight tracking-tight text-[#86198F] dark:text-purple-400">
+            xebia <span className="text-[#FF6B00]">academy</span>
+          </span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#555555] dark:text-slate-400">
+            LMS PORTAL
           </span>
         </div>
       )}

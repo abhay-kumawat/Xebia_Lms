@@ -1,10 +1,10 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { GraduationCap } from 'lucide-react';
 import { cn } from '@/utils';
 import { useCatalog } from '@/hooks/useCatalog';
 
-export default function Logo({ className, iconOnly = false, variant = 'light' }) {
+export default function Logo({ className, iconOnly = false, variant = 'light', subtitle = 'LMS PORTAL' }) {
   const isDark = variant === 'dark';
   let branding = null;
 
@@ -15,45 +15,43 @@ export default function Logo({ className, iconOnly = false, variant = 'light' })
     // Context may not be available outside CatalogProvider
   }
 
-  const companyName = branding?.companyName || 'Xebia Academy';
-  
-  // Resolve logos to assets provided
-  let logoUrl = branding?.lightModeLogo || branding?.headerLogo || branding?.websiteLogo || '/assets/Logo-Purple.png';
-
-  if (!logoUrl || logoUrl.includes('xebia-logo.svg') || logoUrl.includes('Logo-White.png') || logoUrl.includes('Logo-White')) {
-    logoUrl = '/assets/Logo-Purple.png';
-  }
+  const companyName = branding?.companyName || 'xebia academy';
 
   return (
-    <div className={cn('flex items-center gap-3 select-none', className)}>
-      <motion.div
-        whileHover={{ scale: 1.02 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-        className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden cursor-pointer"
+    <div className={cn('inline-flex items-center gap-3 select-none', className)}>
+      <div
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm"
+        style={{
+          background: 'linear-gradient(135deg, #86198F 0%, #701478 100%)',
+          boxShadow: '0 4px 12px rgba(134, 25, 143, 0.24)',
+        }}
       >
-        <img 
-          src={logoUrl} 
-          alt="Xebia" 
-          className="h-full w-full object-contain bg-transparent" 
-        />
-      </motion.div>
+        <GraduationCap className="h-5 w-5 text-white" strokeWidth={2.2} />
+      </div>
 
       {!iconOnly && (
         <div className="flex flex-col">
           <span
             className={cn(
-              'text-sm font-bold tracking-tight transition-colors truncate',
-              isDark ? 'text-white' : 'text-brand-text-primary dark:text-slate-50'
+              'font-display text-lg font-extrabold leading-tight tracking-tight',
+              isDark ? 'text-white' : 'text-[#86198F]'
             )}
-            style={{ fontFamily: 'Inter, sans-serif' }}
           >
-            {companyName}
+            {companyName === 'xebia academy' || companyName === 'Xebia Academy' ? (
+              <>
+                xebia <span className="text-[#FF6B00]">academy</span>
+              </>
+            ) : (
+              companyName
+            )}
           </span>
-          <span 
-            className="text-[10px]" 
-            style={{ color: isDark ? 'rgba(255, 255, 255, 0.45)' : '#6b7280' }}
+          <span
+            className={cn(
+              'text-[10px] font-bold uppercase tracking-[0.08em]',
+              isDark ? 'text-slate-400' : 'text-[#555555]'
+            )}
           >
-            Admin Panel
+            {subtitle}
           </span>
         </div>
       )}

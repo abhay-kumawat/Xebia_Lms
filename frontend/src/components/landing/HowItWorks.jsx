@@ -26,11 +26,11 @@ export default function HowItWorks() {
 
   return (
     <section id="how-it-works" style={{ 
-      padding: '80px 20px', 
+      padding: '56px 0 16px 0', 
       display: 'flex', 
       flexDirection: 'column', 
-      gap: '40px',
-      borderTop: '1px solid #E6E6E6'
+      gap: '32px',
+      borderTop: '1px solid #E2E5F0'
     }}>
       
       {/* Header */}
@@ -38,10 +38,10 @@ export default function HowItWorks() {
         <span className="badge badge-velvet" style={{ padding: '6px 16px', fontWeight: '800' }}>
           THE PROCESS
         </span>
-        <h2 style={{ fontSize: '36px', fontWeight: '800', color: '#000000', marginTop: '16px', marginBottom: '16px', letterSpacing: '-0.02em' }}>
+        <h2 style={{ fontFamily: 'var(--font-sans)', fontSize: '36px', fontWeight: '800', color: '#171717', marginTop: '16px', marginBottom: '12px', letterSpacing: '-0.02em', lineHeight: '1.2' }}>
           A unified training lifecycle.
         </h2>
-        <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: '#555555', lineHeight: '1.65', margin: 0 }}>
           From setting up secure organization spaces to analyzing course completion rates, manage the entire learning journey in four simple stages.
         </p>
       </div>
@@ -53,25 +53,25 @@ export default function HowItWorks() {
             key={item.step}
             className="workflow-card"
             style={{ 
-              background: '#ffffff',
-              border: '1px solid #E6E6E6',
+              background: '#FFFFFF',
+              border: '1px solid #E2E5F0',
               borderRadius: '16px',
               padding: '30px', 
               display: 'flex', 
               flexDirection: 'column', 
               gap: '12px', 
               position: 'relative',
-              boxShadow: '0 4px 20px rgba(0,0,0,0.01)',
+              boxShadow: '0 4px 20px rgba(23, 23, 23, 0.03)',
               transition: 'transform 0.2s, border-color 0.2s',
               cursor: 'pointer'
             }}
             onMouseOver={(e) => {
               e.currentTarget.style.transform = 'translateY(-4px)';
-              e.currentTarget.style.borderColor = '#FF6200';
+              e.currentTarget.style.borderColor = '#FF6B00';
             }}
             onMouseOut={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.borderColor = '#E6E6E6';
+              e.currentTarget.style.borderColor = '#E2E5F0';
             }}
           >
             {/* Slide-up Hover Overlay */}
@@ -83,7 +83,7 @@ export default function HowItWorks() {
                 left: 0,
                 width: '100%',
                 height: '100%',
-                background: '#831B84',
+                background: '#86198F',
                 padding: '30px',
                 boxSizing: 'border-box',
                 display: 'flex',
@@ -112,7 +112,7 @@ export default function HowItWorks() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   background: '#ffffff',
-                  color: '#831B84',
+                  color: '#86198F',
                   padding: '10px 20px',
                   borderRadius: '24px',
                   fontSize: '13px',
@@ -134,7 +134,7 @@ export default function HowItWorks() {
             <div style={{ 
               fontSize: '44px', 
               fontWeight: '900', 
-              color: 'rgba(108, 29, 95, 0.1)', 
+              color: 'rgba(134, 25, 143, 0.12)', 
               position: 'absolute', 
               top: '15px', 
               right: '20px',
@@ -143,11 +143,11 @@ export default function HowItWorks() {
               {item.step}
             </div>
 
-            <h3 style={{ fontSize: '18px', fontWeight: '800', color: '#000000', marginTop: '20px', marginBlockEnd: '4px' }}>
+            <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '19px', fontWeight: '800', color: '#171717', marginTop: '20px', marginBlockEnd: '4px' }}>
               {item.title}
             </h3>
 
-            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#555555', lineHeight: '1.65', margin: 0 }}>
               {item.desc}
             </p>
           </div>

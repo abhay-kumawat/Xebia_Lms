@@ -73,13 +73,13 @@ export default function TeacherAnalytics() {
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-[#0B1120]">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#831B84] border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#86198F] border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 pb-12 px-6 bg-slate-50 dark:bg-[#0B1120] min-h-screen text-slate-800 dark:text-slate-100 transition-colors duration-200">
+    <div className="space-y-8 pb-12 px-6 bg-[#F8F9FC] dark:bg-slate-950 min-h-screen text-[#171717] dark:text-slate-100 py-6 px-5 sm:px-8 transition-colors duration-200">
       <PageHeader 
         title="Teacher Analytics Dashboard"
         description="Monitor submission rates, grade distributions, and student progression metrics."
@@ -87,7 +87,7 @@ export default function TeacherAnalytics() {
           <Button 
             onClick={() => window.print()}
             variant="outline"
-            className="flex items-center gap-2 rounded-2xl border-[#831B84]/20 bg-[#831B84]/5 text-[#831B84] hover:bg-[#831B84]/10 dark:text-[#831B84] font-semibold cursor-pointer"
+            className="flex items-center gap-2 rounded-2xl border-[#86198F]/20 bg-[#86198F]/5 text-[#86198F] hover:bg-[#86198F]/10 dark:text-[#86198F] font-semibold cursor-pointer"
           >
             <Download className="h-4 w-4" />
             <span>Download Report</span>
@@ -113,18 +113,18 @@ export default function TeacherAnalytics() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         
         {/* Bar Chart: Submission Rates */}
-        <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.02] flex flex-col justify-between">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between">
           <div>
             <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
-              <BarChart2 className="h-4.5 w-4.5 text-[#831B84]" />
+              <BarChart2 className="h-4.5 w-4.5 text-[#86198F]" />
               <span>Submission Rate per Assignment</span>
             </h4>
             <p className="text-[10px] text-slate-400 font-semibold mb-6 uppercase tracking-wider">Completed submissions vs class size</p>
           </div>
           <div className="h-48 flex items-end justify-between px-2 gap-4">
             {[
-              { label: 'GenAI Quiz', pct: 80, color: '#831B84' },
-              { label: 'Docker Quiz', pct: 60, color: '#FF6200' },
+              { label: 'GenAI Quiz', pct: 80, color: '#86198F' },
+              { label: 'Docker Quiz', pct: 60, color: '#FF6B00' },
               { label: 'Spring REST', pct: 40, color: '#10B981' },
               { label: 'Pandas Quiz', pct: 20, color: '#3B82F6' }
             ].map((bar, i) => (
@@ -146,10 +146,10 @@ export default function TeacherAnalytics() {
         </div>
 
         {/* Donut Chart: Grade Distribution */}
-        <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.02] flex flex-col justify-between">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between">
           <div>
             <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
-              <Award className="h-4.5 w-4.5 text-[#831B84]" />
+              <Award className="h-4.5 w-4.5 text-[#86198F]" />
               <span>Grade Distribution</span>
             </h4>
             <p className="text-[10px] text-slate-400 font-semibold mb-4 uppercase tracking-wider">Across graded submissions</p>
@@ -160,26 +160,26 @@ export default function TeacherAnalytics() {
             <svg width="120" height="120" viewBox="0 0 42 42" className="transform -rotate-90">
               <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#E2E8F0" strokeWidth="4.5" className="dark:stroke-slate-850" />
               {/* Segment 1: A/A+ (60%) */}
-              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#831B84" strokeWidth="4.5" strokeDasharray="60 40" strokeDashoffset="0" />
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#86198F" strokeWidth="4.5" strokeDasharray="60 40" strokeDashoffset="0" />
               {/* Segment 2: B/B+ (30%) */}
-              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#FF6200" strokeWidth="4.5" strokeDasharray="30 70" strokeDashoffset="-60" />
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#FF6B00" strokeWidth="4.5" strokeDasharray="30 70" strokeDashoffset="-60" />
               {/* Segment 3: C/D (10%) */}
               <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#10B981" strokeWidth="4.5" strokeDasharray="10 90" strokeDashoffset="-90" />
             </svg>
 
             <div className="text-[10px] font-bold space-y-1.5 text-slate-550 dark:text-slate-400">
-              <p className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#831B84]" /> A+/A (60%)</p>
-              <p className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#FF6200]" /> B+/B (30%)</p>
+              <p className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#86198F]" /> A+/A (60%)</p>
+              <p className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#FF6B00]" /> B+/B (30%)</p>
               <p className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#10B981]" /> C/D/F (10%)</p>
             </div>
           </div>
         </div>
 
         {/* Line / Area Chart: Submission Trend */}
-        <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.02] flex flex-col justify-between">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between">
           <div>
             <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
-              <TrendingUp className="h-4.5 w-4.5 text-[#831B84]" />
+              <TrendingUp className="h-4.5 w-4.5 text-[#86198F]" />
               <span>Monthly Submissions Trend</span>
             </h4>
             <p className="text-[10px] text-slate-400 font-semibold mb-4 uppercase tracking-wider">Historical monthly timeline</p>
@@ -189,8 +189,8 @@ export default function TeacherAnalytics() {
             <svg className="w-full h-full" viewBox="0 0 300 100" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#831B84" stopOpacity="0.25" />
-                  <stop offset="100%" stopColor="#831B84" stopOpacity="0.0" />
+                  <stop offset="0%" stopColor="#86198F" stopOpacity="0.25" />
+                  <stop offset="100%" stopColor="#86198F" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
               {/* Grid Lines */}
@@ -201,13 +201,13 @@ export default function TeacherAnalytics() {
               {/* Area */}
               <path d="M 0 100 L 0 80 Q 50 60 75 70 T 150 40 T 225 50 T 300 20 L 300 100 Z" fill="url(#areaGrad)" />
               {/* Line */}
-              <path d="M 0 80 Q 50 60 75 70 T 150 40 T 225 50 T 300 20" fill="none" stroke="#831B84" strokeWidth="2.5" />
+              <path d="M 0 80 Q 50 60 75 70 T 150 40 T 225 50 T 300 20" fill="none" stroke="#86198F" strokeWidth="2.5" />
               
               {/* Dots */}
-              <circle cx="75" cy="70" r="3.5" fill="#831B84" />
-              <circle cx="150" cy="40" r="3.5" fill="#831B84" />
-              <circle cx="225" cy="50" r="3.5" fill="#831B84" />
-              <circle cx="300" cy="20" r="3.5" fill="#831B84" />
+              <circle cx="75" cy="70" r="3.5" fill="#86198F" />
+              <circle cx="150" cy="40" r="3.5" fill="#86198F" />
+              <circle cx="225" cy="50" r="3.5" fill="#86198F" />
+              <circle cx="300" cy="20" r="3.5" fill="#86198F" />
             </svg>
             <div className="flex justify-between text-[9px] font-bold text-slate-400 mt-2 px-1">
               <span>April</span>
@@ -223,10 +223,10 @@ export default function TeacherAnalytics() {
       <div className="grid gap-6 lg:grid-cols-3">
         
         {/* Heat Map Calendar Grid */}
-        <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.02] lg:col-span-1 space-y-4">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 lg:col-span-1 space-y-4">
           <div>
             <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
-              <Calendar className="h-4.5 w-4.5 text-[#831B84]" />
+              <Calendar className="h-4.5 w-4.5 text-[#86198F]" />
               <span>Weekly Activity Heat Map</span>
             </h4>
             <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Submission frequency calendar</p>
@@ -247,8 +247,8 @@ export default function TeacherAnalytics() {
             ].map((freq, i) => {
               let color = 'bg-slate-100 dark:bg-slate-850';
               if (freq > 0 && freq <= 2) color = 'bg-purple-200 dark:bg-purple-950/40 text-purple-650';
-              if (freq > 2 && freq <= 4) color = 'bg-[#831B84]/40 text-white';
-              if (freq > 4) color = 'bg-[#831B84] text-white';
+              if (freq > 2 && freq <= 4) color = 'bg-[#86198F]/40 text-white';
+              if (freq > 4) color = 'bg-[#86198F] text-white';
 
               return (
                 <div 
@@ -267,18 +267,18 @@ export default function TeacherAnalytics() {
             <div className="flex gap-1">
               <span className="h-2 w-2 rounded bg-slate-100 dark:bg-slate-850" />
               <span className="h-2 w-2 rounded bg-purple-200" />
-              <span className="h-2 w-2 rounded bg-[#831B84]/40" />
-              <span className="h-2 w-2 rounded bg-[#831B84]" />
+              <span className="h-2 w-2 rounded bg-[#86198F]/40" />
+              <span className="h-2 w-2 rounded bg-[#86198F]" />
             </div>
             <span>High Intensity</span>
           </div>
         </div>
 
         {/* Student Leaderboard Rankings */}
-        <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-sm dark:border-white/[0.05] dark:bg-white/[0.02] lg:col-span-2 space-y-4">
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 lg:col-span-2 space-y-4">
           <div>
             <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
-              <Sparkles className="h-4.5 w-4.5 text-[#831B84]" />
+              <Sparkles className="h-4.5 w-4.5 text-[#86198F]" />
               <span>Student Performance Leaderboard</span>
             </h4>
             <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Ranked by average assessment marks</p>

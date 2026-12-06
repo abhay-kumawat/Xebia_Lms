@@ -1,6 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { teacherAuthService } from '@/services/teacherAuthService';
 import { useToast } from '@/hooks/useToast';
+import {
+  clearPortalSession,
+  readPortalSession,
+  savePortalSession,
+} from '@/utils/authStorage';
 
 export const TeacherAuthContext = createContext(null);
 
@@ -10,67 +15,59 @@ export function TeacherAuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const { showToast } = useToast();
 
-  // Load token and user from localStorage on mount
   useEffect(() => {
-    const storedToken = localStorage.getItem('xebia-teacher-token');
-    const storedUser = localStorage.getItem('xebia-teacher-user');
-    
-    if (storedToken && storedUser) {
-      setTeacherToken(storedToken);
-      try {
-        setTeacherUser(JSON.parse(storedUser));
-      } catch {
-        localStorage.removeItem('xebia-teacher-user');
-      }
+    const session = readPortalSession('TEACHER');
+    if (session.token && session.user) {
+      setTeacherToken(session.token);
+      setTeacherUser(session.user);
     }
     setLoading(false);
+  }, []);
+
+  const persistSession = useCallback((data) => {
+    const { accessToken, refreshToken, user } = data;
+    const savedUser = savePortalSession('TEACHER', { accessToken, refreshToken, user });
+    setTeacherToken(accessToken);
+    setTeacherUser(savedUser);
+    return savedUser;
   }, []);
 
   const login = useCallback(async (email, password) => {
     setLoading(true);
     try {
       const data = await teacherAuthService.login(email, password);
-      const { accessToken, refreshToken, user } = data;
-      
-      localStorage.setItem('xebia-teacher-token', accessToken);
-      localStorage.setItem('xebia-teacher-refresh-token', refreshToken);
-      localStorage.setItem('xebia-teacher-user', JSON.stringify(user));
-      
-      setTeacherToken(accessToken);
-      setTeacherUser(user);
-      
+      const savedUser = persistSession(data);
       showToast('Successfully logged in to Teacher Portal!', 'success');
-      return user;
+      return savedUser;
     } catch (error) {
-      showToast(error.message || 'Invalid Email or Password.', 'error');
+      showToast(error.message || 'Invalid email or password.', 'error');
       throw error;
     } finally {
       setLoading(false);
     }
-  }, [showToast]);
+  }, [persistSession, showToast]);
 
-  const register = useCallback(async (fullName, email, password) => {
+  const googleLogin = useCallback(async (idToken, inviteToken = null) => {
     setLoading(true);
     try {
-      const result = await teacherAuthService.register(fullName, email, password);
-      showToast('Teacher account created successfully. Please sign in.', 'success');
-      return result;
+      const data = await teacherAuthService.googleLogin(idToken, inviteToken);
+      const savedUser = persistSession(data);
+      showToast(`Welcome to Teacher Portal, ${savedUser.fullName}!`, 'success');
+      return savedUser;
     } catch (error) {
-      showToast(error.message || 'Registration failed.', 'error');
+      showToast(error.message || 'Teacher Google sign-in failed.', 'error');
       throw error;
     } finally {
       setLoading(false);
     }
-  }, [showToast]);
+  }, [persistSession, showToast]);
 
-  const logout = useCallback(() => {
-    localStorage.removeItem('xebia-teacher-token');
-    localStorage.removeItem('xebia-teacher-refresh-token');
-    localStorage.removeItem('xebia-teacher-user');
-    
+  const logout = useCallback(async () => {
+    const session = readPortalSession('TEACHER');
+    await teacherAuthService.logout(session.refreshToken);
+    clearPortalSession('TEACHER');
     setTeacherToken(null);
     setTeacherUser(null);
-    
     showToast('Logged out from Teacher Portal successfully', 'info');
   }, [showToast]);
 
@@ -79,10 +76,10 @@ export function TeacherAuthProvider({ children }) {
     token: teacherToken,
     loading,
     login,
-    register,
+    googleLogin,
     logout,
     isAuthenticated: !!teacherToken,
-  }), [teacherUser, teacherToken, loading, login, register, logout]);
+  }), [teacherUser, teacherToken, loading, login, googleLogin, logout]);
 
   return (
     <TeacherAuthContext.Provider value={value}>

@@ -10,6 +10,10 @@ module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
       colors: {
         brand: {
           primary: 'var(--brand-primary)',
@@ -36,9 +40,9 @@ module.exports = {
         },
       },
       boxShadow: {
-        card: '0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(108,29,95,0.06)',
-        'card-hover': '0 4px 20px rgba(108,29,95,0.12)',
-        modal: '0 25px 50px -12px rgba(0,0,0,0.25)',
+        card: '0 1px 3px rgba(23,23,23,0.04), 0 6px 20px rgba(134,25,143,0.05)',
+        'card-hover': '0 10px 28px rgba(134,25,143,0.10)',
+        modal: '0 25px 50px -12px rgba(23,23,23,0.22)',
       },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-out',

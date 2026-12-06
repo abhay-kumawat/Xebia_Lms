@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,41 +6,47 @@
 
 @layer base {
   :root {
-    /* Brand variables from cloned repo (do not remove to prevent dashboard issues) */
-    --brand-primary:      #831B84;
-    --brand-primary-dark: #681069;
-    --brand-secondary:    #FF6200;
+    /* Global Xebia Academy Design System Tokens */
+    --brand-primary:      #86198F;
+    --brand-primary-dark: #701478;
+    --brand-secondary:    #FF6B00;
     --brand-success:      #01AC9F;
-    --brand-cta:          #01AC9F;
-    --brand-border:       #DADCEA;
-    --brand-surface:      #F7F8FC;
+    --brand-cta:          #FF6B00;
+    --brand-border:       #E5E7EB;
+    --brand-surface:      #F8F9FC;
     --brand-background:   #FFFFFF;
-    --text-primary:       #000000;
-    --text-secondary:     #5A5A5A;
+    --text-primary:       #171717;
+    --text-secondary:     #555555;
 
     --accent-teal:        #01AC9F;
     --accent-teal-dark:   #0B7F76;
-    --accent-orange:      #FF6200;
-    --accent-purple:      #831B84;
+    --accent-orange:      #FF6B00;
+    --accent-purple:      #86198F;
     --accent-pink:        #DB2777;
-    --accent-plum:        #681069;
+    --accent-plum:        #701478;
 
     /* Landing page variables */
-    --xebia-velvet: #831B84;
-    --xebia-velvet-glow: rgba(131, 27, 132, 0.12);
-    --xebia-velvet-light: #9C27B0;
+    --xebia-velvet: #86198F;
+    --xebia-velvet-dark: #701478;
+    --xebia-velvet-glow: rgba(134, 25, 143, 0.16);
+    --xebia-velvet-light: #A21CAF;
+    --xebia-orange: #FF6B00;
+    --xebia-orange-hover: #E65D00;
     --xebia-dark-blue: #ffffff;
-    --xebia-black: #F7F8FC;
-    --xebia-grey-dark: #5A5A5A;
-    --xebia-grey-light: #F7F8FC;
-    --xebia-border: #DADCEA;
-    --xebia-border-hover: #FF6200;
+    --xebia-black: #F8F9FC;
+    --xebia-text-dark: #171717;
+    --xebia-text-nav: #252525;
+    --xebia-grey-dark: #555555;
+    --xebia-grey-light: #F8F9FC;
+    --xebia-border: #E2E5F0;
+    --xebia-border-hover: #FF6B00;
     --accent-cyan: #01AC9F;
     --accent-green: #5eb32a;
     --accent-coral: #E31818;
     
-    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-body: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
@@ -54,15 +60,21 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
   }
 
   body {
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    background-color: var(--brand-surface);
-    color: var(--text-primary);
-    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+    font-family: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #F8F9FC;
+    color: #171717;
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   }
 
   .dark body {
@@ -86,6 +98,31 @@
   select:focus-visible {
     outline: none !important;
     box-shadow: none !important;
+  }
+
+  /* Ensure crisp contrast across all portals even when dark mode is toggled on root */
+  .bg-white:not([class*="dark:bg-"]),
+  [class*="bg-[#F8F9FC]"]:not([class*="dark:bg-"]) {
+    color: #171717;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([class*="dark:bg-"]),
+  select:not([class*="dark:bg-"]),
+  textarea:not([class*="dark:bg-"]) {
+    color: #171717;
+    background-color: #ffffff;
+    color-scheme: light;
+  }
+
+  select option {
+    color: #171717;
+    background-color: #ffffff;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+    opacity: 1;
   }
 
   a,
@@ -247,11 +284,12 @@
 
 .btn-primary {
   background: var(--xebia-velvet);
-  color: white;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(134, 25, 143, 0.22);
 }
 .btn-primary:hover {
-  background: var(--xebia-velvet-light);
-  box-shadow: 0 0 15px var(--xebia-velvet-glow);
+  background: var(--xebia-velvet-dark);
+  box-shadow: 0 6px 18px rgba(134, 25, 143, 0.28);
   transform: translateY(-1px);
 }
 
@@ -288,9 +326,9 @@
 }
 
 .badge-velvet {
-  background: rgba(131, 27, 132, 0.2);
-  color: #df8be1;
-  border: 1px solid var(--xebia-border);
+  background: rgba(134, 25, 143, 0.08);
+  color: #86198F;
+  border: 1px solid rgba(134, 25, 143, 0.2);
 }
 
 .badge-cyan {
@@ -351,4 +389,127 @@
   opacity: 1 !important;
   transform: translateY(0) !important;
   pointer-events: auto !important;
+}
+
+/* Landing Page UI Enhancements */
+.xebia-nav-link {
+  position: relative;
+  color: #252525;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 2px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.xebia-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #86198F, #FF6B00);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.xebia-nav-link:hover {
+  color: #86198F;
+}
+
+.xebia-nav-link:hover::after,
+.xebia-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.xebia-nav-link:focus-visible,
+.xebia-cta-btn:focus-visible,
+.xebia-signin-btn:focus-visible {
+  outline: 2px solid #86198F;
+  outline-offset: 3px;
+}
+
+.xebia-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #86198F;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1px solid #701478;
+  box-shadow: 0 4px 14px rgba(134, 25, 143, 0.24);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.xebia-signin-btn:hover {
+  background: #701478;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(134, 25, 143, 0.32);
+}
+
+.xebia-signin-btn:active {
+  transform: translateY(0);
+}
+
+.xebia-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #FF6B00;
+  color: #FFFFFF;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 8px 22px rgba(255, 107, 0, 0.28);
+  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.xebia-cta-btn:hover {
+  background: #E65D00;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 107, 0, 0.36);
+}
+
+.xebia-cta-btn:active {
+  transform: translateY(0);
+}
+
+.xebia-cta-btn .xebia-cta-arrow {
+  transition: transform 0.22s ease;
+}
+
+.xebia-cta-btn:hover .xebia-cta-arrow {
+  transform: translateX(4px);
+}
+
+.xebia-hero-visual-card {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid rgba(134, 25, 143, 0.12);
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(23, 23, 23, 0.08), 0 4px 16px rgba(134, 25, 143, 0.08);
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.32s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.32s ease;
+}
+
+.xebia-hero-visual-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(134, 25, 143, 0.24);
+  box-shadow: 0 28px 60px rgba(23, 23, 23, 0.12), 0 8px 24px rgba(134, 25, 143, 0.14);
 }

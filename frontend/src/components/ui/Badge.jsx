@@ -1,24 +1,24 @@
 import { cn } from '@/utils';
 
 const colors = {
-  teal:          'bg-accent-teal text-white',
-  orange:        'bg-accent-orange text-white',
-  purple:        'bg-brand-primary text-white',
-  plum:          'bg-brand-primary text-white',
-  slate:         'bg-slate-400 text-white',
-  gray:          'bg-slate-100 text-slate-600',
+  teal:          'bg-[#01AC9F] text-white',
+  orange:        'bg-[#FF6B00] text-white',
+  purple:        'bg-[#86198F] text-white',
+  plum:          'bg-[#86198F] text-white',
+  slate:         'bg-slate-600 text-white',
+  gray:          'bg-[#F8F9FC] text-[#555555] border border-[#E5E7EB]',
   amber:         'bg-amber-500 text-white',
-  red:           'bg-red-500 text-white',
-  green:         'bg-accent-teal text-white',
-  blue:          'bg-blue-500 text-white',
-  'soft-teal':   '',
-  'soft-orange': '',
-  'soft-purple': '',
-  'soft-gray':   '',
-  'soft-plum':   '',
+  red:           'bg-red-600 text-white',
+  green:         'bg-[#01AC9F] text-white',
+  blue:          'bg-blue-600 text-white',
+  'soft-teal':   'bg-[#01AC9F]/10 text-[#0B7F76]',
+  'soft-orange': 'bg-[#FF6B00]/10 text-[#E65D00]',
+  'soft-purple': 'bg-[#86198F]/10 text-[#86198F]',
+  'soft-gray':   'bg-[#F8F9FC] text-[#555555]',
+  'soft-plum':   'bg-[#86198F]/10 text-[#86198F]',
 };
 
-/** Generic badge – kept for backward compat */
+/** Generic badge */
 export default function Badge({ children, color = 'gray', className, dot }) {
   return (
     <span
@@ -35,23 +35,22 @@ export default function Badge({ children, color = 'gray', className, dot }) {
 }
 
 /**
- * Status badge matching the reference design.
- * active → teal pill | inactive → gray pill | published → plum pill | draft → gray pill
+ * Status badge matching Xebia Academy design system.
  */
 export function CourseStatusBadge({ status }) {
   const map = {
-    active:    { label: 'Active',    bg: '#01ac9f18', text: '#01ac9f' },
-    inactive:  { label: 'Inactive',  bg: '#f1f1f7',   text: '#6b7280' },
-    published: { label: 'Published', bg: '#831B8418', text: '#831B84' },
-    draft:     { label: 'Draft',     bg: '#f1f1f7',   text: '#6b7280' },
-    in_review: { label: 'In Review', bg: '#fef3c718', text: '#d97706' },
-    archived:  { label: 'Archived',  bg: '#ff620015', text: '#ff6200' },
-    completed: { label: 'Completed', bg: '#01ac9f18', text: '#01ac9f' },
+    active:    { label: 'Active',    bg: 'rgba(1, 172, 159, 0.12)', text: '#0B7F76' },
+    inactive:  { label: 'Inactive',  bg: '#F3F4F6',                 text: '#555555' },
+    published: { label: 'Published', bg: 'rgba(134, 25, 143, 0.12)', text: '#86198F' },
+    draft:     { label: 'Draft',     bg: '#F3F4F6',                 text: '#555555' },
+    in_review: { label: 'In Review', bg: 'rgba(245, 158, 11, 0.14)', text: '#B45309' },
+    archived:  { label: 'Archived',  bg: 'rgba(255, 107, 0, 0.12)', text: '#E65D00' },
+    completed: { label: 'Completed', bg: 'rgba(1, 172, 159, 0.12)', text: '#0B7F76' },
   };
   const cfg = map[status] || map.draft;
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+      className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
       style={{ backgroundColor: cfg.bg, color: cfg.text }}
     >
       {cfg.label}
@@ -61,13 +60,13 @@ export function CourseStatusBadge({ status }) {
 
 export function LevelBadge({ level }) {
   const map = {
-    Beginner:             { bg: '#01ac9f18', text: '#01ac9f' },
-    Intermediate:         { bg: '#831B8418', text: '#831B84' },
-    Advanced:             { bg: '#ff620015', text: '#ff6200' },
-    Expert:               { bg: '#f1f1f7',   text: '#6b7280' },
-    'Beginner to Advanced':{ bg: '#831B8418', text: '#831B84' },
+    Beginner:               { bg: 'rgba(1, 172, 159, 0.12)', text: '#0B7F76' },
+    Intermediate:           { bg: 'rgba(134, 25, 143, 0.12)', text: '#86198F' },
+    Advanced:               { bg: 'rgba(255, 107, 0, 0.12)', text: '#E65D00' },
+    Expert:                 { bg: '#F3F4F6',                  text: '#555555' },
+    'Beginner to Advanced': { bg: 'rgba(134, 25, 143, 0.12)', text: '#86198F' },
   };
-  const s = map[level] || { bg: '#f1f1f7', text: '#6b7280' };
+  const s = map[level] || { bg: '#F3F4F6', text: '#555555' };
   return (
     <span
       className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
@@ -78,7 +77,7 @@ export function LevelBadge({ level }) {
   );
 }
 
-export function CategoryBadge({ name, color = '#831B84' }) {
+export function CategoryBadge({ name, color = '#86198F' }) {
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold"

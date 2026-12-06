@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useStudentAuth } from '@/hooks/useStudentAuth';
+import { readActiveSession } from '@/utils/authStorage';
 
 export default function StudentProtectedRoute({ children }) {
   const { isAuthenticated, user, loading } = useStudentAuth();
@@ -17,10 +18,35 @@ export default function StudentProtectedRoute({ children }) {
     );
   }
 
-  if (!isAuthenticated || user?.role !== 'student') {
-    // Redirect to the student login page and save the attempted location
-    return <Navigate to="/student/login" state={{ from: location }} replace />;
+  if (isAuthenticated && user) {
+    if (user.role !== 'STUDENT' && user.role !== 'ADMIN') {
+      return (
+        <Navigate
+          to="/access-denied"
+          state={{
+            message: "You don't have permission to access this portal.",
+            attemptedPortal: 'Student Portal',
+          }}
+          replace
+        />
+      );
+    }
+    return children;
   }
 
-  return children;
+  const active = readActiveSession();
+  if (active.token && active.user && active.user.role !== 'STUDENT' && active.user.role !== 'ADMIN') {
+    return (
+      <Navigate
+        to="/access-denied"
+        state={{
+          message: "You don't have permission to access this portal.",
+          attemptedPortal: 'Student Portal',
+        }}
+        replace
+      />
+    );
+  }
+
+  return <Navigate to="/student/login" state={{ from: location }} replace />;
 }
