@@ -1,12 +1,14 @@
 package com.abhay.lms.repository;
 
 import com.abhay.lms.entity.learning.CourseEntity;
+import com.abhay.lms.entity.learning.CourseStatus;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,4 +23,10 @@ public interface CourseRepository extends JpaRepository<CourseEntity, Long> {
     @EntityGraph(attributePaths = {"category"})
     @Query("SELECT c FROM CourseEntity c")
     List<CourseEntity> findAllWithCategory();
+
+    List<CourseEntity> findByCreatorIdOrderByUpdatedAtDesc(Long creatorId);
+    List<CourseEntity> findByCreatorIdAndCourseStatusOrderByUpdatedAtDesc(Long creatorId, CourseStatus status);
+    List<CourseEntity> findByCourseStatusOrderByUpdatedAtDesc(CourseStatus status);
+    List<CourseEntity> findByCourseStatusAndScheduledPublishAtBefore(CourseStatus status, LocalDateTime now);
+    boolean existsBySlug(String slug);
 }

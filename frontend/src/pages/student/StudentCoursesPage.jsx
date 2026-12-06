@@ -1,146 +1,157 @@
-'use client';
-
-import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Search, Filter, LayoutGrid, List, ArrowRight, BookOpen, Clock, Award, PlayCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { BookOpen, PlayCircle, Award, Clock, Layers, Compass, CheckCircle2 } from 'lucide-react';
+import { coursePlatformService } from '@/services/coursePlatformService';
+import { useToast } from '@/hooks/useToast';
 import Button from '@/components/ui/Button';
-import { useCatalog } from '@/hooks/useCatalog';
-import { Link } from 'react-router-dom';
 
 export default function StudentCoursesPage() {
-  const { courses, categories } = useCatalog();
-  const [search, setSearch] = useState('');
-  const [view, setView] = useState('grid');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
+  const navigate = useNavigate();
 
-  // Filter only active/published courses created by Admin
-  const publishedCourses = useMemo(() => {
-    return (courses || []).filter(c => c.status === 'published' || c.status === 'active' || !c.status);
-  }, [courses]);
-
-  const filteredCourses = useMemo(() => {
-    return publishedCourses.filter((course) => {
-      const catName = course.category?.name || course.category || '';
-      const matchesSearch = course.title.toLowerCase().includes(search.toLowerCase()) || catName.toLowerCase().includes(search.toLowerCase());
-      const matchesCategory = selectedCategory === 'All' || catName.toLowerCase() === selectedCategory.toLowerCase();
-      return matchesSearch && matchesCategory;
-    });
-  }, [publishedCourses, search, selectedCategory]);
+  useEffect(() => {
+    coursePlatformService
+      .getMyEnrolledCourses()
+      .then((res) => setCourses(Array.isArray(res) ? res : []))
+      .catch((err) => showToast(err?.response?.data?.message || 'Failed to load enrolled courses', 'error'))
+      .finally(() => setLoading(false));
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] dark:bg-slate-950 p-6 lg:p-8 text-[#171717] dark:text-slate-100">
-
-      {/* Filter and View Control Bar */}
-      <div className="mt-2 flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-card lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full lg:w-80">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#555555]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search live courses or topics..."
-            className="w-full rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#F8F9FC] dark:bg-slate-800 px-4 py-2.5 pl-10 text-xs font-semibold text-[#171717] dark:text-slate-100 outline-none focus:border-[#86198F] focus:bg-white focus:ring-2 focus:ring-[#86198F]/15"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#F8F9FC] dark:bg-slate-800 px-3.5 py-2 text-xs font-bold text-[#171717] dark:text-slate-200">
-            <Filter className="h-3.5 w-3.5 text-[#86198F]" />
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              className="bg-transparent text-xs font-bold outline-none cursor-pointer"
-            >
-              <option value="All">All Categories ({categories?.length || 0})</option>
-              {categories?.map(cat => (
-                <option key={cat.id} value={cat.name}>{cat.name}</option>
-              ))}
-            </select>
-          </label>
-
-          <div className="flex rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#F8F9FC] dark:bg-slate-800 p-1">
-            <button
-              type="button"
-              onClick={() => setView('grid')}
-              className={`rounded-lg p-2 cursor-pointer transition-colors ${view === 'grid' ? 'bg-[#86198F] text-white shadow-sm' : 'text-[#555555]'}`}
-            >
-              <LayoutGrid className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setView('list')}
-              className={`rounded-lg p-2 cursor-pointer transition-colors ${view === 'list' ? 'bg-[#86198F] text-white shadow-sm' : 'text-[#555555]'}`}
-            >
-              <List className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Courses List / Grid Display */}
-      {filteredCourses.length === 0 ? (
-        <div className="mt-12 text-center p-12 rounded-3xl border border-dashed border-slate-200 dark:border-[#334155] bg-white dark:bg-[#1E293B] max-w-md mx-auto">
-          <BookOpen className="h-10 w-10 text-purple-500 mx-auto mb-3" />
-          <h3 className="text-base font-extrabold text-slate-900 dark:text-white">No Courses Available</h3>
-          <p className="text-xs text-slate-500 dark:text-[#CBD5E1] mt-1">
-            There are currently no published courses matching your filter criteria. When an Admin publishes a new course, it will automatically appear here.
+    <div className="min-h-screen bg-[#F8F9FC] p-6 lg:p-8 text-[#171717] dark:bg-slate-950 dark:text-slate-100">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h1 className="font-display text-2xl font-extrabold text-[#171717] dark:text-white">
+            My Enrolled Courses
+          </h1>
+          <p className="mt-1 text-sm text-[#555555] dark:text-slate-400">
+            Resume your lessons right where you left off and track your completion progress.
           </p>
         </div>
+        <Link to="/student/catalog">
+          <Button className="gap-2 bg-[#86198F] text-white hover:bg-[#701478]">
+            <Compass className="h-4 w-4" />
+            Browse Course Catalog
+          </Button>
+        </Link>
+      </div>
+
+      {loading ? (
+        <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-72 animate-pulse rounded-2xl border border-[#E5E7EB] bg-white dark:border-slate-800 dark:bg-slate-900" />
+          ))}
+        </div>
+      ) : courses.length === 0 ? (
+        <div className="mt-12 mx-auto max-w-lg rounded-3xl border border-dashed border-[#E5E7EB] bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
+          <BookOpen className="mx-auto h-12 w-12 text-[#86198F]" />
+          <h3 className="mt-3 font-display text-lg font-extrabold text-[#171717] dark:text-white">
+            You haven't enrolled in any courses yet
+          </h3>
+          <p className="mt-1 text-xs text-[#555555] dark:text-slate-400">
+            Explore the Xebia Academy Course Catalog to enroll in open courses or request access.
+          </p>
+          <Button
+            onClick={() => navigate('/student/catalog')}
+            className="mt-5 gap-2 bg-[#FF6B00] text-white hover:bg-[#e55f00]"
+          >
+            <Compass className="h-4 w-4" />
+            Explore Catalog
+          </Button>
+        </div>
       ) : (
-        <div className={`mt-6 grid gap-6 ${view === 'grid' ? 'md:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1'}`}>
-          {filteredCourses.map((course) => {
-            const categoryName = typeof course.category === 'object' ? course.category?.name : (course.category || 'General');
-            const totalModules = course.modules?.length || 0;
+        <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {courses.map((c) => {
+            const pct = Math.round(c.myProgressPercent ?? 0);
+            const isPending = c.myEnrollmentStatus === 'PENDING';
             return (
-              <motion.article
-                key={course.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="overflow-hidden rounded-2xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-card hover:shadow-card-hover hover:border-[#86198F]/35 transition-all flex flex-col justify-between group"
+              <div
+                key={c.id}
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900"
               >
                 <div>
-                  <div className="relative h-44 w-full bg-slate-900 overflow-hidden">
+                  <div className="relative h-40 w-full bg-slate-900">
                     <img
-                      src={course.thumbnail || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80'}
-                      alt={course.title}
-                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      src={
+                        c.thumbnail ||
+                        'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80'
+                      }
+                      alt={c.title}
+                      className="h-full w-full object-cover"
                     />
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase bg-white/90 backdrop-blur-md text-purple-900 shadow-sm">
-                      {categoryName}
-                    </div>
+                    <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#86198F]">
+                      {c.categoryName || 'General'}
+                    </span>
+                    <span className={`absolute top-3 right-3 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
+                      c.myCourseCompleted ? 'bg-emerald-600 text-white' :
+                      isPending ? 'bg-amber-500 text-white' : 'bg-[#86198F] text-white'
+                    }`}>
+                      {c.myCourseCompleted ? 'Completed' : c.myEnrollmentStatus}
+                    </span>
                   </div>
 
-                  <div className="p-6 space-y-3">
-                    <h3 className="font-display text-base font-extrabold text-[#171717] dark:text-slate-100 group-hover:text-[#86198F] transition-colors line-clamp-1">
-                      {course.title}
+                  <div className="p-5 space-y-3">
+                    <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#171717] dark:text-white">
+                      {c.title}
                     </h3>
-                    <p className="text-xs text-[#555555] dark:text-slate-400 line-clamp-2 leading-relaxed">
-                      {course.description || 'No course overview provided yet.'}
+                    <p className="text-xs font-semibold text-[#555555] dark:text-slate-400">
+                      Instructor: {c.instructorName} · {c.moduleCount ?? 0} Modules · {c.lessonCount ?? 0} Lessons
                     </p>
 
-                    <div className="grid grid-cols-2 gap-2 pt-2 text-xs font-semibold text-slate-500 dark:text-[#CBD5E1] border-t border-slate-100 dark:border-[#334155]">
-                      <div className="flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-purple-500" />
-                        <span>{course.duration || '2 hours'}</span>
+                    {!isPending && (
+                      <div>
+                        <div className="mb-1 flex items-center justify-between text-xs font-bold">
+                          <span className="text-[#555555] dark:text-slate-400">Learning Progress</span>
+                          <span className="text-[#86198F] dark:text-purple-300">{pct}%</span>
+                        </div>
+                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                          <div
+                            className="h-full rounded-full transition-all duration-500"
+                            style={{
+                              width: `${Math.min(100, pct)}%`,
+                              background: 'linear-gradient(90deg, #86198F, #FF6B00)',
+                            }}
+                          />
+                        </div>
                       </div>
-                      <div className="flex items-center gap-1.5">
-                        <BookOpen className="h-3.5 w-3.5 text-purple-500" />
-                        <span>{totalModules} Modules</span>
-                      </div>
-                    </div>
+                    )}
+
+                    {c.myCertificateId && (
+                      <Link
+                        to="/student/certificates"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700"
+                      >
+                        <Award className="h-3.5 w-3.5" />
+                        Certificate Earned ({c.myCertificateId})
+                      </Link>
+                    )}
                   </div>
                 </div>
 
-                <div className="p-6 pt-0">
+                <div className="flex items-center gap-2 border-t border-[#E5E7EB] p-4 dark:border-slate-800">
                   <Link
-                    to={`/student/courses/${course.id}`}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-white shadow-md transition-all hover:opacity-90 cursor-pointer"
-                    style={{ backgroundColor: '#7C3AED' }}
+                    to={`/student/courses/${c.id}`}
+                    className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-3.5 py-2 text-xs font-bold text-[#171717] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
-                    <PlayCircle className="h-4 w-4" /> Start Learning Path <ArrowRight className="h-3.5 w-3.5" />
+                    Syllabus
                   </Link>
+                  {isPending ? (
+                    <Button disabled variant="secondary" className="flex-1 text-xs opacity-70">
+                      Awaiting Approval
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={() => navigate(`/student/courses/${c.id}/learn`)}
+                      className="flex-1 gap-1.5 bg-[#86198F] text-white hover:bg-[#701478] text-xs"
+                    >
+                      <PlayCircle className="h-4 w-4" />
+                      {pct > 0 ? 'Continue Learning' : 'Start Learning'}
+                    </Button>
+                  )}
                 </div>
-              </motion.article>
+              </div>
             );
           })}
         </div>

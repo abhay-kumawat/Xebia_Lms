@@ -13,14 +13,16 @@ import CategoryManagement from '@/pages/admin/CategoryManagement';
 import CategoryForm from '@/pages/admin/CategoryForm';
 import MediaLibrary from '@/pages/admin/MediaLibrary';
 import CourseManagement from '@/pages/admin/CourseManagement';
+import AdminCourseManagement from '@/pages/admin/AdminCourseManagement';
 import CourseForm from '@/pages/admin/CourseForm';
 import CourseBuilder from '@/pages/admin/CourseBuilder';
 
 // Student Features & Pages
 import StudentPortal from '@/pages/student/StudentPortal';
 import StudentCoursesPage from '@/pages/student/StudentCoursesPage';
+import StudentCourseCatalogPage from '@/pages/student/StudentCourseCatalogPage';
 import StudentCourseDetailsPage from '@/pages/student/StudentCourseDetailsPage';
-import StudentLearningContentPage from '@/pages/student/StudentLearningContentPage';
+import StudentLearningPlayerPage from '@/pages/student/StudentLearningPlayerPage';
 import StudentAssignmentsPage from '@/pages/student/StudentAssignmentsPage';
 import StudentAssessmentsPage from '@/pages/student/StudentAssessmentsPage';
 import StudentProgressPage from '@/pages/student/StudentProgressPage';
@@ -72,6 +74,10 @@ import CertificateVerification from '@/pages/CertificateVerification';
 import CreateQuiz from '@/pages/teacher/CreateQuiz';
 import TeacherQuizBuilderPage from '@/pages/teacher/TeacherQuizBuilderPage';
 import TeacherEvaluationCenter from '@/pages/teacher/TeacherEvaluationCenter';
+import TeacherCoursesPage from '@/pages/teacher/TeacherCoursesPage';
+import TeacherCourseWizard from '@/pages/teacher/TeacherCourseWizard';
+import TeacherCourseAnalyticsPage from '@/pages/teacher/TeacherCourseAnalyticsPage';
+import TeacherCourseEnrollmentsPage from '@/pages/teacher/TeacherCourseEnrollmentsPage';
 
 function RouteTitle({ title, children }) {
   React.useEffect(() => {
@@ -194,15 +200,27 @@ export default function App() {
                     </RouteTitle>
                   } />
 
+                  <Route path="catalog" element={
+                    <RouteTitle title="Course Catalog">
+                      <StudentCourseCatalogPage />
+                    </RouteTitle>
+                  } />
+
                   <Route path="courses/:courseId" element={
                     <RouteTitle title="Course Details">
                       <StudentCourseDetailsPage />
                     </RouteTitle>
                   } />
 
+                  <Route path="courses/:courseId/learn" element={
+                    <RouteTitle title="Course Learning Player">
+                      <StudentLearningPlayerPage />
+                    </RouteTitle>
+                  } />
+
                   <Route path="learning-content" element={
                     <RouteTitle title="Learning Content">
-                      <StudentLearningContentPage />
+                      <StudentLearningPlayerPage />
                     </RouteTitle>
                   } />
 
@@ -366,26 +384,38 @@ export default function App() {
                   } />
                   
                   <Route path="courses" element={
-                    <RouteTitle title="Courses Management">
-                      <CourseManagement />
+                    <RouteTitle title="Course Management">
+                      <TeacherCoursesPage />
                     </RouteTitle>
                   } />
-                  
+
+                  <Route path="courses/analytics" element={
+                    <RouteTitle title="Course Analytics">
+                      <TeacherCourseAnalyticsPage />
+                    </RouteTitle>
+                  } />
+
                   <Route path="courses/new" element={
-                    <RouteTitle title="Create Course">
-                      <CourseForm />
+                    <RouteTitle title="Create New Course">
+                      <TeacherCourseWizard />
                     </RouteTitle>
                   } />
 
                   <Route path="courses/:courseId/edit" element={
                     <RouteTitle title="Edit Course">
-                      <CourseForm />
+                      <TeacherCourseWizard />
                     </RouteTitle>
                   } />
-                  
+
                   <Route path="courses/:courseId/builder" element={
                     <RouteTitle title="Course Builder">
-                      <CourseBuilder />
+                      <TeacherCourseWizard />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="courses/:courseId/enrollments" element={
+                    <RouteTitle title="Course Enrollments">
+                      <TeacherCourseEnrollmentsPage />
                     </RouteTitle>
                   } />
 
@@ -445,8 +475,8 @@ export default function App() {
                   } />
 
                   <Route path="/admin/courses" element={
-                    <RouteTitle title="All Courses">
-                      <CourseManagement />
+                    <RouteTitle title="Course Administration">
+                      <AdminCourseManagement />
                     </RouteTitle>
                   } />
 

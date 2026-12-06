@@ -28,6 +28,7 @@ public interface UserRepository extends JpaRepository<UserEntity, Long> {
     long countByAccountStatus(AccountStatus accountStatus);
 
     List<UserEntity> findByRoleAndAccountStatus(Role role, AccountStatus accountStatus);
+    List<UserEntity> findByRoleOrderByCreatedAtDesc(Role role);
 
     @Query("""
         SELECT u FROM UserEntity u

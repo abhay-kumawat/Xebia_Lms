@@ -18,7 +18,9 @@ import java.util.List;
                 @Index(name = "idx_course_active", columnList = "isActive"),
                 @Index(name = "idx_course_featured", columnList = "isFeatured"),
                 @Index(name = "idx_course_level", columnList = "level"),
-                @Index(name = "idx_course_title", columnList = "title")
+                @Index(name = "idx_course_title", columnList = "title"),
+                @Index(name = "idx_course_creator_id", columnList = "creator_id"),
+                @Index(name = "idx_course_status", columnList = "course_status")
         }
 )
 @Data
@@ -197,6 +199,77 @@ public class CourseEntity {
 
     @Builder.Default
     private Boolean isPublished = false;
+
+    @Column(name = "creator_id")
+    private Long creatorId;
+
+    @Column(name = "creator_email", length = 255)
+    private String creatorEmail;
+
+    @Column(name = "instructor_name", length = 200)
+    private String instructorName;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "course_status", nullable = false, length = 32)
+    @Builder.Default
+    private CourseStatus courseStatus = CourseStatus.DRAFT;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "visibility", nullable = false, length = 24)
+    @Builder.Default
+    private CourseVisibility visibility = CourseVisibility.PUBLIC;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "enrollment_mode", nullable = false, length = 24)
+    @Builder.Default
+    private EnrollmentMode enrollmentMode = EnrollmentMode.OPEN;
+
+    @Column(name = "start_date")
+    private LocalDateTime startDate;
+
+    @Column(name = "end_date")
+    private LocalDateTime endDate;
+
+    @Column(name = "enrollment_limit")
+    private Integer enrollmentLimit;
+
+    @Builder.Default
+    @Column(name = "certificate_enabled", nullable = false)
+    private Boolean certificateEnabled = true;
+
+    @Column(name = "certificate_template_id")
+    private Long certificateTemplateId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "completion_criteria", nullable = false, length = 32)
+    @Builder.Default
+    private CompletionCriteria completionCriteria = CompletionCriteria.ALL_LESSONS;
+
+    @Builder.Default
+    @Column(name = "min_completion_percent", nullable = false)
+    private Integer minCompletionPercent = 100;
+
+    @Column(name = "scheduled_publish_at")
+    private LocalDateTime scheduledPublishAt;
+
+    @Column(name = "published_at")
+    private LocalDateTime publishedAt;
+
+    @Column(name = "archived_at")
+    private LocalDateTime archivedAt;
+
+    @Column(name = "approved_by_id")
+    private Long approvedById;
+
+    @Column(name = "approved_at")
+    private LocalDateTime approvedAt;
+
+    @Column(name = "rejection_reason", columnDefinition = "TEXT")
+    private String rejectionReason;
+
+    @Builder.Default
+    @Column(name = "version_number", nullable = false)
+    private Integer versionNumber = 1;
 
     @Builder.Default
     private Boolean allowIndexing = true;

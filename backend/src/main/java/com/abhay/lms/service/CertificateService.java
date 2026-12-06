@@ -123,7 +123,7 @@ public class CertificateService {
                 result.getObtainedMarks(), result.getTotalMarks(), result.getPercentage());
 
         int priorReissueCount = certificateRepository.findByStudentIdOrderByIssuedAtDesc(student.getId()).stream()
-                .filter(c -> c.getAttemptId().equals(attemptId))
+                .filter(c -> Objects.equals(c.getAttemptId(), attemptId))
                 .mapToInt(c -> c.getReissueCount() != null ? c.getReissueCount() + 1 : 1)
                 .max().orElse(0);
 
@@ -132,6 +132,8 @@ public class CertificateService {
                 .attemptId(attempt.getId())
                 .resultId(result.getId())
                 .quizId(quiz.getId())
+                .courseId(quiz.getCourseId())
+                .certificateType("QUIZ")
                 .studentId(student.getId())
                 .studentFullName(student.getFullName())
                 .courseName(quiz.getCourse() != null && !quiz.getCourse().isBlank() ? quiz.getCourse() : quiz.getTitle())
@@ -163,6 +165,82 @@ public class CertificateService {
         auditLogService.log(actor, forceReissue ? "REISSUE_CERTIFICATE" : "ISSUE_CERTIFICATE",
                 "Certificate", created.getCertificateId(),
                 "Issued to " + student.getEmail() + " for attempt #" + attempt.getId());
+
+        return created;
+    }
+
+    /**
+     * Issues a verified Course Completion Certificate when a student completes an eligible course.
+     */
+    @Transactional
+    public IssuedCertificateEntity issueCourseCertificateIfEligible(
+            CourseEntity course,
+            UserEntity student,
+            CourseProgressEntity progress
+    ) {
+        if (!Boolean.TRUE.equals(course.getCertificateEnabled())) {
+            return null;
+        }
+        if (!Boolean.TRUE.equals(progress.getCompleted())) {
+            return null;
+        }
+
+        Optional<IssuedCertificateEntity> existingValid = certificateRepository
+                .findFirstByCourseIdAndStudentIdAndCertificateTypeAndStatus(
+                        course.getId(), student.getId(), "COURSE", CertificateStatus.VALID);
+        if (existingValid.isPresent()) {
+            return existingValid.get();
+        }
+
+        AssessmentPolicyEntity policy = policyService.getPolicy();
+        LocalDateTime expiresAt = policy.getCertificateExpiryDays() != null && policy.getCertificateExpiryDays() > 0
+                ? LocalDateTime.now().plusDays(policy.getCertificateExpiryDays())
+                : null;
+
+        String newCode = generateUniqueCertificateCode();
+        String teacherName = course.getInstructorName() != null && !course.getInstructorName().isBlank()
+                ? course.getInstructorName()
+                : (course.getAuthor() != null && !course.getAuthor().isBlank() ? course.getAuthor() : "Xebia Academy Faculty");
+        double pct = progress.getProgressPercent() != null ? progress.getProgressPercent() : 100.0;
+        String scoreDisplay = String.format(Locale.US, "Course Completed (%.0f%%)", pct);
+
+        IssuedCertificateEntity created = IssuedCertificateEntity.builder()
+                .certificateId(newCode)
+                .courseId(course.getId())
+                .certificateType("COURSE")
+                .studentId(student.getId())
+                .studentFullName(student.getFullName())
+                .courseName(course.getTitle())
+                .assessmentName(course.getTitle() + " — Course Completion")
+                .teacherName(teacherName)
+                .teacherSignatureText(teacherName)
+                .finalScoreDisplay(scoreDisplay)
+                .finalPercentage(pct)
+                .completionDate(progress.getCompletedAt() != null ? progress.getCompletedAt() : LocalDateTime.now())
+                .expiresAt(expiresAt)
+                .status(CertificateStatus.VALID)
+                .reissueCount(0)
+                .templateId(course.getCertificateTemplateId() != null
+                        ? course.getCertificateTemplateId()
+                        : policyService.getDefaultTemplate().getId())
+                .verificationHash(sha256(newCode + "|" + student.getId() + "|COURSE|" + course.getId()))
+                .build();
+
+        created = certificateRepository.save(created);
+
+        notificationService.notify(
+                student.getId(),
+                "Course Certificate Issued: " + course.getTitle(),
+                "Congratulations on completing " + course.getTitle() + "! Certificate ID: " + created.getCertificateId(),
+                NotificationType.CERTIFICATE_ISSUED,
+                "COURSE_CERTIFICATE",
+                course.getId(),
+                "/student/certificates"
+        );
+
+        auditLogService.log(null, "ISSUE_COURSE_CERTIFICATE",
+                "Certificate", created.getCertificateId(),
+                "Auto-issued on course completion to " + student.getEmail() + " for course #" + course.getId());
 
         return created;
     }

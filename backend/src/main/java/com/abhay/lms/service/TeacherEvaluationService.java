@@ -34,6 +34,7 @@ public class TeacherEvaluationService {
     private final CertificateService certificateService;
     private final NotificationService notificationService;
     private final AuditLogService auditLogService;
+    private final CourseProgressService courseProgressService;
 
     public TeacherEvaluationService(
             QuizRepository quizRepository,
@@ -51,7 +52,8 @@ public class TeacherEvaluationService {
             AssessmentPolicyService policyService,
             CertificateService certificateService,
             NotificationService notificationService,
-            AuditLogService auditLogService
+            AuditLogService auditLogService,
+            CourseProgressService courseProgressService
     ) {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
@@ -69,6 +71,7 @@ public class TeacherEvaluationService {
         this.certificateService = certificateService;
         this.notificationService = notificationService;
         this.auditLogService = auditLogService;
+        this.courseProgressService = courseProgressService;
     }
 
     public EvaluationDashboardStats getDashboardStats(AuthenticatedUserPrincipal actor) {
@@ -376,6 +379,8 @@ public class TeacherEvaluationService {
                 && passed) {
             certificateService.issueCertificateForAttempt(attemptId, actor, false);
         }
+
+        courseProgressService.syncCompletionForStudentQuizzes(attempt.getStudentId(), quiz.getId());
 
         return quizAttemptService.buildAttemptView(attempt, quiz, true, true);
     }

@@ -13,4 +13,6 @@ public interface QuizResultRepository extends JpaRepository<QuizResultEntity, Lo
     Optional<QuizResultEntity> findByAttemptId(Long attemptId);
     List<QuizResultEntity> findByStudentIdAndResultStatus(Long studentId, ResultStatus status);
     List<QuizResultEntity> findByQuizId(Long quizId);
+    List<QuizResultEntity> findByQuizIdIn(List<Long> quizIds);
+    List<QuizResultEntity> findByStudentIdAndQuizIdIn(Long studentId, List<Long> quizIds);
 }

@@ -6,9 +6,9 @@ import { useAuth } from '@/hooks/useAuth';
 const NAV_ITEMS = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/users', label: 'Users & Access', icon: Users },
+  { href: '/admin/courses', label: 'Course Governance', icon: BookOpen },
   { href: '/admin/assessments', label: 'Assessments & Certs', icon: Award },
   { href: '/admin/categories', label: 'Categories', icon: Tag },
-  { href: '/admin/courses', label: 'Courses', icon: BookOpen },
 ];
 
 export default function Sidebar({ mobileOpen = false, onClose }) {
@@ -25,8 +25,8 @@ export default function Sidebar({ mobileOpen = false, onClose }) {
       mobileOpen={mobileOpen}
       onClose={onClose}
       isActiveMatcher={(item, pathname) => {
-        if (item.label === 'Courses') {
-          return pathname === item.href || pathname.startsWith('/admin/courses/');
+        if (item.label === 'Course Governance') {
+          return pathname === item.href || pathname.startsWith('/admin/courses');
         }
         return pathname === item.href || pathname.startsWith(`${item.href}/`);
       }}

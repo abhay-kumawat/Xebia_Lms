@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
     indexes = {
         @Index(name = "idx_ic_student_id", columnList = "student_id"),
         @Index(name = "idx_ic_quiz_id", columnList = "quiz_id"),
+        @Index(name = "idx_ic_course_id", columnList = "course_id"),
         @Index(name = "idx_ic_attempt_id", columnList = "attempt_id"),
         @Index(name = "idx_ic_status", columnList = "status")
     }
@@ -32,14 +33,21 @@ public class IssuedCertificateEntity {
     @Column(name = "certificate_id", nullable = false, unique = true, length = 64)
     private String certificateId;
 
-    @Column(name = "attempt_id", nullable = false)
+    @Column(name = "attempt_id")
     private Long attemptId;
 
-    @Column(name = "result_id", nullable = false)
+    @Column(name = "result_id")
     private Long resultId;
 
-    @Column(name = "quiz_id", nullable = false)
+    @Column(name = "quiz_id")
     private Long quizId;
+
+    @Column(name = "course_id")
+    private Long courseId;
+
+    @Column(name = "certificate_type", nullable = false, length = 32)
+    @Builder.Default
+    private String certificateType = "QUIZ";
 
     @Column(name = "student_id", nullable = false)
     private Long studentId;

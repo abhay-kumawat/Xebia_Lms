@@ -40,6 +40,10 @@ public class AssessmentPolicyEntity {
     @Builder.Default
     private Boolean requireAdminApprovalBeforePublish = false;
 
+    @Column(name = "require_admin_approval_for_course", nullable = false)
+    @Builder.Default
+    private Boolean requireAdminApprovalForCourse = false;
+
     @Column(name = "updated_by_id")
     private Long updatedById;
 

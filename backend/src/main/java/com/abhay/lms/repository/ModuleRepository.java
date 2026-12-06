@@ -20,4 +20,6 @@ public interface ModuleRepository extends JpaRepository<ModuleEntity, Long> {
     @EntityGraph(attributePaths = {"course"})
     @Query("SELECT m FROM ModuleEntity m")
     List<ModuleEntity> findAllWithCourse();
+
+    List<ModuleEntity> findByCourseIdOrderByModuleOrderAscIdAsc(Long courseId);
 }

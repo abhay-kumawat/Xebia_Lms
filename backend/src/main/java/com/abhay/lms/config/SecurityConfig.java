@@ -149,7 +149,8 @@ public class SecurityConfig {
                         "/api/modules/**",
                         "/api/submodules/**",
                         "/api/contents/**",
-                        "/api/quizzes/**"
+                        "/api/quizzes/**",
+                        "/api/media/**"
                 ).hasAnyRole("ADMIN", "TEACHER")
                 .requestMatchers(HttpMethod.POST, "/api/assessments/submit").authenticated()
                 .requestMatchers(HttpMethod.POST, "/api/assessments", "/api/assessments/grade/**").hasAnyRole("ADMIN", "TEACHER")

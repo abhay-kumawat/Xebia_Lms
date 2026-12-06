@@ -46,6 +46,8 @@ Desktop.ini
 
 # Log files
 *.log
+uploads/
+backend/uploads/
 
 # Vendor tools
 .tools/

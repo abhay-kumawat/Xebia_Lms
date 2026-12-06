@@ -16,4 +16,7 @@ public interface IssuedCertificateRepository extends JpaRepository<IssuedCertifi
     List<IssuedCertificateEntity> findAllByOrderByIssuedAtDesc();
     long countByStatus(CertificateStatus status);
     boolean existsByAttemptIdAndStatus(Long attemptId, CertificateStatus status);
+    Optional<IssuedCertificateEntity> findFirstByCourseIdAndStudentIdAndCertificateTypeAndStatus(
+            Long courseId, Long studentId, String certificateType, CertificateStatus status);
+    List<IssuedCertificateEntity> findByCourseId(Long courseId);
 }

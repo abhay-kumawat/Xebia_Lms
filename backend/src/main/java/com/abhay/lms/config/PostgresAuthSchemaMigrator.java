@@ -97,6 +97,7 @@ public class PostgresAuthSchemaMigrator implements BeanPostProcessor {
             }
             System.out.println("[PostgresAuthSchemaMigrator] Verified/migrated users table columns cleanly.");
             migrateQuizzesTables(conn);
+            migrateCourseBuilderTables(conn);
         } catch (Exception e) {
             System.err.println("[PostgresAuthSchemaMigrator] Pre-migration warning: " + e.getMessage());
         }
@@ -138,6 +139,54 @@ public class PostgresAuthSchemaMigrator implements BeanPostProcessor {
             }
         } catch (Exception e) {
             System.err.println("[PostgresAuthSchemaMigrator] Quizzes table pre-migration warning: " + e.getMessage());
+        }
+    }
+
+    private void migrateCourseBuilderTables(Connection conn) {
+        try (Statement st = conn.createStatement()) {
+            if (tableExists(conn, "courses")) {
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS creator_id BIGINT");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS creator_email VARCHAR(255)");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS instructor_name VARCHAR(200)");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS course_status VARCHAR(32) NOT NULL DEFAULT 'DRAFT'");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS visibility VARCHAR(24) NOT NULL DEFAULT 'PUBLIC'");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS enrollment_mode VARCHAR(24) NOT NULL DEFAULT 'OPEN'");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS start_date TIMESTAMP");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS end_date TIMESTAMP");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS enrollment_limit INTEGER");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS certificate_enabled BOOLEAN NOT NULL DEFAULT TRUE");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS certificate_template_id BIGINT");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS completion_criteria VARCHAR(32) NOT NULL DEFAULT 'ALL_LESSONS'");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS min_completion_percent INTEGER NOT NULL DEFAULT 100");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS scheduled_publish_at TIMESTAMP");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS published_at TIMESTAMP");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS archived_at TIMESTAMP");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS approved_by_id BIGINT");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS approved_at TIMESTAMP");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS rejection_reason TEXT");
+                st.execute("ALTER TABLE courses ADD COLUMN IF NOT EXISTS version_number INTEGER NOT NULL DEFAULT 1");
+
+                // Preserve visibility of existing published courses
+                st.execute("UPDATE courses SET course_status = 'PUBLISHED' WHERE is_published = TRUE AND course_status = 'DRAFT'");
+            }
+            if (tableExists(conn, "assessment_policies")) {
+                st.execute("ALTER TABLE assessment_policies ADD COLUMN IF NOT EXISTS require_admin_approval_for_course BOOLEAN NOT NULL DEFAULT FALSE");
+            }
+            if (tableExists(conn, "issued_certificates")) {
+                st.execute("ALTER TABLE issued_certificates ADD COLUMN IF NOT EXISTS course_id BIGINT");
+                st.execute("ALTER TABLE issued_certificates ADD COLUMN IF NOT EXISTS certificate_type VARCHAR(32) NOT NULL DEFAULT 'QUIZ'");
+                for (String nullableCol : List.of("attempt_id", "result_id", "quiz_id")) {
+                    if (columnExists(conn, "issued_certificates", nullableCol)) {
+                        st.execute("ALTER TABLE issued_certificates ALTER COLUMN \"" + nullableCol + "\" DROP NOT NULL");
+                    }
+                }
+            }
+            if (tableExists(conn, "lms_notifications")) {
+                st.execute("ALTER TABLE lms_notifications DROP CONSTRAINT IF EXISTS lms_notifications_type_check");
+                st.execute("ALTER TABLE lms_notifications ALTER COLUMN type TYPE VARCHAR(40)");
+            }
+        } catch (Exception e) {
+            System.err.println("[PostgresAuthSchemaMigrator] Course builder pre-migration warning: " + e.getMessage());
         }
     }
 
