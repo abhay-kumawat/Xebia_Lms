@@ -69,7 +69,7 @@ export function Providers({ children }) {
 
   return (
     <AuthConfigContext.Provider value={authConfig}>
-      <GoogleOAuthProvider clientId={providerClientId}>
+      <GoogleOAuthProvider key={providerClientId} clientId={providerClientId}>
         <QueryClientProvider client={queryClient}>
           <ThemeProvider>
             <ToastProvider>
