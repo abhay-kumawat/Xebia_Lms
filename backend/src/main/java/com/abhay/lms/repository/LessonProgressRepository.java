@@ -11,5 +11,6 @@ import java.util.Optional;
 public interface LessonProgressRepository extends JpaRepository<LessonProgressEntity, Long> {
     Optional<LessonProgressEntity> findByCourseIdAndStudentIdAndLessonId(Long courseId, Long studentId, Long lessonId);
     List<LessonProgressEntity> findByCourseIdAndStudentId(Long courseId, Long studentId);
+    List<LessonProgressEntity> findByStudentId(Long studentId);
     long countByCourseIdAndStudentIdAndCompletedTrue(Long courseId, Long studentId);
 }

@@ -1,10 +1,11 @@
 import React from 'react';
-import { BookOpen, Tag, LayoutDashboard, Users, Award } from 'lucide-react';
+import { BookOpen, Tag, LayoutDashboard, Users, Award, BrainCircuit } from 'lucide-react';
 import PortalSidebar from './PortalSidebar';
 import { useAuth } from '@/hooks/useAuth';
 
 const NAV_ITEMS = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/intelligence', label: 'Intelligence Hub', icon: BrainCircuit },
   { href: '/admin/users', label: 'Users & Access', icon: Users },
   { href: '/admin/courses', label: 'Course Governance', icon: BookOpen },
   { href: '/admin/assessments', label: 'Assessments & Certs', icon: Award },

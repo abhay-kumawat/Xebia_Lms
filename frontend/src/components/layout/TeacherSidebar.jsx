@@ -1,12 +1,13 @@
 import React from 'react';
 import {
-  BookOpen, LayoutDashboard, Users, ClipboardList, BarChart2, FileCheck2
+  BookOpen, LayoutDashboard, Users, ClipboardList, BarChart2, FileCheck2, BrainCircuit
 } from 'lucide-react';
 import PortalSidebar from './PortalSidebar';
 import { useTeacherAuth } from '@/hooks/useTeacherAuth';
 
 const TEACHER_NAV_ITEMS = [
   { href: '/teacher/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/teacher/intelligence', label: 'Intelligence Hub', icon: BrainCircuit },
   {
     href: '/teacher/courses',
     label: 'Course Management',

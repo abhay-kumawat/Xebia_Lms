@@ -14,6 +14,7 @@ import CategoryForm from '@/pages/admin/CategoryForm';
 import MediaLibrary from '@/pages/admin/MediaLibrary';
 import CourseManagement from '@/pages/admin/CourseManagement';
 import AdminCourseManagement from '@/pages/admin/AdminCourseManagement';
+import AdminIntelligencePage from '@/pages/admin/AdminIntelligencePage';
 import CourseForm from '@/pages/admin/CourseForm';
 import CourseBuilder from '@/pages/admin/CourseBuilder';
 
@@ -23,6 +24,7 @@ import StudentCoursesPage from '@/pages/student/StudentCoursesPage';
 import StudentCourseCatalogPage from '@/pages/student/StudentCourseCatalogPage';
 import StudentCourseDetailsPage from '@/pages/student/StudentCourseDetailsPage';
 import StudentLearningPlayerPage from '@/pages/student/StudentLearningPlayerPage';
+import StudentIntelligencePage from '@/pages/student/StudentIntelligencePage';
 import StudentAssignmentsPage from '@/pages/student/StudentAssignmentsPage';
 import StudentAssessmentsPage from '@/pages/student/StudentAssessmentsPage';
 import StudentProgressPage from '@/pages/student/StudentProgressPage';
@@ -78,6 +80,7 @@ import TeacherCoursesPage from '@/pages/teacher/TeacherCoursesPage';
 import TeacherCourseWizard from '@/pages/teacher/TeacherCourseWizard';
 import TeacherCourseAnalyticsPage from '@/pages/teacher/TeacherCourseAnalyticsPage';
 import TeacherCourseEnrollmentsPage from '@/pages/teacher/TeacherCourseEnrollmentsPage';
+import TeacherIntelligencePage from '@/pages/teacher/TeacherIntelligencePage';
 
 function RouteTitle({ title, children }) {
   React.useEffect(() => {
@@ -191,6 +194,12 @@ export default function App() {
                   <Route path="dashboard" element={
                     <RouteTitle title="Student Dashboard">
                       <StudentPortal />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="intelligence" element={
+                    <RouteTitle title="Learning Intelligence & Skill Passport">
+                      <StudentIntelligencePage />
                     </RouteTitle>
                   } />
 
@@ -316,6 +325,12 @@ export default function App() {
                       <TeacherDashboard />
                     </RouteTitle>
                   } />
+
+                  <Route path="intelligence" element={
+                    <RouteTitle title="Teacher Learning Intelligence">
+                      <TeacherIntelligencePage />
+                    </RouteTitle>
+                  } />
                   
                   <Route path="students" element={
                     <RouteTitle title="Student Tracker">
@@ -435,6 +450,12 @@ export default function App() {
                   <Route path="/admin/dashboard" element={
                     <RouteTitle title="Dashboard">
                       <Dashboard />
+                    </RouteTitle>
+                  } />
+
+                  <Route path="/admin/intelligence" element={
+                    <RouteTitle title="Platform Learning Intelligence">
+                      <AdminIntelligencePage />
                     </RouteTitle>
                   } />
 
