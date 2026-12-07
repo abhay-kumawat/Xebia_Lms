@@ -40,6 +40,7 @@ public class StatusController {
             status.put("redis", "failed: " + e.getMessage());
         }
 
+        status.put("hubBuild", "learning-hub-v1");
         return ResponseEntity.ok(status);
     }
 }

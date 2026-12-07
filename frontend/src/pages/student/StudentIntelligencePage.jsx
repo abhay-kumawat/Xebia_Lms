@@ -63,6 +63,7 @@ export default function StudentIntelligencePage() {
   const [timelineData, setTimelineData] = useState(null);
   const [eventFilter, setEventFilter] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const { showToast } = useToast();
 
@@ -71,7 +72,9 @@ export default function StudentIntelligencePage() {
     setSearchParams({ tab: key });
   };
 
-  useEffect(() => {
+  const fetchOverview = () => {
+    setLoading(true);
+    setLoadError('');
     Promise.all([
       hubService.getStudentOverview(),
       intelligenceService.getStudentSkillPassport(),
@@ -80,8 +83,16 @@ export default function StudentIntelligencePage() {
         setHubOverview(ov);
         setPassport(sp);
       })
-      .catch((err) => showToast(err?.response?.data?.message || 'Failed to load Learning Intelligence Hub', 'error'))
+      .catch((err) => {
+        const msg = err?.response?.data?.message || 'Failed to load Learning Intelligence Hub';
+        setLoadError(msg);
+        showToast(msg, 'error');
+      })
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    fetchOverview();
   }, []);
 
   useEffect(() => {
@@ -194,6 +205,20 @@ export default function StudentIntelligencePage() {
       </div>
 
       {/* MODULE 1: LEARNING INTELLIGENCE DASHBOARD */}
+      {tab === 'overview' && loadError && !hubOverview && (
+        <div className="mt-6 rounded-2xl border border-red-200 bg-white p-6 shadow-sm dark:border-red-900/50 dark:bg-slate-900">
+          <h3 className="font-display text-base font-extrabold text-red-600 dark:text-red-400">
+            Unable to Connect to Learning Intelligence Hub API
+          </h3>
+          <p className="mt-1 text-xs text-[#555555] dark:text-slate-400">
+            {loadError}. If you just pushed an update, Render may still be deploying or warming up the backend service.
+          </p>
+          <Button size="sm" onClick={fetchOverview} className="mt-4 bg-[#86198F] text-white hover:bg-[#701478]">
+            Retry Connection
+          </Button>
+        </div>
+      )}
+
       {tab === 'overview' && hubOverview && core && (
         <div className="mt-6 space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
