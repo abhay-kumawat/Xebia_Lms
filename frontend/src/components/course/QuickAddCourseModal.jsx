@@ -13,6 +13,9 @@ export function getYoutubeEmbed(url) {
 export default function QuickAddCourseModal({ open, onClose, onCreated }) {
   const [categories, setCategories] = useState([]);
   const [saving, setSaving] = useState(false);
+  const [addingCat, setAddingCat] = useState(false);
+  const [newCatName, setNewCatName] = useState('');
+  const [savingCat, setSavingCat] = useState(false);
   const [form, setForm] = useState({
     title: '',
     categoryId: '',
@@ -43,6 +46,31 @@ export default function QuickAddCourseModal({ open, onClose, onCreated }) {
   if (!open) return null;
 
   const embedUrl = getYoutubeEmbed(form.youtubeVideoUrl);
+
+  const handleQuickAddCategory = async () => {
+    const trimmed = newCatName.trim();
+    if (!trimmed) return;
+    setSavingCat(true);
+    try {
+      const created = await coursePlatformService.createCategory({
+        name: trimmed,
+        color: '#86198F',
+        description: `${trimmed} subject track`,
+        isActive: true,
+      });
+      if (created?.id) {
+        setCategories((prev) => [...prev, created]);
+        setForm((prev) => ({ ...prev, categoryId: String(created.id) }));
+      }
+      setNewCatName('');
+      setAddingCat(false);
+      showToast(`Category "${trimmed}" added!`, 'success');
+    } catch (err) {
+      showToast(err?.response?.data?.message || 'Failed to add category', 'error');
+    } finally {
+      setSavingCat(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -146,17 +174,47 @@ export default function QuickAddCourseModal({ open, onClose, onCreated }) {
               />
             </div>
             <div>
-              <label className="font-bold text-[#171717] dark:text-slate-200">Subject / Category *</label>
+              <div className="flex items-center justify-between">
+                <label className="font-bold text-[#171717] dark:text-slate-200">Subject / Category *</label>
+                <button
+                  type="button"
+                  onClick={() => setAddingCat((v) => !v)}
+                  className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[#86198F] hover:text-[#FF6B00] cursor-pointer"
+                >
+                  <Plus className="h-3 w-3" /> {addingCat ? 'Cancel' : 'Add Category'}
+                </button>
+              </div>
               <select
                 required
                 value={form.categoryId}
                 onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
                 className="mt-1 w-full rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-3 py-2 outline-none dark:border-slate-700 dark:bg-slate-800"
               >
+                {categories.length === 0 && <option value="">No categories — add one</option>}
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>{cat.name}</option>
                 ))}
               </select>
+              {addingCat && (
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    value={newCatName}
+                    onChange={(e) => setNewCatName(e.target.value)}
+                    placeholder="Category name..."
+                    className="flex-1 rounded-lg border border-[#86198F]/40 bg-white px-2.5 py-1.5 text-xs outline-none dark:border-slate-700 dark:bg-slate-800"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={savingCat || !newCatName.trim()}
+                    onClick={handleQuickAddCategory}
+                    className="bg-[#86198F] text-white text-[11px]"
+                  >
+                    {savingCat ? '...' : 'Save'}
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
 

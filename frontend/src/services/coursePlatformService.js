@@ -9,6 +9,11 @@ export const coursePlatformService = {
     return unwrap(res) || [];
   },
 
+  createCategory: async (payload) => {
+    const res = await api.post('/categories', payload);
+    return unwrap(res);
+  },
+
   uploadMedia: async (file, category = 'course', onProgress) => {
     const formData = new FormData();
     formData.append('file', file);

@@ -155,6 +155,39 @@ export default function TeacherCourseWizard() {
   const [scheduleAt, setScheduleAt] = useState('');
   const [studentPreviewOpen, setStudentPreviewOpen] = useState(false);
 
+  // Inline Quick Category Creation
+  const [addingCategory, setAddingCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [creatingCategory, setCreatingCategory] = useState(false);
+
+  const handleQuickCreateCategory = async () => {
+    const trimmed = newCategoryName.trim();
+    if (!trimmed) return;
+    setCreatingCategory(true);
+    try {
+      const created = await coursePlatformService.createCategory({
+        name: trimmed,
+        color: '#86198F',
+        description: `${trimmed} subject track`,
+        isActive: true,
+      });
+      if (created?.id) {
+        setCategories((prev) => [...prev, created]);
+        setForm((prev) => ({ ...prev, categoryId: String(created.id) }));
+      } else {
+        const refreshed = await coursePlatformService.listCategories();
+        setCategories(refreshed || []);
+      }
+      setNewCategoryName('');
+      setAddingCategory(false);
+      showToast(`Category "${trimmed}" added!`, 'success');
+    } catch (err) {
+      showToast(err?.response?.data?.message || 'Failed to create category', 'error');
+    } finally {
+      setCreatingCategory(false);
+    }
+  };
+
   const hydrateCourseDetail = (detail) => {
     if (!detail) return;
     const s = detail.summary;
@@ -224,8 +257,8 @@ export default function TeacherCourseWizard() {
       try {
         const [cats, quizzes, tpls] = await Promise.all([
           coursePlatformService.listCategories(),
-          assessmentPlatformService.getTeacherQuizzes().catch(() => []),
-          assessmentPlatformService.getTeacherTemplates?.().catch(() => []) || Promise.resolve([]),
+          (assessmentPlatformService.teacherListQuizzes ? assessmentPlatformService.teacherListQuizzes() : Promise.resolve([])).catch(() => []),
+          (assessmentPlatformService.adminListTemplates ? assessmentPlatformService.adminListTemplates() : Promise.resolve([])).catch(() => []),
         ]);
         setCategories(cats || []);
         setTeacherQuizzes(quizzes || []);
@@ -714,17 +747,47 @@ export default function TeacherCourseWizard() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase text-[#555555]">Course Category *</label>
+                <div className="mb-1.5 flex items-center justify-between">
+                  <label className="block text-xs font-bold uppercase text-[#555555]">Course Category *</label>
+                  <button
+                    type="button"
+                    onClick={() => setAddingCategory((v) => !v)}
+                    className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#86198F] hover:text-[#FF6B00] cursor-pointer"
+                  >
+                    <Plus className="h-3 w-3" />
+                    {addingCategory ? 'Cancel' : 'Add Category'}
+                  </button>
+                </div>
                 <select
                   value={form.categoryId}
                   onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
                   className="w-full rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-4 py-2.5 text-sm font-semibold outline-none focus:border-[#86198F] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 >
-                  <option value="">Select category</option>
+                  <option value="">{categories.length === 0 ? 'No categories yet — click + Add Category' : 'Select category'}</option>
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
                 </select>
+                {addingCategory && (
+                  <div className="mt-2 flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={newCategoryName}
+                      onChange={(e) => setNewCategoryName(e.target.value)}
+                      placeholder="New category / subject name..."
+                      className="flex-1 rounded-xl border border-[#86198F]/40 bg-white px-3 py-2 text-xs font-semibold outline-none focus:border-[#86198F] dark:border-slate-700 dark:bg-slate-800"
+                    />
+                    <Button
+                      type="button"
+                      size="sm"
+                      disabled={creatingCategory || !newCategoryName.trim()}
+                      onClick={handleQuickCreateCategory}
+                      className="bg-[#86198F] text-white text-xs"
+                    >
+                      {creatingCategory ? 'Adding...' : 'Save'}
+                    </Button>
+                  </div>
+                )}
               </div>
 
               <div>
