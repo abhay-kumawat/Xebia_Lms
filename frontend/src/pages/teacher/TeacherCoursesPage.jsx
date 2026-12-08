@@ -2,11 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Plus, Search, BookOpen, Layers, Users, BarChart3, Edit3, Archive, Trash2,
-  Eye, CheckCircle2, Clock, FileText, Globe, Lock, Sparkles
+  Eye, CheckCircle2, Clock, FileText, Globe, Lock, Sparkles, Youtube
 } from 'lucide-react';
 import { coursePlatformService } from '@/services/coursePlatformService';
 import { useToast } from '@/hooks/useToast';
 import Button from '@/components/ui/Button';
+import QuickAddCourseModal from '@/components/course/QuickAddCourseModal';
 
 const STATUS_BADGE = {
   DRAFT: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
@@ -31,6 +32,7 @@ export default function TeacherCoursesPage() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -117,6 +119,14 @@ export default function TeacherCoursesPage() {
             </Button>
           </Link>
           <Button
+            variant="outline"
+            onClick={() => setQuickAddOpen(true)}
+            className="gap-2 border-[#FF6B00] text-[#FF6B00] hover:bg-orange-50"
+          >
+            <Youtube className="h-4 w-4" />
+            Quick Add Course (YT)
+          </Button>
+          <Button
             onClick={() => navigate('/teacher/courses/new')}
             className="gap-2 bg-[#86198F] text-white hover:bg-[#701478] shadow-md"
           >
@@ -125,6 +135,12 @@ export default function TeacherCoursesPage() {
           </Button>
         </div>
       </div>
+
+      <QuickAddCourseModal
+        open={quickAddOpen}
+        onClose={() => setQuickAddOpen(false)}
+        onCreated={loadCourses}
+      />
 
       {/* Filter & Search Bar */}
       <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between dark:border-slate-800 dark:bg-slate-900">

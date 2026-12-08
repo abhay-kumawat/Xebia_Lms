@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  ArrowLeft, BookOpen, Clock, Layers, PlayCircle, CheckCircle2, User, Award, HelpCircle, Lock
+  ArrowLeft, BookOpen, Clock, Layers, PlayCircle, User, Award, HelpCircle, Lock, Youtube
 } from 'lucide-react';
+import { getYoutubeEmbed } from '@/components/course/QuickAddCourseModal';
 import { coursePlatformService } from '@/services/coursePlatformService';
 import { useToast } from '@/hooks/useToast';
 import Button from '@/components/ui/Button';
@@ -145,6 +146,26 @@ export default function StudentCourseDetailsPage() {
           </div>
         </div>
       </div>
+
+      {/* Course Intro YouTube Video */}
+      {s.youtubeVideoUrl && getYoutubeEmbed(s.youtubeVideoUrl) && (
+        <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-2 mb-3">
+            <Youtube className="h-5 w-5 text-red-600" />
+            <h2 className="font-display text-base font-extrabold text-[#171717] dark:text-white">
+              Course Introduction &amp; Video Lecture Preview
+            </h2>
+          </div>
+          <div className="aspect-video max-h-[420px] w-full overflow-hidden rounded-2xl bg-black">
+            <iframe
+              src={getYoutubeEmbed(s.youtubeVideoUrl)}
+              title={`${s.title} YouTube Preview`}
+              className="h-full w-full"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
 
       {/* Outcomes, Prerequisites, Target Audience */}
       {(detail.learningOutcomes || detail.prerequisites || detail.targetAudience) && (

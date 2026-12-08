@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Search, Filter, BookOpen, Clock, Layers, User, ArrowRight, CheckCircle2, PlayCircle, Lock, Sparkles
+  Search, Filter, BookOpen, Clock, Layers, User, PlayCircle, Sparkles, Youtube, Plus, X
 } from 'lucide-react';
 import { coursePlatformService } from '@/services/coursePlatformService';
+import { readPortalSession } from '@/utils/authStorage';
 import { useToast } from '@/hooks/useToast';
 import Button from '@/components/ui/Button';
+import QuickAddCourseModal, { getYoutubeEmbed } from '@/components/course/QuickAddCourseModal';
 
 export default function StudentCourseCatalogPage() {
   const [courses, setCourses] = useState([]);
@@ -15,8 +17,17 @@ export default function StudentCourseCatalogPage() {
   const [categoryId, setCategoryId] = useState('');
   const [level, setLevel] = useState('ALL');
   const [enrollingId, setEnrollingId] = useState(null);
+  const [previewCourse, setPreviewCourse] = useState(null);
+  const [addCourseOpen, setAddCourseOpen] = useState(false);
   const { showToast } = useToast();
   const navigate = useNavigate();
+
+  const canAddCourses = useMemo(() => {
+    const t = readPortalSession('TEACHER')?.user?.role;
+    const a = readPortalSession('ADMIN')?.user?.role;
+    const s = readPortalSession('STUDENT')?.user?.role;
+    return [t, a, s].some((r) => r === 'TEACHER' || r === 'ADMIN');
+  }, []);
 
   const loadCatalog = async () => {
     setLoading(true);
@@ -38,6 +49,16 @@ export default function StudentCourseCatalogPage() {
     loadCatalog();
   }, []);
 
+  const subjectCounts = useMemo(() => {
+    const map = {};
+    courses.forEach((c) => {
+      if (c.categoryId != null) {
+        map[String(c.categoryId)] = (map[String(c.categoryId)] || 0) + 1;
+      }
+    });
+    return map;
+  }, [courses]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return courses.filter((c) => {
@@ -47,7 +68,8 @@ export default function StudentCourseCatalogPage() {
         c.shortDescription?.toLowerCase().includes(q) ||
         c.description?.toLowerCase().includes(q) ||
         c.instructorName?.toLowerCase().includes(q) ||
-        c.categoryName?.toLowerCase().includes(q);
+        c.categoryName?.toLowerCase().includes(q) ||
+        c.primaryKeyword?.toLowerCase().includes(q);
       const matchCat = !categoryId || String(c.categoryId) === String(categoryId);
       const matchLevel = level === 'ALL' || (c.level && c.level.toLowerCase() === level.toLowerCase());
       return matchSearch && matchCat && matchLevel;
@@ -83,18 +105,30 @@ export default function StudentCourseCatalogPage() {
             Xebia Academy Catalog
           </span>
           <h1 className="mt-2 font-display text-2xl font-extrabold text-[#171717] dark:text-white">
-            Explore Courses
+            Explore Courses &amp; Subjects
           </h1>
           <p className="mt-1 text-sm text-[#555555] dark:text-slate-400">
-            Browse published instructor-led and self-paced courses, enroll in one click, and earn verified certificates.
+            Browse subjects, preview YouTube video lectures, enroll in one click, and earn verified certificates.
           </p>
         </div>
-        <Link to="/student/courses">
-          <Button variant="secondary" className="gap-2">
-            <BookOpen className="h-4 w-4 text-[#86198F]" />
-            Go to My Courses
-          </Button>
-        </Link>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {canAddCourses && (
+            <Button
+              onClick={() => setAddCourseOpen(true)}
+              className="gap-1.5 bg-[#86198F] text-white hover:bg-[#701478]"
+            >
+              <Plus className="h-4 w-4" />
+              Add Course (with YT Video)
+            </Button>
+          )}
+          <Link to="/student/courses">
+            <Button variant="secondary" className="gap-2">
+              <BookOpen className="h-4 w-4 text-[#86198F]" />
+              Go to My Courses
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Filters */}
@@ -105,7 +139,7 @@ export default function StudentCourseCatalogPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search courses, skills, or instructors..."
+            placeholder="Search courses, subjects, skills, or instructors..."
             className="w-full rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] py-2.5 pl-10 pr-4 text-xs font-semibold outline-none focus:border-[#86198F] focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           />
         </div>
@@ -118,7 +152,7 @@ export default function StudentCourseCatalogPage() {
               onChange={(e) => setCategoryId(e.target.value)}
               className="bg-transparent outline-none cursor-pointer dark:text-white"
             >
-              <option value="">All Categories</option>
+              <option value="">All Subjects</option>
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>{cat.name}</option>
               ))}
@@ -138,6 +172,41 @@ export default function StudentCourseCatalogPage() {
         </div>
       </div>
 
+      {/* Subject Pills Strip */}
+      {categories.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCategoryId('')}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+              !categoryId
+                ? 'bg-[#86198F] text-white shadow-sm'
+                : 'border border-[#E5E7EB] bg-white text-[#555555] hover:border-[#86198F]/40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+            }`}
+          >
+            All Subjects ({courses.length})
+          </button>
+          {categories.map((cat) => {
+            const active = String(categoryId) === String(cat.id);
+            const cnt = subjectCounts[String(cat.id)] || 0;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCategoryId(active ? '' : String(cat.id))}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#86198F] text-white shadow-sm'
+                    : 'border border-[#E5E7EB] bg-white text-[#555555] hover:border-[#86198F]/40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+                }`}
+              >
+                {cat.name} ({cnt})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Catalog Grid */}
       {loading ? (
         <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -150,7 +219,7 @@ export default function StudentCourseCatalogPage() {
           <BookOpen className="mx-auto h-10 w-10 text-[#86198F]" />
           <h3 className="mt-3 text-base font-extrabold">No matching courses available</h3>
           <p className="mt-1 text-xs text-[#555555] dark:text-slate-400">
-            Try clearing your search or category filter.
+            Try clearing your search or subject filter.
           </p>
         </div>
       ) : (
@@ -158,6 +227,7 @@ export default function StudentCourseCatalogPage() {
           {filtered.map((course) => {
             const isEnrolled = course.myEnrollmentStatus === 'ENROLLED' || course.myEnrollmentStatus === 'COMPLETED';
             const isPending = course.myEnrollmentStatus === 'PENDING';
+            const hasYt = Boolean(course.youtubeVideoUrl || course.hasYoutubeVideo);
             return (
               <article
                 key={course.id}
@@ -176,7 +246,7 @@ export default function StudentCourseCatalogPage() {
                     <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#86198F] shadow-sm">
                       {course.categoryName || 'General'}
                     </span>
-                    {course.myEnrollmentStatus && (
+                    {course.myEnrollmentStatus ? (
                       <span className={`absolute top-3 right-3 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
                         course.myEnrollmentStatus === 'COMPLETED' ? 'bg-emerald-600 text-white' :
                         course.myEnrollmentStatus === 'ENROLLED' ? 'bg-[#86198F] text-white' :
@@ -184,13 +254,35 @@ export default function StudentCourseCatalogPage() {
                       }`}>
                         {course.myEnrollmentStatus}
                       </span>
+                    ) : hasYt ? (
+                      <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-sm">
+                        <Youtube className="h-3 w-3" /> YT Video
+                      </span>
+                    ) : null}
+
+                    {course.youtubeVideoUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewCourse(course)}
+                        className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-black/75 px-2.5 py-1 text-[10px] font-bold text-white hover:bg-red-600 transition-colors cursor-pointer"
+                      >
+                        <Youtube className="h-3.5 w-3.5 text-red-400" />
+                        Watch Preview
+                      </button>
                     )}
                   </div>
 
                   <div className="p-5 space-y-3">
-                    <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#171717] dark:text-white">
-                      {course.title}
-                    </h3>
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="line-clamp-1 font-display text-base font-extrabold text-[#171717] dark:text-white">
+                        {course.title}
+                      </h3>
+                      {course.primaryKeyword && (
+                        <span className="shrink-0 rounded-md bg-purple-50 px-2 py-0.5 text-[10px] font-extrabold text-[#86198F] dark:bg-purple-950/40 dark:text-purple-300">
+                          {course.primaryKeyword}
+                        </span>
+                      )}
+                    </div>
                     <p className="line-clamp-2 text-xs text-[#555555] dark:text-slate-400">
                       {course.shortDescription || course.description || 'Structured LMS curriculum with assessments and certificate.'}
                     </p>
@@ -202,7 +294,7 @@ export default function StudentCourseCatalogPage() {
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Layers className="h-3.5 w-3.5 text-[#FF6B00]" />
-                        {course.moduleCount ?? 0} Modules
+                        {course.moduleCount ?? 0} Modules · {course.lessonCount ?? 0} Lessons
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5 text-[#86198F]" />
@@ -259,6 +351,54 @@ export default function StudentCourseCatalogPage() {
           })}
         </div>
       )}
+
+      {/* YouTube Preview Modal */}
+      {previewCourse && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-2xl rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between pb-3">
+              <div>
+                <p className="text-[11px] font-extrabold uppercase text-[#86198F]">{previewCourse.categoryName}</p>
+                <h3 className="font-display text-base font-extrabold text-[#171717] dark:text-white">
+                  {previewCourse.title} — YouTube Preview
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewCourse(null)}
+                className="rounded-lg p-1.5 text-[#555555] hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            {getYoutubeEmbed(previewCourse.youtubeVideoUrl) ? (
+              <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
+                <iframe
+                  src={getYoutubeEmbed(previewCourse.youtubeVideoUrl)}
+                  title={previewCourse.title}
+                  className="h-full w-full"
+                  allowFullScreen
+                />
+              </div>
+            ) : (
+              <a
+                href={previewCourse.youtubeVideoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="block rounded-xl bg-[#F8F9FC] p-4 text-xs font-bold text-[#86198F] underline"
+              >
+                Watch on YouTube: {previewCourse.youtubeVideoUrl}
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+
+      <QuickAddCourseModal
+        open={addCourseOpen}
+        onClose={() => setAddCourseOpen(false)}
+        onCreated={loadCatalog}
+      />
     </div>
   );
 }

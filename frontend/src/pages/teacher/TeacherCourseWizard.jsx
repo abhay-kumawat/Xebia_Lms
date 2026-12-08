@@ -74,6 +74,8 @@ export default function TeacherCourseWizard() {
     shortDescription: '',
     description: '',
     categoryId: '',
+    primaryKeyword: '',
+    youtubeVideoUrl: '',
     thumbnail: '',
     level: 'Intermediate',
     language: 'English',
@@ -167,6 +169,8 @@ export default function TeacherCourseWizard() {
       shortDescription: s.shortDescription || '',
       description: s.description || '',
       categoryId: s.categoryId ? String(s.categoryId) : prev.categoryId,
+      primaryKeyword: s.primaryKeyword || '',
+      youtubeVideoUrl: s.youtubeVideoUrl || '',
       thumbnail: s.thumbnail || '',
       level: s.level || 'Intermediate',
       language: s.language || 'English',
@@ -253,6 +257,8 @@ export default function TeacherCourseWizard() {
     shortDescription: form.shortDescription,
     description: form.description,
     categoryId: Number(form.categoryId),
+    primaryKeyword: form.primaryKeyword || null,
+    youtubeVideoUrl: form.youtubeVideoUrl || null,
     thumbnail: form.thumbnail || null,
     level: form.level,
     language: form.language,
@@ -786,6 +792,28 @@ export default function TeacherCourseWizard() {
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Comprehensive course overview and syllabus summary"
                   className="w-full rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] p-4 text-sm font-medium outline-none focus:border-[#86198F] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-bold uppercase text-[#555555]">Subject / Specialization Tag</label>
+                <input
+                  type="text"
+                  value={form.primaryKeyword}
+                  onChange={(e) => setForm({ ...form, primaryKeyword: e.target.value })}
+                  placeholder="e.g., Spring Boot, Kubernetes, RAG"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-4 py-2.5 text-sm font-semibold outline-none focus:border-[#86198F] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-bold uppercase text-[#555555]">Course Intro YouTube Video URL</label>
+                <input
+                  type="url"
+                  value={form.youtubeVideoUrl}
+                  onChange={(e) => setForm({ ...form, youtubeVideoUrl: e.target.value })}
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-[#F8F9FC] px-4 py-2.5 text-sm font-semibold outline-none focus:border-[#86198F] dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
 

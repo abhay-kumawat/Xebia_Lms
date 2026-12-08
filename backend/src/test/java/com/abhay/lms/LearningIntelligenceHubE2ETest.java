@@ -387,7 +387,7 @@ class LearningIntelligenceHubE2ETest {
                         .header("Authorization", "Bearer " + studentToken)
                         .contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.coursesSeeded").value(4))
+                .andExpect(jsonPath("$.data.coursesSeeded").value(6))
                 .andExpect(jsonPath("$.data.challengesSeeded").value(4));
 
         mockMvc.perform(post("/api/student/hub/seed-demo")

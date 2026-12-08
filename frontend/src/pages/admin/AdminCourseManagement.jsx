@@ -2,11 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   BookOpen, CheckCircle2, XCircle, Archive, ShieldCheck, Users, Tag,
-  BarChart3, Search, Power, Eye, Trash2, Plus
+  BarChart3, Search, Power, Eye, Trash2, Plus, Youtube
 } from 'lucide-react';
 import { coursePlatformService } from '@/services/coursePlatformService';
 import { useToast } from '@/hooks/useToast';
 import Button from '@/components/ui/Button';
+import QuickAddCourseModal from '@/components/course/QuickAddCourseModal';
 
 export default function AdminCourseManagement() {
   const [overview, setOverview] = useState(null);
@@ -18,6 +19,7 @@ export default function AdminCourseManagement() {
   const [rejectReason, setRejectReason] = useState('');
   const [enrollmentCourse, setEnrollmentCourse] = useState(null);
   const [enrollments, setEnrollments] = useState([]);
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
   const { showToast } = useToast();
 
   const load = async () => {
@@ -160,6 +162,14 @@ export default function AdminCourseManagement() {
               Manage Categories
             </Button>
           </Link>
+          <Button
+            variant="outline"
+            onClick={() => setQuickAddOpen(true)}
+            className="gap-1.5 border-[#FF6B00] text-[#FF6B00] hover:bg-orange-50 text-xs"
+          >
+            <Youtube className="h-3.5 w-3.5" />
+            Quick Add Course (YT)
+          </Button>
           <Link to="/admin/courses/new">
             <Button className="gap-1.5 bg-[#86198F] text-white hover:bg-[#701478] text-xs">
               <Plus className="h-3.5 w-3.5" />
@@ -168,6 +178,12 @@ export default function AdminCourseManagement() {
           </Link>
         </div>
       </div>
+
+      <QuickAddCourseModal
+        open={quickAddOpen}
+        onClose={() => setQuickAddOpen(false)}
+        onCreated={load}
+      />
 
       {/* Analytics KPIs */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

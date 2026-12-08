@@ -169,6 +169,10 @@ public class CourseAccessSupport {
                 course.getCategory() != null ? course.getCategory().getName() : "General",
                 course.getThumbnail(),
                 course.getBannerImage(),
+                course.getYoutubeVideoUrl(),
+                course.getPrimaryKeyword(),
+                (course.getYoutubeVideoUrl() != null && !course.getYoutubeVideoUrl().isBlank())
+                        || lessons.stream().anyMatch(l -> l.getLessonType() == LessonType.YOUTUBE),
                 course.getLevel(),
                 course.getLanguage(),
                 course.getDuration(),

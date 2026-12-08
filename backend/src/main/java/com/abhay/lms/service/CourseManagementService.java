@@ -100,6 +100,9 @@ public class CourseManagementService {
                 .category(category)
                 .thumbnail(req.thumbnail())
                 .bannerImage(req.bannerImage())
+                .youtubeVideoUrl(req.youtubeVideoUrl())
+                .previewVideoUrl(req.youtubeVideoUrl())
+                .primaryKeyword(req.primaryKeyword())
                 .level(req.level() != null && !req.level().isBlank() ? req.level() : "Beginner")
                 .language(req.language() != null && !req.language().isBlank() ? req.language() : "English")
                 .duration(req.duration() != null && !req.duration().isBlank() ? req.duration() : "Self-paced")
@@ -148,6 +151,11 @@ public class CourseManagementService {
         course.setCategory(category);
         if (req.thumbnail() != null) course.setThumbnail(req.thumbnail());
         if (req.bannerImage() != null) course.setBannerImage(req.bannerImage());
+        if (req.youtubeVideoUrl() != null) {
+            course.setYoutubeVideoUrl(req.youtubeVideoUrl());
+            course.setPreviewVideoUrl(req.youtubeVideoUrl());
+        }
+        if (req.primaryKeyword() != null) course.setPrimaryKeyword(req.primaryKeyword());
         if (req.level() != null) course.setLevel(req.level());
         if (req.language() != null) course.setLanguage(req.language());
         if (req.duration() != null) course.setDuration(req.duration());

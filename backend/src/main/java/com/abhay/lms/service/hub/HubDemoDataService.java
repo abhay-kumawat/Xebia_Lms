@@ -136,13 +136,15 @@ public class HubDemoDataService {
         UserEntity kabir = ensureUser("kabir.mehta@xebia.com", "Kabir Mehta", Role.STUDENT, PortalType.STUDENT, "student123");
         UserEntity ananya = ensureUser("ananya.patel@xebia.com", "Ananya Patel", Role.STUDENT, PortalType.STUDENT, "student123");
 
-        // Categories
+        // Subjects / Categories
         CategoryEntity springCat = ensureCategory("Enterprise Java & Spring", "#86198F", "Spring Boot microservices, JPA, and REST architecture");
         CategoryEntity aiCat = ensureCategory("Applied AI & LLMs", "#FF6B00", "Generative AI, Retrieval-Augmented Generation, and LLM evaluation");
         CategoryEntity cloudCat = ensureCategory("Cloud & DevOps", "#0EA5E9", "Kubernetes orchestration, Docker containers, and CI/CD delivery");
         CategoryEntity secCat = ensureCategory("Security Engineering", "#EF4444", "Zero-Trust Architecture, OAuth2 PKCE, and JWT hardening");
+        CategoryEntity reactCat = ensureCategory("Frontend & React Engineering", "#10B981", "React 19 UI systems, state management, and performance patterns");
+        CategoryEntity dataCat = ensureCategory("Data Engineering & SQL", "#6366F1", "PostgreSQL indexing, Apache Spark ETL pipelines, and analytics");
 
-        // 4 Published Courses with modules, lessons, and quizzes/assignments
+        // 6 Published Courses with modules, YouTube video lessons, text labs, and quizzes/assignments
         CourseBundle springBundle = ensureCourseBundle(
                 "demo-enterprise-spring-boot",
                 "Enterprise Spring Boot & Microservices",
@@ -152,6 +154,8 @@ public class HubDemoDataService {
                 teacher,
                 "Intermediate",
                 "8h 30m",
+                "https://www.youtube.com/watch?v=9SGDpanrc8U",
+                "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&auto=format&fit=crop&q=80",
                 List.of("Spring Boot Auto-Configuration & Dependency Injection", "Spring Data JPA & Query Optimization", "Idempotent REST API Design"),
                 "Spring Boot Production Architecture Check",
                 CourseAssessmentRole.QUIZ
@@ -166,6 +170,8 @@ public class HubDemoDataService {
                 teacher,
                 "Advanced",
                 "10h 15m",
+                "https://www.youtube.com/watch?v=T-D1OfcDW1M",
+                "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&auto=format&fit=crop&q=80",
                 List.of("Document Chunking & Semantic Grounding", "Prompt Guardrails & Citation Verification", "RAG Evaluation & Socratic Tutoring"),
                 "RAG Grounding & Guardrails Assignment",
                 CourseAssessmentRole.ASSIGNMENT
@@ -180,6 +186,8 @@ public class HubDemoDataService {
                 teacher,
                 "Intermediate",
                 "7h 45m",
+                "https://www.youtube.com/watch?v=X48VuDVv0do",
+                "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=900&auto=format&fit=crop&q=80",
                 List.of("Multi-Stage Docker Containers", "Kubernetes Deployments, Services & Probes", "Canary & Blue-Green CI/CD Rollouts"),
                 "Kubernetes Production Operations Quiz",
                 CourseAssessmentRole.QUIZ
@@ -194,8 +202,42 @@ public class HubDemoDataService {
                 teacher,
                 "Advanced",
                 "6h 20m",
+                "https://www.youtube.com/watch?v=996OiexHze0",
+                "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&auto=format&fit=crop&q=80",
                 List.of("OAuth2 PKCE & Google Identity Verification", "JWT Key Rotation & RBAC Enforcement", "Zero-Trust API Gateway Policies"),
                 "Zero-Trust Security & IAM Assessment",
+                CourseAssessmentRole.QUIZ
+        );
+
+        ensureCourseBundle(
+                "demo-react-enterprise-ui",
+                "React 19 & Enterprise UI Architecture",
+                "Build accessible, responsive LMS and SaaS interfaces with React hooks, Tailwind CSS, and Vite.",
+                "React",
+                reactCat,
+                teacher,
+                "Beginner",
+                "6h 00m",
+                "https://www.youtube.com/watch?v=SqcY0GlETPk",
+                "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=900&auto=format&fit=crop&q=80",
+                List.of("React Component Composition & Hooks", "Enterprise Design Systems with Tailwind CSS", "Client State & Protected Routing"),
+                "React UI Architecture Check",
+                CourseAssessmentRole.QUIZ
+        );
+
+        ensureCourseBundle(
+                "demo-data-engineering-postgresql",
+                "Data Engineering with PostgreSQL & Spark",
+                "Optimize analytical SQL queries, schema indexes, and scalable batch/streaming pipelines.",
+                "PostgreSQL",
+                dataCat,
+                teacher,
+                "Intermediate",
+                "7h 15m",
+                "https://www.youtube.com/watch?v=qw--VYLpxG4",
+                "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&auto=format&fit=crop&q=80",
+                List.of("PostgreSQL B-Tree & Composite Indexing", "Window Functions & Query Execution Plans", "Distributed Pipelines with Apache Spark"),
+                "SQL & Data Pipelines Assessment",
                 CourseAssessmentRole.QUIZ
         );
 
@@ -315,7 +357,7 @@ public class HubDemoDataService {
         }
 
         Map<String, Object> summary = new LinkedHashMap<>();
-        summary.put("coursesSeeded", 4);
+        summary.put("coursesSeeded", 6);
         summary.put("challengesSeeded", 4);
         summary.put("studentsSeeded", seededStudentIds.size());
         return summary;
@@ -704,6 +746,8 @@ public class HubDemoDataService {
             UserEntity teacher,
             String level,
             String duration,
+            String youtubeUrl,
+            String thumbnailUrl,
             List<String> lessonTitles,
             String quizTitle,
             CourseAssessmentRole assessmentRole
@@ -713,10 +757,13 @@ public class HubDemoDataService {
                         .title(title)
                         .slug(slug)
                         .shortDescription(shortDesc)
-                        .description(shortDesc + " Includes hands-on labs, assessments, and Knowledge Graph checkpoints.")
+                        .description(shortDesc + " Includes YouTube architecture walkthroughs, hands-on labs, assessments, and Knowledge Graph checkpoints.")
                         .learningOutcomes("Master " + primarySkill + " architectural patterns and production verification workflows.")
                         .prerequisites("Core programming fundamentals and Git version control.")
                         .primaryKeyword(primarySkill)
+                        .thumbnail(thumbnailUrl)
+                        .youtubeVideoUrl(youtubeUrl)
+                        .previewVideoUrl(youtubeUrl)
                         .level(level)
                         .language("English")
                         .duration(duration)
@@ -733,11 +780,26 @@ public class HubDemoDataService {
                         .completionCriteria(CompletionCriteria.ALL_LESSONS)
                         .build()));
 
+        // Backfill YouTube URL & thumbnail on existing demo courses if absent
+        boolean courseDirty = false;
+        if (course.getYoutubeVideoUrl() == null || course.getYoutubeVideoUrl().isBlank()) {
+            course.setYoutubeVideoUrl(youtubeUrl);
+            course.setPreviewVideoUrl(youtubeUrl);
+            courseDirty = true;
+        }
+        if (course.getThumbnail() == null || course.getThumbnail().isBlank()) {
+            course.setThumbnail(thumbnailUrl);
+            courseDirty = true;
+        }
+        if (courseDirty) {
+            course = courseRepository.save(course);
+        }
+
         List<ModuleEntity> mods = moduleRepository.findByCourseIdOrderByModuleOrderAscIdAsc(course.getId());
         ModuleEntity module = mods.isEmpty()
                 ? moduleRepository.save(ModuleEntity.builder()
                         .title(primarySkill + " Core Architecture")
-                        .description("Core modules and guided labs for " + title)
+                        .description("Core modules, YouTube video sessions, and guided labs for " + title)
                         .moduleOrder(1)
                         .isActive(true)
                         .course(course)
@@ -747,7 +809,21 @@ public class HubDemoDataService {
         List<CourseLessonEntity> lessons = lessonRepository.findByCourseIdOrderByLessonOrderAscIdAsc(course.getId());
         if (lessons.isEmpty()) {
             lessons = new ArrayList<>();
-            for (int i = 0; i < lessonTitles.size(); i++) {
+            // Lesson 1: YouTube Video Walkthrough
+            lessons.add(lessonRepository.save(CourseLessonEntity.builder()
+                    .courseId(course.getId())
+                    .module(module)
+                    .title(lessonTitles.get(0) + " (Video Lecture)")
+                    .description("Instructor-curated YouTube video walkthrough for " + title + ".")
+                    .lessonType(LessonType.YOUTUBE)
+                    .lessonOrder(1)
+                    .durationMinutes(25)
+                    .contentUrl(youtubeUrl)
+                    .textContent("Watch the complete video lecture and review key architectural highlights below.")
+                    .isPreview(true)
+                    .isActive(true)
+                    .build()));
+            for (int i = 1; i < lessonTitles.size(); i++) {
                 String lt = lessonTitles.get(i);
                 lessons.add(lessonRepository.save(CourseLessonEntity.builder()
                         .courseId(course.getId())
@@ -761,16 +837,33 @@ public class HubDemoDataService {
                         .isActive(true)
                         .build()));
             }
+        } else if (lessons.stream().noneMatch(l -> l.getLessonType() == LessonType.YOUTUBE)) {
+            CourseLessonEntity ytLesson = lessonRepository.save(CourseLessonEntity.builder()
+                    .courseId(course.getId())
+                    .module(module)
+                    .title(primarySkill + " Video Walkthrough")
+                    .description("Instructor-curated YouTube video lecture for " + title + ".")
+                    .lessonType(LessonType.YOUTUBE)
+                    .lessonOrder(lessons.size() + 1)
+                    .durationMinutes(25)
+                    .contentUrl(youtubeUrl)
+                    .textContent("Watch the embedded YouTube lecture for " + title + ".")
+                    .isPreview(true)
+                    .isActive(true)
+                    .build());
+            lessons = new ArrayList<>(lessons);
+            lessons.add(ytLesson);
         }
 
+        final CourseEntity savedCourse = course;
         QuizEntity quiz = quizRepository.findAll().stream()
-                .filter(q -> Objects.equals(q.getCourseId(), course.getId()))
+                .filter(q -> Objects.equals(q.getCourseId(), savedCourse.getId()))
                 .findFirst()
                 .orElseGet(() -> {
                     QuizEntity q = quizRepository.save(QuizEntity.builder()
                             .title(quizTitle)
-                            .course(course.getTitle())
-                            .courseId(course.getId())
+                            .course(savedCourse.getTitle())
+                            .courseId(savedCourse.getId())
                             .teacherId(teacher.getId())
                             .teacherName(teacher.getFullName())
                             .description("Mastery checkpoint for " + title)
