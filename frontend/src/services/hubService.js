@@ -109,4 +109,8 @@ export const hubService = {
     const res = await api.get('/admin/hub/reports/export', { responseType: 'blob' });
     return res.data;
   },
+
+  seedStudentDemo: async () => unwrap(await api.post('/student/hub/seed-demo', {})),
+  seedTeacherDemo: async () => unwrap(await api.post('/teacher/hub/seed-demo', {})),
+  seedAdminDemo: async () => unwrap(await api.post('/admin/hub/seed-demo', {})),
 };

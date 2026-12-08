@@ -65,6 +65,7 @@ export default function StudentIntelligencePage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [seedingDemo, setSeedingDemo] = useState(false);
   const { showToast } = useToast();
 
   const switchTab = (key) => {
@@ -133,6 +134,22 @@ export default function StudentIntelligencePage() {
     }
   };
 
+  const handleSeedDemo = async () => {
+    setSeedingDemo(true);
+    try {
+      await hubService.seedStudentDemo();
+      setKnowledgeGraph(null);
+      setSkillIntel(null);
+      setTimelineData(null);
+      await fetchOverview();
+      showToast('Presentation demo portfolio loaded across all Hub modules!', 'success');
+    } catch (err) {
+      showToast(err?.response?.data?.message || 'Unable to load demo data', 'error');
+    } finally {
+      setSeedingDemo(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F8F9FC] p-8 text-center text-sm font-bold text-[#86198F] dark:bg-slate-950">
@@ -170,6 +187,15 @@ export default function StudentIntelligencePage() {
               <span className="text-[10px] font-semibold text-[#555555]">(Best: {streak.longestStreakDays})</span>
             </div>
           )}
+          <Button
+            onClick={handleSeedDemo}
+            disabled={seedingDemo}
+            variant="outline"
+            className="gap-1.5 border-[#FF6B00] text-[#FF6B00] hover:bg-orange-50"
+          >
+            <Sparkles className="h-4 w-4" />
+            {seedingDemo ? 'Loading Demo...' : 'Load Demo Data'}
+          </Button>
           <Button
             onClick={handleDownloadPassportPdf}
             disabled={downloadingPdf}

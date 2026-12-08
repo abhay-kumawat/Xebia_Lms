@@ -381,5 +381,18 @@ class LearningIntelligenceHubE2ETest {
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsByteArray();
         assertTrue(new String(csv, StandardCharsets.UTF_8).contains("Enterprise Spring Boot"));
+
+        // ── 8. Faculty Presentation Demo Data Seeder (idempotent twice) ───────
+        mockMvc.perform(post("/api/student/hub/seed-demo")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.coursesSeeded").value(4))
+                .andExpect(jsonPath("$.data.challengesSeeded").value(4));
+
+        mockMvc.perform(post("/api/student/hub/seed-demo")
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isOk());
     }
 }

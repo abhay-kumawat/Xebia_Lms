@@ -39,6 +39,7 @@ public class LearningHubController {
     private final ChallengeArenaService challengeArenaService;
     private final CareerReadinessService careerReadinessService;
     private final HubGovernanceService governanceService;
+    private final HubDemoDataService demoDataService;
     private final UserRepository userRepository;
     private final CloudinaryService cloudinaryService;
     private final AuditLogService auditLogService;
@@ -51,6 +52,7 @@ public class LearningHubController {
             ChallengeArenaService challengeArenaService,
             CareerReadinessService careerReadinessService,
             HubGovernanceService governanceService,
+            HubDemoDataService demoDataService,
             UserRepository userRepository,
             CloudinaryService cloudinaryService,
             AuditLogService auditLogService
@@ -62,6 +64,7 @@ public class LearningHubController {
         this.challengeArenaService = challengeArenaService;
         this.careerReadinessService = careerReadinessService;
         this.governanceService = governanceService;
+        this.demoDataService = demoDataService;
         this.userRepository = userRepository;
         this.cloudinaryService = cloudinaryService;
         this.auditLogService = auditLogService;
@@ -387,6 +390,28 @@ public class LearningHubController {
         headers.setContentType(MediaType.parseMediaType("text/csv"));
         headers.setContentDisposition(ContentDisposition.attachment().filename("xebia-learning-intelligence-report.csv").build());
         return new ResponseEntity<>(csv.toString().getBytes(StandardCharsets.UTF_8), headers, HttpStatus.OK);
+    }
+
+    @PostMapping("/student/hub/seed-demo")
+    @PreAuthorize("hasAnyRole('STUDENT', 'ADMIN')")
+    public ResponseEntity<ApiResponse> seedStudentDemo(Authentication auth) {
+        AuthenticatedUserPrincipal actor = principal(auth);
+        return ResponseEntity.ok(new ApiResponse("Faculty presentation demo data populated",
+                demoDataService.seedDemoEcosystem(actor.id(), actor)));
+    }
+
+    @PostMapping("/teacher/hub/seed-demo")
+    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
+    public ResponseEntity<ApiResponse> seedTeacherDemo(Authentication auth) {
+        return ResponseEntity.ok(new ApiResponse("Faculty presentation cohort data populated",
+                demoDataService.seedDemoEcosystem(null, principal(auth))));
+    }
+
+    @PostMapping("/admin/hub/seed-demo")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse> seedAdminDemo(Authentication auth) {
+        return ResponseEntity.ok(new ApiResponse("Platform presentation demo data populated",
+                demoDataService.seedDemoEcosystem(null, principal(auth))));
     }
 
     private String escapeCsv(String v) {
