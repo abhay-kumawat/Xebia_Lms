@@ -144,7 +144,7 @@ export default function StudentIntelligencePage() {
       await fetchOverview();
       showToast('Presentation demo portfolio loaded across all Hub modules!', 'success');
     } catch (err) {
-      showToast(err?.response?.data?.message || 'Unable to load demo data', 'error');
+      showToast(hubService.formatSeedDemoError(err, 'Unable to load demo data'), 'error');
     } finally {
       setSeedingDemo(false);
     }

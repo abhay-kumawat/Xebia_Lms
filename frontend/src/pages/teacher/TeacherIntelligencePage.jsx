@@ -24,7 +24,7 @@ export default function TeacherIntelligencePage() {
       setRefreshKey((k) => k + 1);
       showToast('Faculty cohort demo data populated across courses, challenges & intelligence!', 'success');
     } catch (err) {
-      showToast(err?.response?.data?.message || 'Failed to populate demo data', 'error');
+      showToast(hubService.formatSeedDemoError(err, 'Failed to populate demo data'), 'error');
     } finally {
       setSeeding(false);
     }

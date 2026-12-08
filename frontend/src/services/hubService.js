@@ -113,4 +113,13 @@ export const hubService = {
   seedStudentDemo: async () => unwrap(await api.post('/student/hub/seed-demo', {})),
   seedTeacherDemo: async () => unwrap(await api.post('/teacher/hub/seed-demo', {})),
   seedAdminDemo: async () => unwrap(await api.post('/admin/hub/seed-demo', {})),
+
+  formatSeedDemoError: (err, fallback = 'Unable to load demo data') => {
+    const status = err?.response?.status;
+    const msg = err?.response?.data?.message || err?.message || '';
+    if (status === 404 || msg.includes('No static resource')) {
+      return 'Backend demo loader endpoint is still deploying on Render (currently on an older build). Wait 2-3 minutes or trigger Manual Deploy on Render, then retry.';
+    }
+    return msg || fallback;
+  },
 };

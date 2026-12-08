@@ -28,12 +28,16 @@ public class HubDemoDataRunner implements CommandLineRunner {
         // and auth endpoints (/api/auth/login, /api/auth/google) never wait on demo seeding.
         CompletableFuture.runAsync(() -> {
             try {
+                // Allow container healthchecks on PORT to pass before touching Neon connection pool
+                Thread.sleep(5000);
                 if (courseRepository.findBySlug("demo-data-engineering-postgresql").isPresent()) {
                     System.out.println("[HubDemoDataRunner] Demo catalog already present; skipping startup re-seed.");
                     return;
                 }
                 Map<String, Object> summary = demoDataService.seedDemoEcosystem(null, null);
                 System.out.println("[HubDemoDataRunner] Faculty demo data ready: " + summary);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
             } catch (Exception e) {
                 System.err.println("[HubDemoDataRunner] Demo data seed skipped safely: " + e.getMessage());
             }

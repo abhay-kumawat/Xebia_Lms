@@ -467,7 +467,9 @@ public class HubDemoDataService {
         lp.setLastActiveDate(LocalDate.now());
         learningProfileRepository.save(lp);
 
-        if (eventRepository.findByStudentIdOrderByOccurredAtDesc(sid).isEmpty()) {
+        boolean hasSpringTimeline = eventRepository.findByStudentIdOrderByOccurredAtDesc(sid).stream()
+                .anyMatch(e -> "Started Learning Track: Enterprise Spring Boot".equals(e.getTitle()));
+        if (!hasSpringTimeline) {
             eventRepository.saveAll(List.of(
                     LearningEventEntity.builder()
                             .studentId(sid).eventType(LearningEventType.COURSE_ENROLLMENT)

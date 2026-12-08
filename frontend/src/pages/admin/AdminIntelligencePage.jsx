@@ -25,7 +25,7 @@ export default function AdminIntelligencePage() {
       setRefreshKey((k) => k + 1);
       showToast('Platform demo cohort data populated!', 'success');
     } catch (err) {
-      showToast(err?.response?.data?.message || 'Failed to populate demo data', 'error');
+      showToast(hubService.formatSeedDemoError(err, 'Failed to populate demo data'), 'error');
     } finally {
       setSeeding(false);
     }
